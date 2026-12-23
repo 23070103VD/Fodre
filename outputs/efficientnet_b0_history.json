@@ -1,0 +1,93 @@
+{
+  "model_name": "efficientnet_b0",
+  "display_name": "Model B: EfficientNet-B0 (Comparison)",
+  "total_params": 4022920,
+  "trainable_params": 4022920,
+  "best_epoch": 7,
+  "best_val_macro_f1": 0.887,
+  "total_train_sec": 216.46,
+  "device": "NVIDIA GeForce RTX 2050",
+  "checkpoint": "models/efficientnet_b0_best.pt",
+  "history": [
+    {
+      "epoch": 1,
+      "lr": 0.0002891528333828583,
+      "train_loss": 1.7587,
+      "train_acc": 0.5641,
+      "val_loss": 1.0685,
+      "val_acc": 0.7979,
+      "val_macro_f1": 0.7961,
+      "epoch_sec": 27.54
+    },
+    {
+      "epoch": 2,
+      "lr": 0.000258262716319083,
+      "train_loss": 1.0046,
+      "train_acc": 0.8285,
+      "val_loss": 0.9156,
+      "val_acc": 0.8667,
+      "val_macro_f1": 0.8657,
+      "epoch_sec": 27.1
+    },
+    {
+      "epoch": 3,
+      "lr": 0.00021203238911202528,
+      "train_loss": 0.818,
+      "train_acc": 0.9082,
+      "val_loss": 0.9225,
+      "val_acc": 0.8521,
+      "val_macro_f1": 0.8521,
+      "epoch_sec": 26.91
+    },
+    {
+      "epoch": 4,
+      "lr": 0.00015749999999999998,
+      "train_loss": 0.7378,
+      "train_acc": 0.9348,
+      "val_loss": 0.8914,
+      "val_acc": 0.8812,
+      "val_macro_f1": 0.8815,
+      "epoch_sec": 26.81
+    },
+    {
+      "epoch": 5,
+      "lr": 0.0001029676108879747,
+      "train_loss": 0.7027,
+      "train_acc": 0.9515,
+      "val_loss": 0.8602,
+      "val_acc": 0.8854,
+      "val_macro_f1": 0.8849,
+      "epoch_sec": 26.88
+    },
+    {
+      "epoch": 6,
+      "lr": 5.673728368091698e-05,
+      "train_loss": 0.6597,
+      "train_acc": 0.9703,
+      "val_loss": 0.863,
+      "val_acc": 0.8771,
+      "val_macro_f1": 0.8764,
+      "epoch_sec": 27.14
+    },
+    {
+      "epoch": 7,
+      "lr": 2.5847166617141638e-05,
+      "train_loss": 0.6309,
+      "train_acc": 0.9818,
+      "val_loss": 0.8556,
+      "val_acc": 0.8875,
+      "val_macro_f1": 0.887,
+      "epoch_sec": 26.96
+    },
+    {
+      "epoch": 8,
+      "lr": 1.4999999999999999e-05,
+      "train_loss": 0.6309,
+      "train_acc": 0.9833,
+      "val_loss": 0.8614,
+      "val_acc": 0.8812,
+      "val_macro_f1": 0.8807,
+      "epoch_sec": 26.91
+    }
+  ]
+}

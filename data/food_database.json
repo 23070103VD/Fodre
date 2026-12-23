@@ -1,0 +1,599 @@
+{
+  "metadata": {
+    "dataset_source": "Food-101 (ETH Zurich Computer Vision Laboratory, Bossard et al., ECCV 2014)",
+    "official_url": "https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/",
+    "nutrition_disclaimer_en": "Nutrition values are reference estimates per standard serving (USDA FoodData Central / culinary reference). Food photographs cannot determine exact portion weights or hidden oils, sugars, and sodium.",
+    "dietary_disclaimer_en": "Ingredient lists and allergen tags are advisory based on standard recipes — always verify directly with the kitchen or restaurant if you have severe allergies or strict dietary requirements."
+  },
+  "classes": {
+    "caesar_salad": {
+      "label": "caesar_salad",
+      "name_vi": "Caesar Salad",
+      "name_en": "Caesar Salad",
+      "cuisine": "Italian-American",
+      "category": "Salad / Appetizer",
+      "short_desc": "Crisp Romaine lettuce tossed in creamy Caesar dressing with anchovy, egg yolk, shaved Parmesan, and garlic-toasted croutons.",
+      "default_serving_label": "1 medium bowl (~220 g)",
+      "serving_grams": 220,
+      "prep_time_min": 15,
+      "cook_time_min": 5,
+      "difficulty": "Easy",
+      "cafeteria_price_vnd": 45000,
+      "nutrition_per_serving": {
+        "calories_kcal": 340,
+        "carbs_g": 16,
+        "protein_g": 12,
+        "fat_g": 26,
+        "sugar_g": 4,
+        "sodium_mg": 680,
+        "fiber_g": 4
+      },
+      "dietary": {
+        "vegetarian": false,
+        "vegan": false,
+        "halal_friendly": true,
+        "gluten_free": false,
+        "dairy_free": false,
+        "low_carb": true,
+        "low_sodium": false,
+        "allergens": ["Dairy", "Egg", "Fish (Anchovy)", "Gluten (Croutons)"],
+        "diet_notes": "Traditional Caesar dressing contains anchovies and egg; omit croutons to reduce gluten and carbohydrates."
+      },
+      "ingredients": [
+        {"name": "Fresh Romaine lettuce", "amount": 150, "unit": "g"},
+        {"name": "Garlic-toasted croutons", "amount": 35, "unit": "g"},
+        {"name": "Shaved Parmesan cheese", "amount": 25, "unit": "g"},
+        {"name": "Caesar dressing (olive oil, egg yolk, garlic, lemon, anchovy)", "amount": 45, "unit": "ml"},
+        {"name": "Freshly cracked black pepper & sea salt", "amount": 2, "unit": "g"}
+      ],
+      "steps": [
+        "Wash Romaine lettuce thoroughly, spin dry completely, and tear into bite-sized pieces.",
+        "Toast diced bread cubes in olive oil and minced garlic until golden and crisp.",
+        "Whisk olive oil, lemon juice, Dijon mustard, minced garlic, mashed anchovy, and Parmesan into a smooth dressing.",
+        "Gently toss the lettuce with two-thirds of the dressing so every leaf is lightly coated without bruising.",
+        "Plate immediately and finish with croutons, shaved Parmesan, and freshly cracked black pepper."
+      ],
+      "tips": "Chill the washed lettuce for 15 minutes before tossing for maximum crunch; add grilled chicken breast for extra protein."
+    },
+    "chocolate_cake": {
+      "label": "chocolate_cake",
+      "name_vi": "Chocolate Cake",
+      "name_en": "Chocolate Cake",
+      "cuisine": "European",
+      "category": "Dessert",
+      "short_desc": "Rich, moist cocoa sponge layered with velvety dark chocolate ganache frosting.",
+      "default_serving_label": "1 slice (~120 g)",
+      "serving_grams": 120,
+      "prep_time_min": 25,
+      "cook_time_min": 35,
+      "difficulty": "Medium",
+      "cafeteria_price_vnd": 42000,
+      "nutrition_per_serving": {
+        "calories_kcal": 450,
+        "carbs_g": 58,
+        "protein_g": 6,
+        "fat_g": 22,
+        "sugar_g": 38,
+        "sodium_mg": 320,
+        "fiber_g": 4
+      },
+      "dietary": {
+        "vegetarian": true,
+        "vegan": false,
+        "halal_friendly": true,
+        "gluten_free": false,
+        "dairy_free": false,
+        "low_carb": false,
+        "low_sodium": true,
+        "allergens": ["Gluten", "Dairy", "Egg"],
+        "diet_notes": "High in refined sugar and calories; those on low-carb or blood-sugar-conscious diets should enjoy a smaller slice."
+      },
+      "ingredients": [
+        {"name": "All-purpose flour", "amount": 45, "unit": "g"},
+        {"name": "Unsweetened cocoa powder", "amount": 18, "unit": "g"},
+        {"name": "Granulated or brown sugar", "amount": 35, "unit": "g"},
+        {"name": "Large egg", "amount": 0.5, "unit": "pc"},
+        {"name": "Unsalted butter & heavy whipping cream", "amount": 30, "unit": "g"},
+        {"name": "65% dark chocolate", "amount": 25, "unit": "g"}
+      ],
+      "steps": [
+        "Preheat oven to 175°C (350°F); sift flour, cocoa powder, baking powder, and a pinch of salt together.",
+        "Cream softened butter and sugar until fluffy, then beat in egg and pure vanilla extract.",
+        "Fold in the dry ingredients alternately with warm milk or brewed coffee until smooth.",
+        "Pour into a parchment-lined pan and bake 30–35 minutes until a toothpick comes out clean.",
+        "Pour hot heavy cream over chopped dark chocolate, stir into glossy ganache, and frost the cooled cake."
+      ],
+      "tips": "Adding a splash of hot black coffee to the batter deepens the chocolate flavor without tasting like coffee."
+    },
+    "fried_rice": {
+      "label": "fried_rice",
+      "name_vi": "Fried Rice",
+      "name_en": "Fried Rice",
+      "cuisine": "East Asian",
+      "category": "Main Course",
+      "short_desc": "Wok-seared fluffy rice stir-fried over high heat with scrambled egg, sweet peas, diced carrots, scallions, and savory soy sauce.",
+      "default_serving_label": "1 plate (~280 g)",
+      "serving_grams": 280,
+      "prep_time_min": 10,
+      "cook_time_min": 12,
+      "difficulty": "Easy",
+      "cafeteria_price_vnd": 45000,
+      "nutrition_per_serving": {
+        "calories_kcal": 480,
+        "carbs_g": 68,
+        "protein_g": 15,
+        "fat_g": 16,
+        "sugar_g": 4,
+        "sodium_mg": 890,
+        "fiber_g": 3
+      },
+      "dietary": {
+        "vegetarian": false,
+        "vegan": false,
+        "halal_friendly": true,
+        "gluten_free": false,
+        "dairy_free": true,
+        "low_carb": false,
+        "low_sodium": false,
+        "allergens": ["Egg", "Soy", "Possible Shellfish / Meat"],
+        "diet_notes": "Soy sauce typically contains soy and trace gluten; relatively high in carbohydrates and sodium."
+      },
+      "ingredients": [
+        {"name": "Day-old chilled cooked rice", "amount": 200, "unit": "g"},
+        {"name": "Egg", "amount": 1, "unit": "pc"},
+        {"name": "Diced carrots, green peas & sweet corn", "amount": 50, "unit": "g"},
+        {"name": "Scallions & minced garlic", "amount": 15, "unit": "g"},
+        {"name": "Soy sauce, oyster sauce & sesame oil", "amount": 15, "unit": "ml"}
+      ],
+      "steps": [
+        "Beat egg with a pinch of salt; blanch diced carrots and green peas briefly and drain well.",
+        "Sauté minced garlic in a screaming-hot wok, then scramble the egg quickly into light curds.",
+        "Add chilled rice and toss briskly over high heat until every grain separates and lightly toasts.",
+        "Add vegetables, soy sauce, white pepper, and sesame oil, stir-frying for 2–3 minutes.",
+        "Fold in chopped scallions for 15 seconds and serve piping hot."
+      ],
+      "tips": "Always use slightly dry, day-old refrigerated rice so the grains stay separate and never turn mushy."
+    },
+    "hamburger": {
+      "label": "hamburger",
+      "name_vi": "Hamburger",
+      "name_en": "Hamburger",
+      "cuisine": "American",
+      "category": "Fast Food / Main Course",
+      "short_desc": "Toasted brioche bun stacked with a juicy seared beef patty, melted Cheddar cheese, crisp lettuce, tomato, pickles, and burger sauce.",
+      "default_serving_label": "1 standard burger (~240 g)",
+      "serving_grams": 240,
+      "prep_time_min": 15,
+      "cook_time_min": 10,
+      "difficulty": "Easy",
+      "cafeteria_price_vnd": 55000,
+      "nutrition_per_serving": {
+        "calories_kcal": 540,
+        "carbs_g": 42,
+        "protein_g": 28,
+        "fat_g": 29,
+        "sugar_g": 9,
+        "sodium_mg": 980,
+        "fiber_g": 3
+      },
+      "dietary": {
+        "vegetarian": false,
+        "vegan": false,
+        "halal_friendly": true,
+        "gluten_free": false,
+        "dairy_free": false,
+        "low_carb": false,
+        "low_sodium": false,
+        "allergens": ["Gluten", "Dairy (Cheese)", "Sesame", "Beef"],
+        "diet_notes": "High in protein but also elevated in saturated fat and sodium; verify Halal beef certification if required."
+      },
+      "ingredients": [
+        {"name": "Ground beef (80% lean / 20% fat)", "amount": 130, "unit": "g"},
+        {"name": "Brioche burger bun", "amount": 1, "unit": "pc"},
+        {"name": "Cheddar cheese slice", "amount": 1, "unit": "slice"},
+        {"name": "Lettuce, tomato, onion & pickles", "amount": 50, "unit": "g"},
+        {"name": "Mayonnaise, ketchup & yellow mustard", "amount": 20, "unit": "g"}
+      ],
+      "steps": [
+        "Shape ground beef into a ~1.5 cm thick patty and press a shallow dimple in the center to prevent puffing.",
+        "Season generously with salt and black pepper right before searing in a cast-iron skillet (3 min per side).",
+        "Top with Cheddar cheese in the final minute and cover for 30 seconds until melted.",
+        "Butter the cut sides of the brioche bun and toast briefly until golden.",
+        "Layer sauce, lettuce, cheesy beef patty, tomato, and pickles, then cap with the top bun."
+      ],
+      "tips": "Never press down on the patty while searing so all the natural juices stay locked inside."
+    },
+    "ice_cream": {
+      "label": "ice_cream",
+      "name_vi": "Ice Cream",
+      "name_en": "Ice Cream",
+      "cuisine": "International",
+      "category": "Dessert",
+      "short_desc": "Velvety churned dairy ice cream infused with natural vanilla, chocolate, or fruit flavors, served in a bowl or crisp cone.",
+      "default_serving_label": "2 scoops (~130 g)",
+      "serving_grams": 130,
+      "prep_time_min": 20,
+      "cook_time_min": 10,
+      "difficulty": "Medium",
+      "cafeteria_price_vnd": 35000,
+      "nutrition_per_serving": {
+        "calories_kcal": 270,
+        "carbs_g": 32,
+        "protein_g": 5,
+        "fat_g": 14,
+        "sugar_g": 28,
+        "sodium_mg": 105,
+        "fiber_g": 1
+      },
+      "dietary": {
+        "vegetarian": true,
+        "vegan": false,
+        "halal_friendly": true,
+        "gluten_free": true,
+        "dairy_free": false,
+        "low_carb": false,
+        "low_sodium": true,
+        "allergens": ["Dairy", "Possible Egg / Tree Nuts"],
+        "diet_notes": "Typically gluten-free when served in a cup (avoid waffle cones); high in simple sugars and dairy."
+      },
+      "ingredients": [
+        {"name": "Heavy whipping cream", "amount": 80, "unit": "ml"},
+        {"name": "Whole milk", "amount": 50, "unit": "ml"},
+        {"name": "Granulated sugar", "amount": 25, "unit": "g"},
+        {"name": "Pure vanilla extract", "amount": 3, "unit": "ml"},
+        {"name": "Fine sea salt", "amount": 0.5, "unit": "g"}
+      ],
+      "steps": [
+        "Whisk sugar and salt into cold whole milk until completely dissolved.",
+        "Stir in heavy cream and vanilla extract, then chill the base in the refrigerator for at least 2 hours.",
+        "Churn in an ice cream maker for 20–25 minutes (or whip cream and fold with sweetened condensed milk for no-churn).",
+        "Transfer to an airtight container and freeze for at least 4 hours until scoopable.",
+        "Scoop into chilled bowls and garnish with fresh berries or mint leaves."
+      ],
+      "tips": "Pre-chill your serving bowls in the freezer for 10 minutes so the scoops melt much slower."
+    },
+    "pad_thai": {
+      "label": "pad_thai",
+      "name_vi": "Pad Thai",
+      "name_en": "Pad Thai",
+      "cuisine": "Thai",
+      "category": "Main Course",
+      "short_desc": "Stir-fried flat rice noodles glazed in tangy-sweet tamarind sauce with shrimp, golden tofu, egg, bean sprouts, chives, and crushed peanuts.",
+      "default_serving_label": "1 plate (~300 g)",
+      "serving_grams": 300,
+      "prep_time_min": 20,
+      "cook_time_min": 10,
+      "difficulty": "Medium",
+      "cafeteria_price_vnd": 58000,
+      "nutrition_per_serving": {
+        "calories_kcal": 510,
+        "carbs_g": 64,
+        "protein_g": 22,
+        "fat_g": 18,
+        "sugar_g": 15,
+        "sodium_mg": 1050,
+        "fiber_g": 4
+      },
+      "dietary": {
+        "vegetarian": false,
+        "vegan": false,
+        "halal_friendly": true,
+        "gluten_free": true,
+        "dairy_free": true,
+        "low_carb": false,
+        "low_sodium": false,
+        "allergens": ["Peanuts", "Shellfish (Shrimp)", "Egg", "Fish (Fish Sauce)"],
+        "diet_notes": "Critical allergen notice: traditional Pad Thai contains peanuts, shrimp, and fish sauce; rice noodles are naturally gluten-free."
+      },
+      "ingredients": [
+        {"name": "Dried flat rice noodles", "amount": 90, "unit": "g"},
+        {"name": "Peeled shrimp & cubed fried tofu", "amount": 90, "unit": "g"},
+        {"name": "Egg", "amount": 1, "unit": "pc"},
+        {"name": "Tamarind paste, palm sugar & fish sauce", "amount": 40, "unit": "ml"},
+        {"name": "Bean sprouts, garlic chives, roasted peanuts & lime", "amount": 60, "unit": "g"}
+      ],
+      "steps": [
+        "Soak dried rice noodles in warm water for ~25 minutes until pliable but firm, then drain.",
+        "Whisk tamarind paste, melted palm sugar, and fish sauce into a balanced sweet-sour-savory sauce.",
+        "Stir-fry shallots, shrimp, and tofu in a hot wok, push to one side, and scramble the egg.",
+        "Add drained noodles and sauce, tossing vigorously over high heat until glossy and tender.",
+        "Turn off heat, fold in bean sprouts and chives, and serve with crushed peanuts, chili flakes, and lime wedges."
+      ],
+      "tips": "Never boil the rice noodles before stir-frying — soaking lets them absorb the tamarind sauce directly in the wok."
+    },
+    "pho": {
+      "label": "pho",
+      "name_vi": "Vietnamese Pho",
+      "name_en": "Vietnamese Pho",
+      "cuisine": "Vietnamese",
+      "category": "Noodle Soup / Main Course",
+      "short_desc": "Aromatic slow-simmered beef bone broth infused with charred ginger, star anise, cinnamon, and cardamom over rice noodles, tender beef, and fresh herbs.",
+      "default_serving_label": "1 large bowl (~450 g)",
+      "serving_grams": 450,
+      "prep_time_min": 30,
+      "cook_time_min": 180,
+      "difficulty": "Hard",
+      "cafeteria_price_vnd": 50000,
+      "nutrition_per_serving": {
+        "calories_kcal": 430,
+        "carbs_g": 54,
+        "protein_g": 29,
+        "fat_g": 10,
+        "sugar_g": 5,
+        "sodium_mg": 1220,
+        "fiber_g": 2
+      },
+      "dietary": {
+        "vegetarian": false,
+        "vegan": false,
+        "halal_friendly": true,
+        "gluten_free": true,
+        "dairy_free": true,
+        "low_carb": false,
+        "low_sodium": false,
+        "allergens": ["Beef", "Fish (Fish Sauce)"],
+        "diet_notes": "Low in fat and rich in protein, naturally dairy-free and gluten-free (skip wheat-based hoisin sauce); broth is high in sodium."
+      },
+      "ingredients": [
+        {"name": "Fresh flat rice noodles (banh pho)", "amount": 180, "unit": "g"},
+        {"name": "Thinly sliced beef sirloin / brisket", "amount": 100, "unit": "g"},
+        {"name": "Spiced beef bone broth (star anise, cinnamon, cardamom)", "amount": 350, "unit": "ml"},
+        {"name": "Sliced onion, scallions, culantro & Thai basil", "amount": 40, "unit": "g"},
+        {"name": "Fresh lime, sliced chili & bean sprouts", "amount": 30, "unit": "g"}
+      ],
+      "steps": [
+        "Char halved onion and ginger until fragrant; dry-toast star anise, cinnamon stick, and black cardamom.",
+        "Parboil beef bones to clean, then gently simmer 3–4 hours with the toasted aromatics, skimming foam regularly.",
+        "Season the clear broth with salt, rock sugar, and quality fish sauce for a clean, savory finish.",
+        "Blanch rice noodles, place in a warmed bowl, and top with thinly sliced beef, onion, and scallions.",
+        "Ladle boiling-hot broth over the beef to cook it rare and tender; serve with fresh herbs, lime, and chili."
+      ],
+      "tips": "Maintain a gentle bare simmer and skim regularly — boiling vigorously turns the broth cloudy."
+    },
+    "pizza": {
+      "label": "pizza",
+      "name_vi": "Pizza",
+      "name_en": "Pizza",
+      "cuisine": "Italian",
+      "category": "Main Course",
+      "short_desc": "Crisp oven-baked crust topped with San Marzano tomato sauce, bubbling Mozzarella cheese, fresh basil, and optional pepperoni.",
+      "default_serving_label": "2 medium slices (~220 g)",
+      "serving_grams": 220,
+      "prep_time_min": 25,
+      "cook_time_min": 15,
+      "difficulty": "Medium",
+      "cafeteria_price_vnd": 65000,
+      "nutrition_per_serving": {
+        "calories_kcal": 580,
+        "carbs_g": 62,
+        "protein_g": 24,
+        "fat_g": 25,
+        "sugar_g": 7,
+        "sodium_mg": 1180,
+        "fiber_g": 4
+      },
+      "dietary": {
+        "vegetarian": true,
+        "vegan": false,
+        "halal_friendly": false,
+        "gluten_free": false,
+        "dairy_free": false,
+        "low_carb": false,
+        "low_sodium": false,
+        "allergens": ["Gluten", "Dairy (Mozzarella)", "Possible Pork (Pepperoni)"],
+        "diet_notes": "Margherita pizza is lacto-vegetarian; note that pepperoni toppings commonly contain pork and are not Halal."
+      },
+      "ingredients": [
+        {"name": "Bread flour (high-protein)", "amount": 110, "unit": "g"},
+        {"name": "Crushed tomato sauce with oregano & garlic", "amount": 55, "unit": "g"},
+        {"name": "Shredded Mozzarella cheese", "amount": 75, "unit": "g"},
+        {"name": "Extra-virgin olive oil & fresh basil leaves", "amount": 15, "unit": "g"},
+        {"name": "Optional toppings (pepperoni / mushrooms / peppers)", "amount": 40, "unit": "g"}
+      ],
+      "steps": [
+        "Knead bread flour, warm water, yeast, salt, and olive oil; proof 60–90 minutes until doubled in size.",
+        "Preheat oven to its highest setting (240–250°C / 475°F) with a baking stone or tray inside.",
+        "Stretch dough into a thin round, leaving a slightly thicker outer rim for a crisp, airy crust.",
+        "Spread a thin layer of tomato sauce, scatter Mozzarella evenly, and arrange toppings.",
+        "Bake 10–14 minutes until golden and bubbling; finish with fresh basil leaves before slicing."
+      ],
+      "tips": "Use a light hand with tomato sauce so the center of the crust stays crisp rather than soggy."
+    },
+    "ramen": {
+      "label": "ramen",
+      "name_vi": "Ramen",
+      "name_en": "Ramen",
+      "cuisine": "Japanese",
+      "category": "Noodle Soup / Main Course",
+      "short_desc": "Springy wheat noodles in rich umami Tonkotsu or Shoyu broth topped with braised Chashu pork, marinated soft-boiled egg, nori, and scallions.",
+      "default_serving_label": "1 standard bowl (~480 g)",
+      "serving_grams": 480,
+      "prep_time_min": 25,
+      "cook_time_min": 60,
+      "difficulty": "Hard",
+      "cafeteria_price_vnd": 75000,
+      "nutrition_per_serving": {
+        "calories_kcal": 590,
+        "carbs_g": 66,
+        "protein_g": 26,
+        "fat_g": 24,
+        "sugar_g": 6,
+        "sodium_mg": 1680,
+        "fiber_g": 4
+      },
+      "dietary": {
+        "vegetarian": false,
+        "vegan": false,
+        "halal_friendly": false,
+        "gluten_free": false,
+        "dairy_free": true,
+        "low_carb": false,
+        "low_sodium": false,
+        "allergens": ["Gluten", "Egg", "Soy", "Pork (Chashu / Tonkotsu)"],
+        "diet_notes": "Very high in sodium; Tonkotsu broth and Chashu toppings are traditionally pork-based (not Halal)."
+      },
+      "ingredients": [
+        {"name": "Fresh ramen noodles", "amount": 140, "unit": "g"},
+        {"name": "Rich bone broth + tare (soy / miso seasoning)", "amount": 350, "unit": "ml"},
+        {"name": "Sliced braised Chashu pork", "amount": 70, "unit": "g"},
+        {"name": "Marinated soft-boiled egg (Ajitama)", "amount": 1, "unit": "pc"},
+        {"name": "Nori seaweed, bamboo shoots (Menma) & scallions", "amount": 35, "unit": "g"}
+      ],
+      "steps": [
+        "Boil egg for exactly 6 minutes 30 seconds, shock in ice water, peel, and marinate in soy-mirin for 4+ hours.",
+        "Bring bone broth to a boil; add tare seasoning and aromatic sesame oil to the bottom of a warmed bowl.",
+        "Cook fresh ramen noodles in boiling water for 90–120 seconds until al dente, then shake dry thoroughly.",
+        "Pour hot broth into the bowl, add noodles, and fold neatly with chopsticks.",
+        "Arrange Chashu slices, halved Ajitama egg, nori sheet, bamboo shoots, and scallions on top and serve immediately."
+      ],
+      "tips": "Pre-warm your ceramic bowl with hot water so the ramen broth stays piping hot from first sip to last."
+    },
+    "steak": {
+      "label": "steak",
+      "name_vi": "Steak",
+      "name_en": "Steak",
+      "cuisine": "Western",
+      "category": "Main Course / High-Protein",
+      "short_desc": "Cast-iron pan-seared medium-rare beef ribeye or striploin basted with garlic butter and fresh rosemary.",
+      "default_serving_label": "1 steak (~220 g)",
+      "serving_grams": 220,
+      "prep_time_min": 10,
+      "cook_time_min": 10,
+      "difficulty": "Medium",
+      "cafeteria_price_vnd": 115000,
+      "nutrition_per_serving": {
+        "calories_kcal": 490,
+        "carbs_g": 2,
+        "protein_g": 46,
+        "fat_g": 32,
+        "sugar_g": 0,
+        "sodium_mg": 420,
+        "fiber_g": 0
+      },
+      "dietary": {
+        "vegetarian": false,
+        "vegan": false,
+        "halal_friendly": true,
+        "gluten_free": true,
+        "dairy_free": false,
+        "low_carb": true,
+        "low_sodium": true,
+        "allergens": ["Beef", "Dairy (Basting Butter)"],
+        "diet_notes": "Very high in protein and virtually zero carbs (ideal for Low-Carb / Keto); verify Halal beef certification if required."
+      },
+      "ingredients": [
+        {"name": "Ribeye or striploin steak (~2.5 cm thick)", "amount": 220, "unit": "g"},
+        {"name": "Unsalted butter", "amount": 20, "unit": "g"},
+        {"name": "Crushed garlic cloves & fresh rosemary / thyme", "amount": 15, "unit": "g"},
+        {"name": "High-smoke-point oil (canola / avocado)", "amount": 10, "unit": "ml"},
+        {"name": "Coarse sea salt & freshly cracked black pepper", "amount": 4, "unit": "g"}
+      ],
+      "steps": [
+        "Bring steak to room temperature for 25 minutes, pat completely dry, and season generously with salt and pepper.",
+        "Heat a cast-iron skillet until lightly smoking, add oil, and sear 2.5–3 minutes per side for a deep crust.",
+        "Reduce heat to medium, add butter, garlic, and rosemary; tilt pan and baste the steak continuously for 1 minute.",
+        "Transfer to a wooden board and rest for 5–7 minutes so the juices redistribute evenly.",
+        "Slice against the grain and spoon the herb-garlic pan butter over the top."
+      ],
+      "tips": "Resting the steak for 5 minutes is essential — slicing too early causes the savory juices to run out onto the board."
+    },
+    "sushi": {
+      "label": "sushi",
+      "name_vi": "Sushi",
+      "name_en": "Sushi",
+      "cuisine": "Japanese",
+      "category": "Main Course / Seafood",
+      "short_desc": "Seasoned Japanese vinegared rice paired with fresh sashimi-grade salmon or tuna, avocado, cucumber, nori, soy sauce, and wasabi.",
+      "default_serving_label": "8 pieces (~220 g)",
+      "serving_grams": 220,
+      "prep_time_min": 30,
+      "cook_time_min": 20,
+      "difficulty": "Medium",
+      "cafeteria_price_vnd": 85000,
+      "nutrition_per_serving": {
+        "calories_kcal": 350,
+        "carbs_g": 52,
+        "protein_g": 18,
+        "fat_g": 7,
+        "sugar_g": 8,
+        "sodium_mg": 760,
+        "fiber_g": 3
+      },
+      "dietary": {
+        "vegetarian": false,
+        "vegan": false,
+        "halal_friendly": true,
+        "gluten_free": false,
+        "dairy_free": true,
+        "low_carb": false,
+        "low_sodium": false,
+        "allergens": ["Fish & Shellfish", "Soy (Soy Sauce)", "Sesame"],
+        "diet_notes": "Rich in Omega-3 fatty acids and low in saturated fat; note raw fish allergen risk and trace gluten in regular soy sauce."
+      },
+      "ingredients": [
+        {"name": "Cooked Japanese short-grain rice", "amount": 130, "unit": "g"},
+        {"name": "Rice vinegar, sugar & salt seasoning", "amount": 20, "unit": "ml"},
+        {"name": "Sashimi-grade salmon or tuna", "amount": 70, "unit": "g"},
+        {"name": "Nori sheets, cucumber & ripe avocado", "amount": 30, "unit": "g"},
+        {"name": "Japanese soy sauce, pickled ginger & wasabi", "amount": 15, "unit": "g"}
+      ],
+      "steps": [
+        "Gently fold rice vinegar, sugar, and salt into warm Japanese rice while fanning to cool and gloss the grains.",
+        "Lay a nori sheet on a bamboo mat and spread an even thin layer of rice, leaving a 2 cm top border.",
+        "Arrange salmon strips, cucumber batons, and avocado across the center, then roll tightly using the mat.",
+        "Wipe a sharp knife blade with a damp cloth and slice cleanly into 8 even pieces.",
+        "Serve with Japanese soy sauce, a dab of wasabi, and pickled ginger."
+      ],
+      "tips": "Always source certified sashimi-grade fish kept under strict cold-chain storage."
+    },
+    "tacos": {
+      "label": "tacos",
+      "name_vi": "Tacos",
+      "name_en": "Tacos",
+      "cuisine": "Mexican",
+      "category": "Main Course / Street Food",
+      "short_desc": "Warm toasted corn tortillas filled with spiced beef or chicken, fresh tomato-cilantro salsa, red onion, cheese, and zesty lime.",
+      "default_serving_label": "2 tacos (~230 g)",
+      "serving_grams": 230,
+      "prep_time_min": 15,
+      "cook_time_min": 12,
+      "difficulty": "Easy",
+      "cafeteria_price_vnd": 55000,
+      "nutrition_per_serving": {
+        "calories_kcal": 420,
+        "carbs_g": 38,
+        "protein_g": 23,
+        "fat_g": 20,
+        "sugar_g": 4,
+        "sodium_mg": 780,
+        "fiber_g": 5
+      },
+      "dietary": {
+        "vegetarian": false,
+        "vegan": false,
+        "halal_friendly": true,
+        "gluten_free": true,
+        "dairy_free": false,
+        "low_carb": false,
+        "low_sodium": false,
+        "allergens": ["Dairy (Cheese / Sour Cream)", "Possible Gluten (if flour tortillas are used)"],
+        "diet_notes": "100% corn tortillas are naturally gluten-free; fillings may use beef, chicken, or pork — verify meat source if needed."
+      },
+      "ingredients": [
+        {"name": "Soft corn tortillas", "amount": 2, "unit": "pcs"},
+        {"name": "Seasoned ground beef or chicken (cumin, paprika, garlic)", "amount": 110, "unit": "g"},
+        {"name": "Fresh tomato, red onion & cilantro salsa", "amount": 60, "unit": "g"},
+        {"name": "Shredded cheese or guacamole", "amount": 30, "unit": "g"},
+        {"name": "Fresh lime wedges & hot sauce", "amount": 15, "unit": "g"}
+      ],
+      "steps": [
+        "Toss diced tomato, finely chopped red onion, fresh cilantro, lime juice, and salt into bright pico de gallo salsa.",
+        "Brown the meat with ground cumin, smoked paprika, garlic powder, and black pepper over medium-high heat.",
+        "Dry-toast corn tortillas in a hot skillet for 30 seconds per side until warm, pliable, and lightly charred.",
+        "Spoon spiced meat into each tortilla and top with fresh salsa, cheese, or guacamole.",
+        "Finish with a squeeze of fresh lime juice and serve immediately."
+      ],
+      "tips": "Warming corn tortillas on a dry skillet prevents cracking and brings out their toasted corn aroma."
+    }
+  }
+}

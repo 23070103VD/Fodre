@@ -1,0 +1,160 @@
+{
+  "dataset": "Food-101 (ETH Zurich Computer Vision Laboratory)",
+  "citation": "Bossard et al., ECCV 2014",
+  "official_url": "https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/",
+  "seed": 42,
+  "val_ratio_of_official_train": 0.2,
+  "num_classes": 12,
+  "classes": [
+    "caesar_salad",
+    "chocolate_cake",
+    "fried_rice",
+    "hamburger",
+    "ice_cream",
+    "pad_thai",
+    "pho",
+    "pizza",
+    "ramen",
+    "steak",
+    "sushi",
+    "tacos"
+  ],
+  "totals": {
+    "train": 1918,
+    "val": 480,
+    "test": 600,
+    "grand_total": 2998
+  },
+  "leakage_audit": {
+    "official_test_isolated": true,
+    "exact_cross_split_duplicates_removed": 0,
+    "near_cross_split_duplicates_removed": 0,
+    "dhash_hamming_threshold": 4,
+    "internal_train_duplicates_removed": 2,
+    "cross_split_sha256_overlap_after_cleaning": 0
+  },
+  "per_class_counts": {
+    "caesar_salad": {
+      "train": 160,
+      "val": 40,
+      "test": 50
+    },
+    "chocolate_cake": {
+      "train": 158,
+      "val": 40,
+      "test": 50
+    },
+    "fried_rice": {
+      "train": 160,
+      "val": 40,
+      "test": 50
+    },
+    "hamburger": {
+      "train": 160,
+      "val": 40,
+      "test": 50
+    },
+    "ice_cream": {
+      "train": 160,
+      "val": 40,
+      "test": 50
+    },
+    "pad_thai": {
+      "train": 160,
+      "val": 40,
+      "test": 50
+    },
+    "pho": {
+      "train": 160,
+      "val": 40,
+      "test": 50
+    },
+    "pizza": {
+      "train": 160,
+      "val": 40,
+      "test": 50
+    },
+    "ramen": {
+      "train": 160,
+      "val": 40,
+      "test": 50
+    },
+    "steak": {
+      "train": 160,
+      "val": 40,
+      "test": 50
+    },
+    "sushi": {
+      "train": 160,
+      "val": 40,
+      "test": 50
+    },
+    "tacos": {
+      "train": 160,
+      "val": 40,
+      "test": 50
+    }
+  },
+  "demo_samples": [
+    {
+      "label": "caesar_salad",
+      "sample_id": "official_test_caesar_salad_0000",
+      "file": "data/samples/caesar_salad.jpg"
+    },
+    {
+      "label": "chocolate_cake",
+      "sample_id": "official_test_chocolate_cake_0000",
+      "file": "data/samples/chocolate_cake.jpg"
+    },
+    {
+      "label": "fried_rice",
+      "sample_id": "official_test_fried_rice_0000",
+      "file": "data/samples/fried_rice.jpg"
+    },
+    {
+      "label": "hamburger",
+      "sample_id": "official_test_hamburger_0000",
+      "file": "data/samples/hamburger.jpg"
+    },
+    {
+      "label": "ice_cream",
+      "sample_id": "official_test_ice_cream_0000",
+      "file": "data/samples/ice_cream.jpg"
+    },
+    {
+      "label": "pad_thai",
+      "sample_id": "official_test_pad_thai_0000",
+      "file": "data/samples/pad_thai.jpg"
+    },
+    {
+      "label": "pho",
+      "sample_id": "official_test_pho_0000",
+      "file": "data/samples/pho.jpg"
+    },
+    {
+      "label": "pizza",
+      "sample_id": "official_test_pizza_0000",
+      "file": "data/samples/pizza.jpg"
+    },
+    {
+      "label": "ramen",
+      "sample_id": "official_test_ramen_0000",
+      "file": "data/samples/ramen.jpg"
+    },
+    {
+      "label": "steak",
+      "sample_id": "official_test_steak_0000",
+      "file": "data/samples/steak.jpg"
+    },
+    {
+      "label": "sushi",
+      "sample_id": "official_test_sushi_0000",
+      "file": "data/samples/sushi.jpg"
+    },
+    {
+      "label": "tacos",
+      "sample_id": "official_test_tacos_0000",
+      "file": "data/samples/tacos.jpg"
+    }
+  ]
+}

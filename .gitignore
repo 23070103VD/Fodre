@@ -1,0 +1,24 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local SQLite database (auto-created at runtime)
+data/fodre.db
+data/*.db-journal
+
+# Raw / large training image cache (reproducible via `python -m src.dataset`)
+data/raw_food101/
+data/food101_subset/official_train/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
