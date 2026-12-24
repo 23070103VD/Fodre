@@ -4,7 +4,7 @@ Fair & Reproducible Training Pipeline for Fodre (INS3155 Computer Vision).
 Key guarantees:
   - Uses identical fixed CSV split manifests (`data/splits/train.csv`, `data/splits/val.csv`).
   - Applies data augmentation ONLY on the training split.
-  - Fits/uses identical optimizer (AdamW), cosine LR schedule, label smoothing, input size (224x224),
+  - Uses identical optimizer (AdamW), cosine LR schedule, label smoothing, input size (224x224),
     seed (42), and hardware across Model A (`resnet18`), Model B (`efficientnet_b0`), and
     Model C (`resnet18_cbam`).
   - Selects the best checkpoint strictly on the validation set (never touches test set).
@@ -78,7 +78,7 @@ class FoodManifestDataset(Dataset):
 def get_transforms(img_size: int = 224) -> Tuple[transforms.Compose, transforms.Compose]:
     train_tf = transforms.Compose(
         [
-            transforms.RandomResizedCrop(img_size, scale=(0.75, 1.0)),
+            transforms.RandomResizedCrop(img_size, scale=(0.72, 1.0)),
             transforms.RandomHorizontalFlip(p=0.5),
             transforms.RandomRotation(degrees=15),
             transforms.ColorJitter(brightness=0.2, contrast=0.2, saturation=0.2, hue=0.04),
@@ -103,6 +103,7 @@ def evaluate_loader(
     loader: DataLoader,
     criterion: nn.Module,
     device: torch.device,
+    use_amp: bool = False,
 ) -> Dict[str, float]:
     model.eval()
     total_loss = 0.0
@@ -112,8 +113,9 @@ def evaluate_loader(
     for images, targets, _ in loader:
         images = images.to(device, non_blocking=True)
         targets = targets.to(device, non_blocking=True)
-        logits = model(images)
-        loss = criterion(logits, targets)
+        with torch.amp.autocast("cuda", enabled=use_amp):
+            logits = model(images)
+            loss = criterion(logits, targets)
         total_loss += loss.item() * images.size(0)
         preds = logits.argmax(dim=1)
         all_preds.extend(preds.cpu().tolist())
@@ -131,13 +133,13 @@ def evaluate_loader(
 
 def train_single_model(
     model_name: str,
-    epochs: int = 8,
-    batch_size: int = 32,
-    lr: float = 3e-4,
+    epochs: int = 10,
+    batch_size: int = 64,
+    lr: float = 5e-4,
     weight_decay: float = 1e-4,
     img_size: int = 224,
     seed: int = 42,
-    num_workers: int = 0,
+    num_workers: int = 2,
 ) -> Dict:
     seed_everything(seed)
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
@@ -152,20 +154,12 @@ def train_single_model(
     val_ds = FoodManifestDataset(SPLITS_DIR / "val.csv", class_to_idx, transform=eval_tf)
 
     pin_mem = torch.cuda.is_available()
-    train_loader = DataLoader(
-        train_ds,
-        batch_size=batch_size,
-        shuffle=True,
-        num_workers=num_workers,
-        pin_memory=pin_mem,
-    )
-    val_loader = DataLoader(
-        val_ds,
-        batch_size=batch_size,
-        shuffle=False,
-        num_workers=num_workers,
-        pin_memory=pin_mem,
-    )
+    loader_kw = dict(num_workers=num_workers, pin_memory=pin_mem)
+    if num_workers > 0:
+        loader_kw["persistent_workers"] = True
+
+    train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True, **loader_kw)
+    val_loader = DataLoader(val_ds, batch_size=batch_size, shuffle=False, **loader_kw)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     device_name = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU"
@@ -180,7 +174,8 @@ def train_single_model(
 
     print(
         f"\n[Fodre Train] {MODEL_SPECS[model_name]['display_name']} | "
-        f"Params={total_params/1e6:.2f}M | Device={device_name} | Epochs={epochs}"
+        f"Classes={len(class_names)} | Params={total_params/1e6:.2f}M | "
+        f"Device={device_name} | Epochs={epochs} | Batch={batch_size}"
     )
 
     history: List[Dict] = []
@@ -216,7 +211,7 @@ def train_single_model(
         scheduler.step()
         train_loss = running_loss / max(total, 1)
         train_acc = correct / max(total, 1)
-        val_metrics = evaluate_loader(model, val_loader, criterion, device)
+        val_metrics = evaluate_loader(model, val_loader, criterion, device, use_amp=use_amp)
         ep_time = time.perf_counter() - ep_start
 
         row = {
@@ -234,7 +229,8 @@ def train_single_model(
             f"  Epoch {epoch:02d}/{epochs} ({ep_time:.1f}s) | "
             f"train_loss={train_loss:.4f} train_acc={train_acc*100:.1f}% | "
             f"val_loss={val_metrics['loss']:.4f} val_acc={val_metrics['acc']*100:.1f}% "
-            f"val_F1={val_metrics['macro_f1']*100:.1f}%"
+            f"val_F1={val_metrics['macro_f1']*100:.1f}%",
+            flush=True,
         )
 
         if val_metrics["macro_f1"] > best_val_f1:
@@ -269,6 +265,7 @@ def train_single_model(
     result = {
         "model_name": model_name,
         "display_name": MODEL_SPECS[model_name]["display_name"],
+        "num_classes": len(class_names),
         "total_params": total_params,
         "trainable_params": trainable_params,
         "best_epoch": best_epoch,
@@ -331,9 +328,10 @@ def main() -> None:
         default=["resnet18", "efficientnet_b0", "resnet18_cbam"],
         choices=list(MODEL_SPECS.keys()),
     )
-    parser.add_argument("--epochs", type=int, default=8)
-    parser.add_argument("--batch-size", type=int, default=32)
-    parser.add_argument("--lr", type=float, default=3e-4)
+    parser.add_argument("--epochs", type=int, default=10)
+    parser.add_argument("--batch-size", type=int, default=64)
+    parser.add_argument("--lr", type=float, default=5e-4)
+    parser.add_argument("--num-workers", type=int, default=2)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
@@ -345,6 +343,7 @@ def main() -> None:
             batch_size=args.batch_size,
             lr=args.lr,
             seed=args.seed,
+            num_workers=args.num_workers,
         )
 
     plot_training_curves(all_histories)

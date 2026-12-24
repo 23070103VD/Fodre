@@ -4,102 +4,736 @@
   "official_url": "https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/",
   "seed": 42,
   "val_ratio_of_official_train": 0.2,
-  "num_classes": 12,
+  "num_classes": 101,
   "classes": [
+    "apple_pie",
+    "baby_back_ribs",
+    "baklava",
+    "beef_carpaccio",
+    "beef_tartare",
+    "beet_salad",
+    "beignets",
+    "bibimbap",
+    "bread_pudding",
+    "breakfast_burrito",
+    "bruschetta",
     "caesar_salad",
+    "cannoli",
+    "caprese_salad",
+    "carrot_cake",
+    "ceviche",
+    "cheese_plate",
+    "cheesecake",
+    "chicken_curry",
+    "chicken_quesadilla",
+    "chicken_wings",
     "chocolate_cake",
+    "chocolate_mousse",
+    "churros",
+    "clam_chowder",
+    "club_sandwich",
+    "crab_cakes",
+    "creme_brulee",
+    "croque_madame",
+    "cup_cakes",
+    "deviled_eggs",
+    "donuts",
+    "dumplings",
+    "edamame",
+    "eggs_benedict",
+    "escargots",
+    "falafel",
+    "filet_mignon",
+    "fish_and_chips",
+    "foie_gras",
+    "french_fries",
+    "french_onion_soup",
+    "french_toast",
+    "fried_calamari",
     "fried_rice",
+    "frozen_yogurt",
+    "garlic_bread",
+    "gnocchi",
+    "greek_salad",
+    "grilled_cheese_sandwich",
+    "grilled_salmon",
+    "guacamole",
+    "gyoza",
     "hamburger",
+    "hot_and_sour_soup",
+    "hot_dog",
+    "huevos_rancheros",
+    "hummus",
     "ice_cream",
+    "lasagna",
+    "lobster_bisque",
+    "lobster_roll_sandwich",
+    "macaroni_and_cheese",
+    "macarons",
+    "miso_soup",
+    "mussels",
+    "nachos",
+    "omelette",
+    "onion_rings",
+    "oysters",
     "pad_thai",
+    "paella",
+    "pancakes",
+    "panna_cotta",
+    "peking_duck",
     "pho",
     "pizza",
+    "pork_chop",
+    "poutine",
+    "prime_rib",
+    "pulled_pork_sandwich",
     "ramen",
+    "ravioli",
+    "red_velvet_cake",
+    "risotto",
+    "samosa",
+    "sashimi",
+    "scallops",
+    "seaweed_salad",
+    "shrimp_and_grits",
+    "spaghetti_bolognese",
+    "spaghetti_carbonara",
+    "spring_rolls",
     "steak",
+    "strawberry_shortcake",
     "sushi",
-    "tacos"
+    "tacos",
+    "takoyaki",
+    "tiramisu",
+    "tuna_tartare",
+    "waffles"
   ],
   "totals": {
-    "train": 1918,
-    "val": 480,
-    "test": 600,
-    "grand_total": 2998
+    "train": 9692,
+    "val": 2424,
+    "test": 2525,
+    "grand_total": 14641
   },
   "leakage_audit": {
     "official_test_isolated": true,
     "exact_cross_split_duplicates_removed": 0,
-    "near_cross_split_duplicates_removed": 0,
+    "near_cross_split_duplicates_removed": 3,
     "dhash_hamming_threshold": 4,
-    "internal_train_duplicates_removed": 2,
+    "internal_train_duplicates_removed": 1,
     "cross_split_sha256_overlap_after_cleaning": 0
   },
   "per_class_counts": {
+    "apple_pie": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "baby_back_ribs": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "baklava": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "beef_carpaccio": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "beef_tartare": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "beet_salad": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "beignets": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "bibimbap": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "bread_pudding": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "breakfast_burrito": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "bruschetta": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
     "caesar_salad": {
-      "train": 160,
-      "val": 40,
-      "test": 50
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "cannoli": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "caprese_salad": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "carrot_cake": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "ceviche": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "cheese_plate": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "cheesecake": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "chicken_curry": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "chicken_quesadilla": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "chicken_wings": {
+      "train": 96,
+      "val": 24,
+      "test": 25
     },
     "chocolate_cake": {
-      "train": 158,
-      "val": 40,
-      "test": 50
+      "train": 95,
+      "val": 24,
+      "test": 25
+    },
+    "chocolate_mousse": {
+      "train": 95,
+      "val": 24,
+      "test": 25
+    },
+    "churros": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "clam_chowder": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "club_sandwich": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "crab_cakes": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "creme_brulee": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "croque_madame": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "cup_cakes": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "deviled_eggs": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "donuts": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "dumplings": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "edamame": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "eggs_benedict": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "escargots": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "falafel": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "filet_mignon": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "fish_and_chips": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "foie_gras": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "french_fries": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "french_onion_soup": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "french_toast": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "fried_calamari": {
+      "train": 96,
+      "val": 24,
+      "test": 25
     },
     "fried_rice": {
-      "train": 160,
-      "val": 40,
-      "test": 50
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "frozen_yogurt": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "garlic_bread": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "gnocchi": {
+      "train": 95,
+      "val": 24,
+      "test": 25
+    },
+    "greek_salad": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "grilled_cheese_sandwich": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "grilled_salmon": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "guacamole": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "gyoza": {
+      "train": 96,
+      "val": 24,
+      "test": 25
     },
     "hamburger": {
-      "train": 160,
-      "val": 40,
-      "test": 50
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "hot_and_sour_soup": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "hot_dog": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "huevos_rancheros": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "hummus": {
+      "train": 96,
+      "val": 24,
+      "test": 25
     },
     "ice_cream": {
-      "train": 160,
-      "val": 40,
-      "test": 50
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "lasagna": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "lobster_bisque": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "lobster_roll_sandwich": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "macaroni_and_cheese": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "macarons": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "miso_soup": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "mussels": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "nachos": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "omelette": {
+      "train": 95,
+      "val": 24,
+      "test": 25
+    },
+    "onion_rings": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "oysters": {
+      "train": 96,
+      "val": 24,
+      "test": 25
     },
     "pad_thai": {
-      "train": 160,
-      "val": 40,
-      "test": 50
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "paella": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "pancakes": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "panna_cotta": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "peking_duck": {
+      "train": 96,
+      "val": 24,
+      "test": 25
     },
     "pho": {
-      "train": 160,
-      "val": 40,
-      "test": 50
+      "train": 96,
+      "val": 24,
+      "test": 25
     },
     "pizza": {
-      "train": 160,
-      "val": 40,
-      "test": 50
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "pork_chop": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "poutine": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "prime_rib": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "pulled_pork_sandwich": {
+      "train": 96,
+      "val": 24,
+      "test": 25
     },
     "ramen": {
-      "train": 160,
-      "val": 40,
-      "test": 50
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "ravioli": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "red_velvet_cake": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "risotto": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "samosa": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "sashimi": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "scallops": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "seaweed_salad": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "shrimp_and_grits": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "spaghetti_bolognese": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "spaghetti_carbonara": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "spring_rolls": {
+      "train": 96,
+      "val": 24,
+      "test": 25
     },
     "steak": {
-      "train": 160,
-      "val": 40,
-      "test": 50
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "strawberry_shortcake": {
+      "train": 96,
+      "val": 24,
+      "test": 25
     },
     "sushi": {
-      "train": 160,
-      "val": 40,
-      "test": 50
+      "train": 96,
+      "val": 24,
+      "test": 25
     },
     "tacos": {
-      "train": 160,
-      "val": 40,
-      "test": 50
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "takoyaki": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "tiramisu": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "tuna_tartare": {
+      "train": 96,
+      "val": 24,
+      "test": 25
+    },
+    "waffles": {
+      "train": 96,
+      "val": 24,
+      "test": 25
     }
   },
   "demo_samples": [
     {
+      "label": "apple_pie",
+      "sample_id": "official_test_apple_pie_0000",
+      "file": "data/samples/apple_pie.jpg"
+    },
+    {
+      "label": "baby_back_ribs",
+      "sample_id": "official_test_baby_back_ribs_0000",
+      "file": "data/samples/baby_back_ribs.jpg"
+    },
+    {
+      "label": "baklava",
+      "sample_id": "official_test_baklava_0000",
+      "file": "data/samples/baklava.jpg"
+    },
+    {
+      "label": "beef_carpaccio",
+      "sample_id": "official_test_beef_carpaccio_0000",
+      "file": "data/samples/beef_carpaccio.jpg"
+    },
+    {
+      "label": "beef_tartare",
+      "sample_id": "official_test_beef_tartare_0000",
+      "file": "data/samples/beef_tartare.jpg"
+    },
+    {
+      "label": "beet_salad",
+      "sample_id": "official_test_beet_salad_0000",
+      "file": "data/samples/beet_salad.jpg"
+    },
+    {
+      "label": "beignets",
+      "sample_id": "official_test_beignets_0000",
+      "file": "data/samples/beignets.jpg"
+    },
+    {
+      "label": "bibimbap",
+      "sample_id": "official_test_bibimbap_0000",
+      "file": "data/samples/bibimbap.jpg"
+    },
+    {
+      "label": "bread_pudding",
+      "sample_id": "official_test_bread_pudding_0000",
+      "file": "data/samples/bread_pudding.jpg"
+    },
+    {
+      "label": "breakfast_burrito",
+      "sample_id": "official_test_breakfast_burrito_0000",
+      "file": "data/samples/breakfast_burrito.jpg"
+    },
+    {
+      "label": "bruschetta",
+      "sample_id": "official_test_bruschetta_0000",
+      "file": "data/samples/bruschetta.jpg"
+    },
+    {
       "label": "caesar_salad",
       "sample_id": "official_test_caesar_salad_0000",
       "file": "data/samples/caesar_salad.jpg"
+    },
+    {
+      "label": "cannoli",
+      "sample_id": "official_test_cannoli_0000",
+      "file": "data/samples/cannoli.jpg"
+    },
+    {
+      "label": "caprese_salad",
+      "sample_id": "official_test_caprese_salad_0000",
+      "file": "data/samples/caprese_salad.jpg"
+    },
+    {
+      "label": "carrot_cake",
+      "sample_id": "official_test_carrot_cake_0000",
+      "file": "data/samples/carrot_cake.jpg"
+    },
+    {
+      "label": "ceviche",
+      "sample_id": "official_test_ceviche_0000",
+      "file": "data/samples/ceviche.jpg"
+    },
+    {
+      "label": "cheese_plate",
+      "sample_id": "official_test_cheese_plate_0000",
+      "file": "data/samples/cheese_plate.jpg"
+    },
+    {
+      "label": "cheesecake",
+      "sample_id": "official_test_cheesecake_0000",
+      "file": "data/samples/cheesecake.jpg"
+    },
+    {
+      "label": "chicken_curry",
+      "sample_id": "official_test_chicken_curry_0000",
+      "file": "data/samples/chicken_curry.jpg"
+    },
+    {
+      "label": "chicken_quesadilla",
+      "sample_id": "official_test_chicken_quesadilla_0000",
+      "file": "data/samples/chicken_quesadilla.jpg"
+    },
+    {
+      "label": "chicken_wings",
+      "sample_id": "official_test_chicken_wings_0000",
+      "file": "data/samples/chicken_wings.jpg"
     },
     {
       "label": "chocolate_cake",
@@ -107,9 +741,159 @@
       "file": "data/samples/chocolate_cake.jpg"
     },
     {
+      "label": "chocolate_mousse",
+      "sample_id": "official_test_chocolate_mousse_0000",
+      "file": "data/samples/chocolate_mousse.jpg"
+    },
+    {
+      "label": "churros",
+      "sample_id": "official_test_churros_0000",
+      "file": "data/samples/churros.jpg"
+    },
+    {
+      "label": "clam_chowder",
+      "sample_id": "official_test_clam_chowder_0000",
+      "file": "data/samples/clam_chowder.jpg"
+    },
+    {
+      "label": "club_sandwich",
+      "sample_id": "official_test_club_sandwich_0000",
+      "file": "data/samples/club_sandwich.jpg"
+    },
+    {
+      "label": "crab_cakes",
+      "sample_id": "official_test_crab_cakes_0000",
+      "file": "data/samples/crab_cakes.jpg"
+    },
+    {
+      "label": "creme_brulee",
+      "sample_id": "official_test_creme_brulee_0000",
+      "file": "data/samples/creme_brulee.jpg"
+    },
+    {
+      "label": "croque_madame",
+      "sample_id": "official_test_croque_madame_0000",
+      "file": "data/samples/croque_madame.jpg"
+    },
+    {
+      "label": "cup_cakes",
+      "sample_id": "official_test_cup_cakes_0000",
+      "file": "data/samples/cup_cakes.jpg"
+    },
+    {
+      "label": "deviled_eggs",
+      "sample_id": "official_test_deviled_eggs_0000",
+      "file": "data/samples/deviled_eggs.jpg"
+    },
+    {
+      "label": "donuts",
+      "sample_id": "official_test_donuts_0000",
+      "file": "data/samples/donuts.jpg"
+    },
+    {
+      "label": "dumplings",
+      "sample_id": "official_test_dumplings_0000",
+      "file": "data/samples/dumplings.jpg"
+    },
+    {
+      "label": "edamame",
+      "sample_id": "official_test_edamame_0000",
+      "file": "data/samples/edamame.jpg"
+    },
+    {
+      "label": "eggs_benedict",
+      "sample_id": "official_test_eggs_benedict_0000",
+      "file": "data/samples/eggs_benedict.jpg"
+    },
+    {
+      "label": "escargots",
+      "sample_id": "official_test_escargots_0000",
+      "file": "data/samples/escargots.jpg"
+    },
+    {
+      "label": "falafel",
+      "sample_id": "official_test_falafel_0000",
+      "file": "data/samples/falafel.jpg"
+    },
+    {
+      "label": "filet_mignon",
+      "sample_id": "official_test_filet_mignon_0000",
+      "file": "data/samples/filet_mignon.jpg"
+    },
+    {
+      "label": "fish_and_chips",
+      "sample_id": "official_test_fish_and_chips_0000",
+      "file": "data/samples/fish_and_chips.jpg"
+    },
+    {
+      "label": "foie_gras",
+      "sample_id": "official_test_foie_gras_0000",
+      "file": "data/samples/foie_gras.jpg"
+    },
+    {
+      "label": "french_fries",
+      "sample_id": "official_test_french_fries_0000",
+      "file": "data/samples/french_fries.jpg"
+    },
+    {
+      "label": "french_onion_soup",
+      "sample_id": "official_test_french_onion_soup_0000",
+      "file": "data/samples/french_onion_soup.jpg"
+    },
+    {
+      "label": "french_toast",
+      "sample_id": "official_test_french_toast_0000",
+      "file": "data/samples/french_toast.jpg"
+    },
+    {
+      "label": "fried_calamari",
+      "sample_id": "official_test_fried_calamari_0000",
+      "file": "data/samples/fried_calamari.jpg"
+    },
+    {
       "label": "fried_rice",
       "sample_id": "official_test_fried_rice_0000",
       "file": "data/samples/fried_rice.jpg"
+    },
+    {
+      "label": "frozen_yogurt",
+      "sample_id": "official_test_frozen_yogurt_0000",
+      "file": "data/samples/frozen_yogurt.jpg"
+    },
+    {
+      "label": "garlic_bread",
+      "sample_id": "official_test_garlic_bread_0000",
+      "file": "data/samples/garlic_bread.jpg"
+    },
+    {
+      "label": "gnocchi",
+      "sample_id": "official_test_gnocchi_0000",
+      "file": "data/samples/gnocchi.jpg"
+    },
+    {
+      "label": "greek_salad",
+      "sample_id": "official_test_greek_salad_0000",
+      "file": "data/samples/greek_salad.jpg"
+    },
+    {
+      "label": "grilled_cheese_sandwich",
+      "sample_id": "official_test_grilled_cheese_sandwich_0000",
+      "file": "data/samples/grilled_cheese_sandwich.jpg"
+    },
+    {
+      "label": "grilled_salmon",
+      "sample_id": "official_test_grilled_salmon_0000",
+      "file": "data/samples/grilled_salmon.jpg"
+    },
+    {
+      "label": "guacamole",
+      "sample_id": "official_test_guacamole_0000",
+      "file": "data/samples/guacamole.jpg"
+    },
+    {
+      "label": "gyoza",
+      "sample_id": "official_test_gyoza_0000",
+      "file": "data/samples/gyoza.jpg"
     },
     {
       "label": "hamburger",
@@ -117,14 +901,109 @@
       "file": "data/samples/hamburger.jpg"
     },
     {
+      "label": "hot_and_sour_soup",
+      "sample_id": "official_test_hot_and_sour_soup_0000",
+      "file": "data/samples/hot_and_sour_soup.jpg"
+    },
+    {
+      "label": "hot_dog",
+      "sample_id": "official_test_hot_dog_0000",
+      "file": "data/samples/hot_dog.jpg"
+    },
+    {
+      "label": "huevos_rancheros",
+      "sample_id": "official_test_huevos_rancheros_0000",
+      "file": "data/samples/huevos_rancheros.jpg"
+    },
+    {
+      "label": "hummus",
+      "sample_id": "official_test_hummus_0000",
+      "file": "data/samples/hummus.jpg"
+    },
+    {
       "label": "ice_cream",
       "sample_id": "official_test_ice_cream_0000",
       "file": "data/samples/ice_cream.jpg"
     },
     {
+      "label": "lasagna",
+      "sample_id": "official_test_lasagna_0000",
+      "file": "data/samples/lasagna.jpg"
+    },
+    {
+      "label": "lobster_bisque",
+      "sample_id": "official_test_lobster_bisque_0000",
+      "file": "data/samples/lobster_bisque.jpg"
+    },
+    {
+      "label": "lobster_roll_sandwich",
+      "sample_id": "official_test_lobster_roll_sandwich_0000",
+      "file": "data/samples/lobster_roll_sandwich.jpg"
+    },
+    {
+      "label": "macaroni_and_cheese",
+      "sample_id": "official_test_macaroni_and_cheese_0000",
+      "file": "data/samples/macaroni_and_cheese.jpg"
+    },
+    {
+      "label": "macarons",
+      "sample_id": "official_test_macarons_0000",
+      "file": "data/samples/macarons.jpg"
+    },
+    {
+      "label": "miso_soup",
+      "sample_id": "official_test_miso_soup_0000",
+      "file": "data/samples/miso_soup.jpg"
+    },
+    {
+      "label": "mussels",
+      "sample_id": "official_test_mussels_0000",
+      "file": "data/samples/mussels.jpg"
+    },
+    {
+      "label": "nachos",
+      "sample_id": "official_test_nachos_0000",
+      "file": "data/samples/nachos.jpg"
+    },
+    {
+      "label": "omelette",
+      "sample_id": "official_test_omelette_0000",
+      "file": "data/samples/omelette.jpg"
+    },
+    {
+      "label": "onion_rings",
+      "sample_id": "official_test_onion_rings_0000",
+      "file": "data/samples/onion_rings.jpg"
+    },
+    {
+      "label": "oysters",
+      "sample_id": "official_test_oysters_0000",
+      "file": "data/samples/oysters.jpg"
+    },
+    {
       "label": "pad_thai",
       "sample_id": "official_test_pad_thai_0000",
       "file": "data/samples/pad_thai.jpg"
+    },
+    {
+      "label": "paella",
+      "sample_id": "official_test_paella_0000",
+      "file": "data/samples/paella.jpg"
+    },
+    {
+      "label": "pancakes",
+      "sample_id": "official_test_pancakes_0000",
+      "file": "data/samples/pancakes.jpg"
+    },
+    {
+      "label": "panna_cotta",
+      "sample_id": "official_test_panna_cotta_0000",
+      "file": "data/samples/panna_cotta.jpg"
+    },
+    {
+      "label": "peking_duck",
+      "sample_id": "official_test_peking_duck_0000",
+      "file": "data/samples/peking_duck.jpg"
     },
     {
       "label": "pho",
@@ -137,14 +1016,94 @@
       "file": "data/samples/pizza.jpg"
     },
     {
+      "label": "pork_chop",
+      "sample_id": "official_test_pork_chop_0000",
+      "file": "data/samples/pork_chop.jpg"
+    },
+    {
+      "label": "poutine",
+      "sample_id": "official_test_poutine_0000",
+      "file": "data/samples/poutine.jpg"
+    },
+    {
+      "label": "prime_rib",
+      "sample_id": "official_test_prime_rib_0000",
+      "file": "data/samples/prime_rib.jpg"
+    },
+    {
+      "label": "pulled_pork_sandwich",
+      "sample_id": "official_test_pulled_pork_sandwich_0000",
+      "file": "data/samples/pulled_pork_sandwich.jpg"
+    },
+    {
       "label": "ramen",
       "sample_id": "official_test_ramen_0000",
       "file": "data/samples/ramen.jpg"
     },
     {
+      "label": "ravioli",
+      "sample_id": "official_test_ravioli_0000",
+      "file": "data/samples/ravioli.jpg"
+    },
+    {
+      "label": "red_velvet_cake",
+      "sample_id": "official_test_red_velvet_cake_0000",
+      "file": "data/samples/red_velvet_cake.jpg"
+    },
+    {
+      "label": "risotto",
+      "sample_id": "official_test_risotto_0000",
+      "file": "data/samples/risotto.jpg"
+    },
+    {
+      "label": "samosa",
+      "sample_id": "official_test_samosa_0000",
+      "file": "data/samples/samosa.jpg"
+    },
+    {
+      "label": "sashimi",
+      "sample_id": "official_test_sashimi_0000",
+      "file": "data/samples/sashimi.jpg"
+    },
+    {
+      "label": "scallops",
+      "sample_id": "official_test_scallops_0000",
+      "file": "data/samples/scallops.jpg"
+    },
+    {
+      "label": "seaweed_salad",
+      "sample_id": "official_test_seaweed_salad_0000",
+      "file": "data/samples/seaweed_salad.jpg"
+    },
+    {
+      "label": "shrimp_and_grits",
+      "sample_id": "official_test_shrimp_and_grits_0000",
+      "file": "data/samples/shrimp_and_grits.jpg"
+    },
+    {
+      "label": "spaghetti_bolognese",
+      "sample_id": "official_test_spaghetti_bolognese_0000",
+      "file": "data/samples/spaghetti_bolognese.jpg"
+    },
+    {
+      "label": "spaghetti_carbonara",
+      "sample_id": "official_test_spaghetti_carbonara_0000",
+      "file": "data/samples/spaghetti_carbonara.jpg"
+    },
+    {
+      "label": "spring_rolls",
+      "sample_id": "official_test_spring_rolls_0000",
+      "file": "data/samples/spring_rolls.jpg"
+    },
+    {
       "label": "steak",
       "sample_id": "official_test_steak_0000",
       "file": "data/samples/steak.jpg"
+    },
+    {
+      "label": "strawberry_shortcake",
+      "sample_id": "official_test_strawberry_shortcake_0000",
+      "file": "data/samples/strawberry_shortcake.jpg"
     },
     {
       "label": "sushi",
@@ -155,6 +1114,26 @@
       "label": "tacos",
       "sample_id": "official_test_tacos_0000",
       "file": "data/samples/tacos.jpg"
+    },
+    {
+      "label": "takoyaki",
+      "sample_id": "official_test_takoyaki_0000",
+      "file": "data/samples/takoyaki.jpg"
+    },
+    {
+      "label": "tiramisu",
+      "sample_id": "official_test_tiramisu_0000",
+      "file": "data/samples/tiramisu.jpg"
+    },
+    {
+      "label": "tuna_tartare",
+      "sample_id": "official_test_tuna_tartare_0000",
+      "file": "data/samples/tuna_tartare.jpg"
+    },
+    {
+      "label": "waffles",
+      "sample_id": "official_test_waffles_0000",
+      "file": "data/samples/waffles.jpg"
     }
   ]
 }

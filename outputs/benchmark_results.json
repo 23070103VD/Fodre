@@ -1,19 +1,109 @@
 {
-  "evaluated_at": "2026-12-21 12:06:23",
-  "dataset": "Food-101 (ETH Zurich, Bossard et al., ECCV 2014) \u2014 Curated 12-Class Held-Out Test Split",
+  "evaluated_at": "2026-12-24 13:21:25",
+  "dataset": "Food-101 (ETH Zurich, Bossard et al., ECCV 2014) \u2014 Full 101-Class Held-Out Test Split",
+  "num_classes": 101,
   "class_names": [
+    "apple_pie",
+    "baby_back_ribs",
+    "baklava",
+    "beef_carpaccio",
+    "beef_tartare",
+    "beet_salad",
+    "beignets",
+    "bibimbap",
+    "bread_pudding",
+    "breakfast_burrito",
+    "bruschetta",
     "caesar_salad",
+    "cannoli",
+    "caprese_salad",
+    "carrot_cake",
+    "ceviche",
+    "cheese_plate",
+    "cheesecake",
+    "chicken_curry",
+    "chicken_quesadilla",
+    "chicken_wings",
     "chocolate_cake",
+    "chocolate_mousse",
+    "churros",
+    "clam_chowder",
+    "club_sandwich",
+    "crab_cakes",
+    "creme_brulee",
+    "croque_madame",
+    "cup_cakes",
+    "deviled_eggs",
+    "donuts",
+    "dumplings",
+    "edamame",
+    "eggs_benedict",
+    "escargots",
+    "falafel",
+    "filet_mignon",
+    "fish_and_chips",
+    "foie_gras",
+    "french_fries",
+    "french_onion_soup",
+    "french_toast",
+    "fried_calamari",
     "fried_rice",
+    "frozen_yogurt",
+    "garlic_bread",
+    "gnocchi",
+    "greek_salad",
+    "grilled_cheese_sandwich",
+    "grilled_salmon",
+    "guacamole",
+    "gyoza",
     "hamburger",
+    "hot_and_sour_soup",
+    "hot_dog",
+    "huevos_rancheros",
+    "hummus",
     "ice_cream",
+    "lasagna",
+    "lobster_bisque",
+    "lobster_roll_sandwich",
+    "macaroni_and_cheese",
+    "macarons",
+    "miso_soup",
+    "mussels",
+    "nachos",
+    "omelette",
+    "onion_rings",
+    "oysters",
     "pad_thai",
+    "paella",
+    "pancakes",
+    "panna_cotta",
+    "peking_duck",
     "pho",
     "pizza",
+    "pork_chop",
+    "poutine",
+    "prime_rib",
+    "pulled_pork_sandwich",
     "ramen",
+    "ravioli",
+    "red_velvet_cake",
+    "risotto",
+    "samosa",
+    "sashimi",
+    "scallops",
+    "seaweed_salad",
+    "shrimp_and_grits",
+    "spaghetti_bolognese",
+    "spaghetti_carbonara",
+    "spring_rolls",
     "steak",
+    "strawberry_shortcake",
     "sushi",
-    "tacos"
+    "tacos",
+    "takoyaki",
+    "tiramisu",
+    "tuna_tartare",
+    "waffles"
   ],
   "models": {
     "resnet18": {
@@ -22,409 +112,795 @@
       "short_name": "ResNet-18",
       "role": "Baseline CNN",
       "pretrained_source": "TorchVision ResNet18_Weights.IMAGENET1K_V1",
-      "num_test_samples": 600,
-      "test_acc": 0.8917,
-      "top3_acc": 0.9767,
-      "macro_f1": 0.8924,
-      "weighted_f1": 0.8924,
-      "params_m": 11.18,
-      "total_params": 11182668,
-      "checkpoint_mb": 42.74,
-      "latency_ms": 2.87,
+      "num_classes": 101,
+      "num_test_samples": 2525,
+      "test_acc": 0.6705,
+      "top3_acc": 0.8341,
+      "top5_acc": 0.8943,
+      "macro_f1": 0.6689,
+      "weighted_f1": 0.6689,
+      "params_m": 11.23,
+      "total_params": 11228325,
+      "checkpoint_mb": 42.91,
+      "latency_ms": 2.79,
       "latency_device": "NVIDIA GeForce RTX 2050",
-      "latency_cpu_ms": 15.91,
-      "best_epoch": 7,
-      "best_val_macro_f1": 0.8286,
-      "train_sec": 191.03,
-      "confusion_matrix": [
-        [
-          46,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          2
-        ],
-        [
-          0,
-          47,
-          0,
-          1,
-          0,
-          0,
-          1,
-          0,
-          0,
-          1,
-          0,
-          0
-        ],
-        [
-          1,
-          0,
-          45,
-          1,
-          0,
-          0,
-          0,
-          1,
-          0,
-          1,
-          0,
-          1
-        ],
-        [
-          0,
-          0,
-          0,
-          46,
-          0,
-          0,
-          0,
-          0,
-          0,
-          3,
-          0,
-          1
-        ],
-        [
-          0,
-          2,
-          0,
-          1,
-          43,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          4
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          49,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1
-        ],
-        [
-          1,
-          0,
-          0,
-          0,
-          0,
-          2,
-          44,
-          0,
-          1,
-          1,
-          0,
-          1
-        ],
-        [
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          1,
-          45,
-          0,
-          0,
-          0,
-          3
-        ],
-        [
-          1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          3,
-          0,
-          45,
-          0,
-          0,
-          0
-        ],
-        [
-          1,
-          5,
-          1,
-          1,
-          0,
-          0,
-          0,
-          1,
-          1,
-          40,
-          0,
-          0
-        ],
-        [
-          1,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          46,
-          2
-        ],
-        [
-          2,
-          1,
-          1,
-          3,
-          0,
-          0,
-          1,
-          0,
-          2,
-          0,
-          1,
-          39
-        ]
-      ],
+      "latency_cpu_ms": 15.32,
+      "best_epoch": 10,
+      "best_val_macro_f1": 0.6033,
+      "train_sec": 351.18,
       "confusion_matrix_png": "outputs/cm_resnet18.png",
       "per_class": {
+        "apple_pie": {
+          "precision": 0.4483,
+          "recall": 0.52,
+          "f1": 0.4815,
+          "support": 25
+        },
+        "baby_back_ribs": {
+          "precision": 0.7647,
+          "recall": 0.52,
+          "f1": 0.619,
+          "support": 25
+        },
+        "baklava": {
+          "precision": 0.7308,
+          "recall": 0.76,
+          "f1": 0.7451,
+          "support": 25
+        },
+        "beef_carpaccio": {
+          "precision": 0.75,
+          "recall": 0.72,
+          "f1": 0.7347,
+          "support": 25
+        },
+        "beef_tartare": {
+          "precision": 0.6667,
+          "recall": 0.56,
+          "f1": 0.6087,
+          "support": 25
+        },
+        "beet_salad": {
+          "precision": 0.75,
+          "recall": 0.48,
+          "f1": 0.5854,
+          "support": 25
+        },
+        "beignets": {
+          "precision": 0.9259,
+          "recall": 1.0,
+          "f1": 0.9615,
+          "support": 25
+        },
+        "bibimbap": {
+          "precision": 0.9,
+          "recall": 0.72,
+          "f1": 0.8,
+          "support": 25
+        },
+        "bread_pudding": {
+          "precision": 0.5294,
+          "recall": 0.36,
+          "f1": 0.4286,
+          "support": 25
+        },
+        "breakfast_burrito": {
+          "precision": 0.5833,
+          "recall": 0.56,
+          "f1": 0.5714,
+          "support": 25
+        },
+        "bruschetta": {
+          "precision": 0.5833,
+          "recall": 0.56,
+          "f1": 0.5714,
+          "support": 25
+        },
         "caesar_salad": {
-          "precision": 0.8679,
-          "recall": 0.92,
-          "f1": 0.8932,
-          "support": 50
+          "precision": 0.8,
+          "recall": 0.96,
+          "f1": 0.8727,
+          "support": 25
+        },
+        "cannoli": {
+          "precision": 0.5926,
+          "recall": 0.64,
+          "f1": 0.6154,
+          "support": 25
+        },
+        "caprese_salad": {
+          "precision": 0.7619,
+          "recall": 0.64,
+          "f1": 0.6957,
+          "support": 25
+        },
+        "carrot_cake": {
+          "precision": 0.6552,
+          "recall": 0.76,
+          "f1": 0.7037,
+          "support": 25
+        },
+        "ceviche": {
+          "precision": 0.4138,
+          "recall": 0.48,
+          "f1": 0.4444,
+          "support": 25
+        },
+        "cheese_plate": {
+          "precision": 0.875,
+          "recall": 0.84,
+          "f1": 0.8571,
+          "support": 25
+        },
+        "cheesecake": {
+          "precision": 0.5417,
+          "recall": 0.52,
+          "f1": 0.5306,
+          "support": 25
+        },
+        "chicken_curry": {
+          "precision": 0.5625,
+          "recall": 0.36,
+          "f1": 0.439,
+          "support": 25
+        },
+        "chicken_quesadilla": {
+          "precision": 0.5926,
+          "recall": 0.64,
+          "f1": 0.6154,
+          "support": 25
+        },
+        "chicken_wings": {
+          "precision": 0.6129,
+          "recall": 0.76,
+          "f1": 0.6786,
+          "support": 25
         },
         "chocolate_cake": {
-          "precision": 0.8393,
-          "recall": 0.94,
-          "f1": 0.8868,
-          "support": 50
+          "precision": 0.5238,
+          "recall": 0.44,
+          "f1": 0.4783,
+          "support": 25
+        },
+        "chocolate_mousse": {
+          "precision": 0.32,
+          "recall": 0.32,
+          "f1": 0.32,
+          "support": 25
+        },
+        "churros": {
+          "precision": 0.7778,
+          "recall": 0.84,
+          "f1": 0.8077,
+          "support": 25
+        },
+        "clam_chowder": {
+          "precision": 0.8148,
+          "recall": 0.88,
+          "f1": 0.8462,
+          "support": 25
+        },
+        "club_sandwich": {
+          "precision": 0.8636,
+          "recall": 0.76,
+          "f1": 0.8085,
+          "support": 25
+        },
+        "crab_cakes": {
+          "precision": 0.5652,
+          "recall": 0.52,
+          "f1": 0.5417,
+          "support": 25
+        },
+        "creme_brulee": {
+          "precision": 1.0,
+          "recall": 0.84,
+          "f1": 0.913,
+          "support": 25
+        },
+        "croque_madame": {
+          "precision": 0.7333,
+          "recall": 0.88,
+          "f1": 0.8,
+          "support": 25
+        },
+        "cup_cakes": {
+          "precision": 0.6286,
+          "recall": 0.88,
+          "f1": 0.7333,
+          "support": 25
+        },
+        "deviled_eggs": {
+          "precision": 0.8333,
+          "recall": 0.8,
+          "f1": 0.8163,
+          "support": 25
+        },
+        "donuts": {
+          "precision": 0.6429,
+          "recall": 0.72,
+          "f1": 0.6792,
+          "support": 25
+        },
+        "dumplings": {
+          "precision": 0.75,
+          "recall": 0.84,
+          "f1": 0.7925,
+          "support": 25
+        },
+        "edamame": {
+          "precision": 1.0,
+          "recall": 0.92,
+          "f1": 0.9583,
+          "support": 25
+        },
+        "eggs_benedict": {
+          "precision": 0.875,
+          "recall": 0.84,
+          "f1": 0.8571,
+          "support": 25
+        },
+        "escargots": {
+          "precision": 0.7778,
+          "recall": 0.84,
+          "f1": 0.8077,
+          "support": 25
+        },
+        "falafel": {
+          "precision": 0.7391,
+          "recall": 0.68,
+          "f1": 0.7083,
+          "support": 25
+        },
+        "filet_mignon": {
+          "precision": 0.4167,
+          "recall": 0.4,
+          "f1": 0.4082,
+          "support": 25
+        },
+        "fish_and_chips": {
+          "precision": 0.8182,
+          "recall": 0.72,
+          "f1": 0.766,
+          "support": 25
+        },
+        "foie_gras": {
+          "precision": 0.3333,
+          "recall": 0.24,
+          "f1": 0.2791,
+          "support": 25
+        },
+        "french_fries": {
+          "precision": 0.6667,
+          "recall": 0.88,
+          "f1": 0.7586,
+          "support": 25
+        },
+        "french_onion_soup": {
+          "precision": 0.7857,
+          "recall": 0.88,
+          "f1": 0.8302,
+          "support": 25
+        },
+        "french_toast": {
+          "precision": 0.5385,
+          "recall": 0.56,
+          "f1": 0.549,
+          "support": 25
+        },
+        "fried_calamari": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6667,
+          "support": 25
         },
         "fried_rice": {
-          "precision": 0.9375,
-          "recall": 0.9,
-          "f1": 0.9184,
-          "support": 50
+          "precision": 0.7826,
+          "recall": 0.72,
+          "f1": 0.75,
+          "support": 25
+        },
+        "frozen_yogurt": {
+          "precision": 0.95,
+          "recall": 0.76,
+          "f1": 0.8444,
+          "support": 25
+        },
+        "garlic_bread": {
+          "precision": 0.619,
+          "recall": 0.52,
+          "f1": 0.5652,
+          "support": 25
+        },
+        "gnocchi": {
+          "precision": 0.3514,
+          "recall": 0.52,
+          "f1": 0.4194,
+          "support": 25
+        },
+        "greek_salad": {
+          "precision": 0.5,
+          "recall": 0.84,
+          "f1": 0.6269,
+          "support": 25
+        },
+        "grilled_cheese_sandwich": {
+          "precision": 0.4839,
+          "recall": 0.6,
+          "f1": 0.5357,
+          "support": 25
+        },
+        "grilled_salmon": {
+          "precision": 0.3333,
+          "recall": 0.48,
+          "f1": 0.3934,
+          "support": 25
+        },
+        "guacamole": {
+          "precision": 0.76,
+          "recall": 0.76,
+          "f1": 0.76,
+          "support": 25
+        },
+        "gyoza": {
+          "precision": 0.7619,
+          "recall": 0.64,
+          "f1": 0.6957,
+          "support": 25
         },
         "hamburger": {
-          "precision": 0.8364,
-          "recall": 0.92,
-          "f1": 0.8762,
-          "support": 50
+          "precision": 0.7273,
+          "recall": 0.64,
+          "f1": 0.6809,
+          "support": 25
+        },
+        "hot_and_sour_soup": {
+          "precision": 0.8889,
+          "recall": 0.96,
+          "f1": 0.9231,
+          "support": 25
+        },
+        "hot_dog": {
+          "precision": 0.7619,
+          "recall": 0.64,
+          "f1": 0.6957,
+          "support": 25
+        },
+        "huevos_rancheros": {
+          "precision": 0.5,
+          "recall": 0.56,
+          "f1": 0.5283,
+          "support": 25
+        },
+        "hummus": {
+          "precision": 0.5882,
+          "recall": 0.4,
+          "f1": 0.4762,
+          "support": 25
         },
         "ice_cream": {
-          "precision": 1.0,
-          "recall": 0.86,
-          "f1": 0.9247,
-          "support": 50
+          "precision": 0.6842,
+          "recall": 0.52,
+          "f1": 0.5909,
+          "support": 25
+        },
+        "lasagna": {
+          "precision": 0.8235,
+          "recall": 0.56,
+          "f1": 0.6667,
+          "support": 25
+        },
+        "lobster_bisque": {
+          "precision": 0.7778,
+          "recall": 0.84,
+          "f1": 0.8077,
+          "support": 25
+        },
+        "lobster_roll_sandwich": {
+          "precision": 0.7667,
+          "recall": 0.92,
+          "f1": 0.8364,
+          "support": 25
+        },
+        "macaroni_and_cheese": {
+          "precision": 0.6061,
+          "recall": 0.8,
+          "f1": 0.6897,
+          "support": 25
+        },
+        "macarons": {
+          "precision": 0.9048,
+          "recall": 0.76,
+          "f1": 0.8261,
+          "support": 25
+        },
+        "miso_soup": {
+          "precision": 0.7,
+          "recall": 0.84,
+          "f1": 0.7636,
+          "support": 25
+        },
+        "mussels": {
+          "precision": 0.7917,
+          "recall": 0.76,
+          "f1": 0.7755,
+          "support": 25
+        },
+        "nachos": {
+          "precision": 0.5556,
+          "recall": 0.4,
+          "f1": 0.4651,
+          "support": 25
+        },
+        "omelette": {
+          "precision": 0.5652,
+          "recall": 0.52,
+          "f1": 0.5417,
+          "support": 25
+        },
+        "onion_rings": {
+          "precision": 0.8889,
+          "recall": 0.96,
+          "f1": 0.9231,
+          "support": 25
+        },
+        "oysters": {
+          "precision": 0.875,
+          "recall": 0.84,
+          "f1": 0.8571,
+          "support": 25
         },
         "pad_thai": {
-          "precision": 0.9608,
-          "recall": 0.98,
-          "f1": 0.9703,
-          "support": 50
+          "precision": 0.7742,
+          "recall": 0.96,
+          "f1": 0.8571,
+          "support": 25
+        },
+        "paella": {
+          "precision": 0.6071,
+          "recall": 0.68,
+          "f1": 0.6415,
+          "support": 25
+        },
+        "pancakes": {
+          "precision": 0.6154,
+          "recall": 0.64,
+          "f1": 0.6275,
+          "support": 25
+        },
+        "panna_cotta": {
+          "precision": 0.4324,
+          "recall": 0.64,
+          "f1": 0.5161,
+          "support": 25
+        },
+        "peking_duck": {
+          "precision": 0.7368,
+          "recall": 0.56,
+          "f1": 0.6364,
+          "support": 25
         },
         "pho": {
-          "precision": 0.88,
-          "recall": 0.88,
-          "f1": 0.88,
-          "support": 50
+          "precision": 0.8261,
+          "recall": 0.76,
+          "f1": 0.7917,
+          "support": 25
         },
         "pizza": {
-          "precision": 0.9574,
-          "recall": 0.9,
-          "f1": 0.9278,
-          "support": 50
+          "precision": 0.7308,
+          "recall": 0.76,
+          "f1": 0.7451,
+          "support": 25
+        },
+        "pork_chop": {
+          "precision": 0.4,
+          "recall": 0.4,
+          "f1": 0.4,
+          "support": 25
+        },
+        "poutine": {
+          "precision": 0.7333,
+          "recall": 0.88,
+          "f1": 0.8,
+          "support": 25
+        },
+        "prime_rib": {
+          "precision": 0.7391,
+          "recall": 0.68,
+          "f1": 0.7083,
+          "support": 25
+        },
+        "pulled_pork_sandwich": {
+          "precision": 0.6818,
+          "recall": 0.6,
+          "f1": 0.6383,
+          "support": 25
         },
         "ramen": {
-          "precision": 0.9184,
-          "recall": 0.9,
-          "f1": 0.9091,
-          "support": 50
+          "precision": 0.7308,
+          "recall": 0.76,
+          "f1": 0.7451,
+          "support": 25
+        },
+        "ravioli": {
+          "precision": 0.4737,
+          "recall": 0.36,
+          "f1": 0.4091,
+          "support": 25
+        },
+        "red_velvet_cake": {
+          "precision": 0.75,
+          "recall": 0.84,
+          "f1": 0.7925,
+          "support": 25
+        },
+        "risotto": {
+          "precision": 0.5357,
+          "recall": 0.6,
+          "f1": 0.566,
+          "support": 25
+        },
+        "samosa": {
+          "precision": 0.7308,
+          "recall": 0.76,
+          "f1": 0.7451,
+          "support": 25
+        },
+        "sashimi": {
+          "precision": 0.8,
+          "recall": 0.64,
+          "f1": 0.7111,
+          "support": 25
+        },
+        "scallops": {
+          "precision": 0.6522,
+          "recall": 0.6,
+          "f1": 0.625,
+          "support": 25
+        },
+        "seaweed_salad": {
+          "precision": 0.75,
+          "recall": 0.96,
+          "f1": 0.8421,
+          "support": 25
+        },
+        "shrimp_and_grits": {
+          "precision": 0.8,
+          "recall": 0.48,
+          "f1": 0.6,
+          "support": 25
+        },
+        "spaghetti_bolognese": {
+          "precision": 0.9,
+          "recall": 0.72,
+          "f1": 0.8,
+          "support": 25
+        },
+        "spaghetti_carbonara": {
+          "precision": 0.7241,
+          "recall": 0.84,
+          "f1": 0.7778,
+          "support": 25
+        },
+        "spring_rolls": {
+          "precision": 0.6786,
+          "recall": 0.76,
+          "f1": 0.717,
+          "support": 25
         },
         "steak": {
-          "precision": 0.8696,
-          "recall": 0.8,
-          "f1": 0.8333,
-          "support": 50
+          "precision": 0.3125,
+          "recall": 0.4,
+          "f1": 0.3509,
+          "support": 25
+        },
+        "strawberry_shortcake": {
+          "precision": 0.6071,
+          "recall": 0.68,
+          "f1": 0.6415,
+          "support": 25
         },
         "sushi": {
-          "precision": 0.9583,
-          "recall": 0.92,
-          "f1": 0.9388,
-          "support": 50
+          "precision": 0.5909,
+          "recall": 0.52,
+          "f1": 0.5532,
+          "support": 25
         },
         "tacos": {
-          "precision": 0.7222,
-          "recall": 0.78,
-          "f1": 0.75,
-          "support": 50
+          "precision": 0.4762,
+          "recall": 0.4,
+          "f1": 0.4348,
+          "support": 25
+        },
+        "takoyaki": {
+          "precision": 0.7391,
+          "recall": 0.68,
+          "f1": 0.7083,
+          "support": 25
+        },
+        "tiramisu": {
+          "precision": 0.7727,
+          "recall": 0.68,
+          "f1": 0.7234,
+          "support": 25
+        },
+        "tuna_tartare": {
+          "precision": 0.4074,
+          "recall": 0.44,
+          "f1": 0.4231,
+          "support": 25
+        },
+        "waffles": {
+          "precision": 0.8,
+          "recall": 0.64,
+          "f1": 0.7111,
+          "support": 25
         }
       },
       "top_confused_pairs": [
         {
-          "true": "steak",
-          "predicted": "chocolate_cake",
+          "true": "filet_mignon",
+          "predicted": "steak",
+          "count": 7
+        },
+        {
+          "true": "baby_back_ribs",
+          "predicted": "steak",
+          "count": 6
+        },
+        {
+          "true": "crab_cakes",
+          "predicted": "grilled_salmon",
           "count": 5
         },
         {
-          "true": "ice_cream",
-          "predicted": "tacos",
+          "true": "steak",
+          "predicted": "filet_mignon",
+          "count": 5
+        },
+        {
+          "true": "chocolate_cake",
+          "predicted": "chocolate_mousse",
           "count": 4
         },
         {
-          "true": "hamburger",
+          "true": "chocolate_mousse",
+          "predicted": "chocolate_cake",
+          "count": 4
+        },
+        {
+          "true": "gyoza",
+          "predicted": "dumplings",
+          "count": 4
+        },
+        {
+          "true": "panna_cotta",
+          "predicted": "strawberry_shortcake",
+          "count": 4
+        },
+        {
+          "true": "prime_rib",
           "predicted": "steak",
-          "count": 3
+          "count": 4
         },
         {
-          "true": "pizza",
-          "predicted": "tacos",
-          "count": 3
-        },
-        {
-          "true": "ramen",
-          "predicted": "pho",
-          "count": 3
+          "true": "ravioli",
+          "predicted": "gnocchi",
+          "count": 4
         },
         {
           "true": "tacos",
-          "predicted": "hamburger",
+          "predicted": "ceviche",
+          "count": 4
+        },
+        {
+          "true": "beef_tartare",
+          "predicted": "tuna_tartare",
           "count": 3
-        },
-        {
-          "true": "caesar_salad",
-          "predicted": "tacos",
-          "count": 2
-        },
-        {
-          "true": "ice_cream",
-          "predicted": "chocolate_cake",
-          "count": 2
         }
       ],
       "hardest_misclassified": [
         {
-          "sample_id": "official_test_pizza_0030",
-          "rel_path": "data/food101_subset/official_test/pizza/official_test_pizza_0030.jpg",
-          "true_label": "pizza",
-          "pred_label": "hamburger",
-          "pred_confidence": 0.9854,
-          "true_prob": 0.0001
+          "sample_id": "official_test_garlic_bread_0016",
+          "rel_path": "outputs/error_samples/official_test_garlic_bread_0016.jpg",
+          "true_label": "garlic_bread",
+          "pred_label": "bruschetta",
+          "pred_confidence": 0.9886,
+          "true_prob": 0.0002
         },
         {
-          "sample_id": "official_test_steak_0031",
-          "rel_path": "data/food101_subset/official_test/steak/official_test_steak_0031.jpg",
-          "true_label": "steak",
-          "pred_label": "chocolate_cake",
-          "pred_confidence": 0.9236,
-          "true_prob": 0.0443
+          "sample_id": "official_test_prime_rib_0016",
+          "rel_path": "outputs/error_samples/official_test_prime_rib_0016.jpg",
+          "true_label": "prime_rib",
+          "pred_label": "steak",
+          "pred_confidence": 0.9697,
+          "true_prob": 0.0089
         },
         {
-          "sample_id": "official_test_steak_0033",
-          "rel_path": "data/food101_subset/official_test/steak/official_test_steak_0033.jpg",
-          "true_label": "steak",
-          "pred_label": "hamburger",
-          "pred_confidence": 0.8644,
-          "true_prob": 0.0971
+          "sample_id": "official_test_hummus_0011",
+          "rel_path": "outputs/error_samples/official_test_hummus_0011.jpg",
+          "true_label": "hummus",
+          "pred_label": "chicken_quesadilla",
+          "pred_confidence": 0.961,
+          "true_prob": 0.0132
         },
         {
-          "sample_id": "official_test_steak_0040",
-          "rel_path": "data/food101_subset/official_test/steak/official_test_steak_0040.jpg",
-          "true_label": "steak",
-          "pred_label": "ramen",
-          "pred_confidence": 0.7237,
-          "true_prob": 0.0856
+          "sample_id": "official_test_chicken_wings_0002",
+          "rel_path": "outputs/error_samples/official_test_chicken_wings_0002.jpg",
+          "true_label": "chicken_wings",
+          "pred_label": "crab_cakes",
+          "pred_confidence": 0.9574,
+          "true_prob": 0.001
         },
         {
-          "sample_id": "official_test_pizza_0013",
-          "rel_path": "data/food101_subset/official_test/pizza/official_test_pizza_0013.jpg",
-          "true_label": "pizza",
-          "pred_label": "tacos",
-          "pred_confidence": 0.7105,
-          "true_prob": 0.1274
+          "sample_id": "official_test_bread_pudding_0008",
+          "rel_path": "outputs/error_samples/official_test_bread_pudding_0008.jpg",
+          "true_label": "bread_pudding",
+          "pred_label": "apple_pie",
+          "pred_confidence": 0.9526,
+          "true_prob": 0.0156
         },
         {
-          "sample_id": "official_test_tacos_0002",
-          "rel_path": "data/food101_subset/official_test/tacos/official_test_tacos_0002.jpg",
-          "true_label": "tacos",
-          "pred_label": "caesar_salad",
-          "pred_confidence": 0.7024,
-          "true_prob": 0.1332
+          "sample_id": "official_test_bibimbap_0023",
+          "rel_path": "outputs/error_samples/official_test_bibimbap_0023.jpg",
+          "true_label": "bibimbap",
+          "pred_label": "paella",
+          "pred_confidence": 0.9523,
+          "true_prob": 0.0098
         },
         {
-          "sample_id": "official_test_ice_cream_0038",
-          "rel_path": "data/food101_subset/official_test/ice_cream/official_test_ice_cream_0038.jpg",
-          "true_label": "ice_cream",
-          "pred_label": "tacos",
-          "pred_confidence": 0.6962,
-          "true_prob": 0.0562
-        },
-        {
-          "sample_id": "official_test_sushi_0034",
-          "rel_path": "data/food101_subset/official_test/sushi/official_test_sushi_0034.jpg",
-          "true_label": "sushi",
-          "pred_label": "tacos",
-          "pred_confidence": 0.6851,
-          "true_prob": 0.2923
-        },
-        {
-          "sample_id": "official_test_caesar_salad_0033",
-          "rel_path": "data/food101_subset/official_test/caesar_salad/official_test_caesar_salad_0033.jpg",
-          "true_label": "caesar_salad",
-          "pred_label": "sushi",
-          "pred_confidence": 0.6802,
-          "true_prob": 0.1465
-        },
-        {
-          "sample_id": "official_test_ice_cream_0049",
-          "rel_path": "data/food101_subset/official_test/ice_cream/official_test_ice_cream_0049.jpg",
-          "true_label": "ice_cream",
-          "pred_label": "chocolate_cake",
-          "pred_confidence": 0.6695,
-          "true_prob": 0.0092
-        },
-        {
-          "sample_id": "official_test_pho_0022",
-          "rel_path": "data/food101_subset/official_test/pho/official_test_pho_0022.jpg",
-          "true_label": "pho",
+          "sample_id": "official_test_paella_0004",
+          "rel_path": "outputs/error_samples/official_test_paella_0004.jpg",
+          "true_label": "paella",
           "pred_label": "pad_thai",
-          "pred_confidence": 0.6466,
-          "true_prob": 0.1738
+          "pred_confidence": 0.9282,
+          "true_prob": 0.0034
         },
         {
-          "sample_id": "official_test_tacos_0049",
-          "rel_path": "data/food101_subset/official_test/tacos/official_test_tacos_0049.jpg",
-          "true_label": "tacos",
-          "pred_label": "hamburger",
-          "pred_confidence": 0.6458,
-          "true_prob": 0.0466
+          "sample_id": "official_test_sushi_0012",
+          "rel_path": "outputs/error_samples/official_test_sushi_0012.jpg",
+          "true_label": "sushi",
+          "pred_label": "sashimi",
+          "pred_confidence": 0.921,
+          "true_prob": 0.035
+        },
+        {
+          "sample_id": "official_test_club_sandwich_0011",
+          "rel_path": "data/food101_subset/official_test/club_sandwich/official_test_club_sandwich_0011.jpg",
+          "true_label": "club_sandwich",
+          "pred_label": "french_fries",
+          "pred_confidence": 0.9196,
+          "true_prob": 0.0424
+        },
+        {
+          "sample_id": "official_test_deviled_eggs_0017",
+          "rel_path": "data/food101_subset/official_test/deviled_eggs/official_test_deviled_eggs_0017.jpg",
+          "true_label": "deviled_eggs",
+          "pred_label": "scallops",
+          "pred_confidence": 0.9181,
+          "true_prob": 0.0621
+        },
+        {
+          "sample_id": "official_test_frozen_yogurt_0001",
+          "rel_path": "data/food101_subset/official_test/frozen_yogurt/official_test_frozen_yogurt_0001.jpg",
+          "true_label": "frozen_yogurt",
+          "pred_label": "strawberry_shortcake",
+          "pred_confidence": 0.9153,
+          "true_prob": 0.0002
+        },
+        {
+          "sample_id": "official_test_frozen_yogurt_0006",
+          "rel_path": "data/food101_subset/official_test/frozen_yogurt/official_test_frozen_yogurt_0006.jpg",
+          "true_label": "frozen_yogurt",
+          "pred_label": "greek_salad",
+          "pred_confidence": 0.8889,
+          "true_prob": 0.0224
         }
       ],
       "training_config": {
-        "epochs": 8,
-        "batch_size": 32,
-        "lr": 0.0003,
+        "epochs": 10,
+        "batch_size": 64,
+        "lr": 0.0004,
         "weight_decay": 0.0001,
         "seed": 42,
         "optimizer": "AdamW",
@@ -439,409 +915,795 @@
       "short_name": "EfficientNet-B0",
       "role": "Lightweight Comparison",
       "pretrained_source": "TorchVision EfficientNet_B0_Weights.IMAGENET1K_V1",
-      "num_test_samples": 600,
-      "test_acc": 0.9183,
-      "top3_acc": 0.9817,
-      "macro_f1": 0.9184,
-      "weighted_f1": 0.9184,
-      "params_m": 4.02,
-      "total_params": 4022920,
-      "checkpoint_mb": 15.64,
-      "latency_ms": 7.74,
+      "num_classes": 101,
+      "num_test_samples": 2525,
+      "test_acc": 0.7283,
+      "top3_acc": 0.8756,
+      "top5_acc": 0.9156,
+      "macro_f1": 0.7258,
+      "weighted_f1": 0.7258,
+      "params_m": 4.14,
+      "total_params": 4136929,
+      "checkpoint_mb": 16.07,
+      "latency_ms": 5.34,
       "latency_device": "NVIDIA GeForce RTX 2050",
-      "latency_cpu_ms": 15.55,
-      "best_epoch": 7,
-      "best_val_macro_f1": 0.887,
-      "train_sec": 216.46,
-      "confusion_matrix": [
-        [
-          48,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1
-        ],
-        [
-          0,
-          48,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0
-        ],
-        [
-          0,
-          0,
-          47,
-          0,
-          0,
-          1,
-          1,
-          0,
-          0,
-          1,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          46,
-          0,
-          0,
-          0,
-          0,
-          0,
-          2,
-          0,
-          2
-        ],
-        [
-          0,
-          2,
-          0,
-          0,
-          46,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          2
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          50,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          2,
-          0,
-          0,
-          0,
-          0,
-          0,
-          41,
-          0,
-          6,
-          0,
-          0,
-          1
-        ],
-        [
-          1,
-          0,
-          0,
-          1,
-          0,
-          0,
-          1,
-          47,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          2,
-          0,
-          47,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          2,
-          0,
-          0,
-          0,
-          0,
-          0,
-          46,
-          1,
-          1
-        ],
-        [
-          2,
-          0,
-          1,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          43,
-          3
-        ],
-        [
-          3,
-          0,
-          1,
-          2,
-          0,
-          0,
-          0,
-          1,
-          1,
-          0,
-          0,
-          42
-        ]
-      ],
+      "latency_cpu_ms": 15.6,
+      "best_epoch": 10,
+      "best_val_macro_f1": 0.6719,
+      "train_sec": 453.86,
       "confusion_matrix_png": "outputs/cm_efficientnet_b0.png",
       "per_class": {
+        "apple_pie": {
+          "precision": 0.4167,
+          "recall": 0.4,
+          "f1": 0.4082,
+          "support": 25
+        },
+        "baby_back_ribs": {
+          "precision": 0.6471,
+          "recall": 0.44,
+          "f1": 0.5238,
+          "support": 25
+        },
+        "baklava": {
+          "precision": 0.8571,
+          "recall": 0.72,
+          "f1": 0.7826,
+          "support": 25
+        },
+        "beef_carpaccio": {
+          "precision": 0.913,
+          "recall": 0.84,
+          "f1": 0.875,
+          "support": 25
+        },
+        "beef_tartare": {
+          "precision": 0.6333,
+          "recall": 0.76,
+          "f1": 0.6909,
+          "support": 25
+        },
+        "beet_salad": {
+          "precision": 0.7368,
+          "recall": 0.56,
+          "f1": 0.6364,
+          "support": 25
+        },
+        "beignets": {
+          "precision": 0.88,
+          "recall": 0.88,
+          "f1": 0.88,
+          "support": 25
+        },
+        "bibimbap": {
+          "precision": 0.7586,
+          "recall": 0.88,
+          "f1": 0.8148,
+          "support": 25
+        },
+        "bread_pudding": {
+          "precision": 0.4286,
+          "recall": 0.36,
+          "f1": 0.3913,
+          "support": 25
+        },
+        "breakfast_burrito": {
+          "precision": 0.68,
+          "recall": 0.68,
+          "f1": 0.68,
+          "support": 25
+        },
+        "bruschetta": {
+          "precision": 0.68,
+          "recall": 0.68,
+          "f1": 0.68,
+          "support": 25
+        },
         "caesar_salad": {
-          "precision": 0.8421,
-          "recall": 0.96,
-          "f1": 0.8972,
-          "support": 50
+          "precision": 0.7931,
+          "recall": 0.92,
+          "f1": 0.8519,
+          "support": 25
+        },
+        "cannoli": {
+          "precision": 0.8148,
+          "recall": 0.88,
+          "f1": 0.8462,
+          "support": 25
+        },
+        "caprese_salad": {
+          "precision": 0.7037,
+          "recall": 0.76,
+          "f1": 0.7308,
+          "support": 25
+        },
+        "carrot_cake": {
+          "precision": 0.6207,
+          "recall": 0.72,
+          "f1": 0.6667,
+          "support": 25
+        },
+        "ceviche": {
+          "precision": 0.7059,
+          "recall": 0.48,
+          "f1": 0.5714,
+          "support": 25
+        },
+        "cheese_plate": {
+          "precision": 0.8571,
+          "recall": 0.72,
+          "f1": 0.7826,
+          "support": 25
+        },
+        "cheesecake": {
+          "precision": 0.6087,
+          "recall": 0.56,
+          "f1": 0.5833,
+          "support": 25
+        },
+        "chicken_curry": {
+          "precision": 0.64,
+          "recall": 0.64,
+          "f1": 0.64,
+          "support": 25
+        },
+        "chicken_quesadilla": {
+          "precision": 0.8333,
+          "recall": 0.8,
+          "f1": 0.8163,
+          "support": 25
+        },
+        "chicken_wings": {
+          "precision": 0.8261,
+          "recall": 0.76,
+          "f1": 0.7917,
+          "support": 25
         },
         "chocolate_cake": {
-          "precision": 0.96,
-          "recall": 0.96,
-          "f1": 0.96,
-          "support": 50
+          "precision": 0.6667,
+          "recall": 0.48,
+          "f1": 0.5581,
+          "support": 25
         },
-        "fried_rice": {
-          "precision": 0.94,
-          "recall": 0.94,
-          "f1": 0.94,
-          "support": 50
+        "chocolate_mousse": {
+          "precision": 0.4762,
+          "recall": 0.4,
+          "f1": 0.4348,
+          "support": 25
         },
-        "hamburger": {
-          "precision": 0.902,
+        "churros": {
+          "precision": 0.8696,
+          "recall": 0.8,
+          "f1": 0.8333,
+          "support": 25
+        },
+        "clam_chowder": {
+          "precision": 0.92,
           "recall": 0.92,
-          "f1": 0.9109,
-          "support": 50
+          "f1": 0.92,
+          "support": 25
         },
-        "ice_cream": {
-          "precision": 0.9583,
-          "recall": 0.92,
-          "f1": 0.9388,
-          "support": 50
+        "club_sandwich": {
+          "precision": 0.8462,
+          "recall": 0.88,
+          "f1": 0.8627,
+          "support": 25
         },
-        "pad_thai": {
-          "precision": 0.9804,
+        "crab_cakes": {
+          "precision": 0.4545,
+          "recall": 0.6,
+          "f1": 0.5172,
+          "support": 25
+        },
+        "creme_brulee": {
+          "precision": 0.7333,
+          "recall": 0.88,
+          "f1": 0.8,
+          "support": 25
+        },
+        "croque_madame": {
+          "precision": 0.8148,
+          "recall": 0.88,
+          "f1": 0.8462,
+          "support": 25
+        },
+        "cup_cakes": {
+          "precision": 0.8261,
+          "recall": 0.76,
+          "f1": 0.7917,
+          "support": 25
+        },
+        "deviled_eggs": {
+          "precision": 0.84,
+          "recall": 0.84,
+          "f1": 0.84,
+          "support": 25
+        },
+        "donuts": {
+          "precision": 0.6538,
+          "recall": 0.68,
+          "f1": 0.6667,
+          "support": 25
+        },
+        "dumplings": {
+          "precision": 0.8636,
+          "recall": 0.76,
+          "f1": 0.8085,
+          "support": 25
+        },
+        "edamame": {
+          "precision": 1.0,
           "recall": 1.0,
-          "f1": 0.9901,
-          "support": 50
+          "f1": 1.0,
+          "support": 25
         },
-        "pho": {
-          "precision": 0.9111,
-          "recall": 0.82,
-          "f1": 0.8632,
-          "support": 50
+        "eggs_benedict": {
+          "precision": 0.9167,
+          "recall": 0.88,
+          "f1": 0.898,
+          "support": 25
         },
-        "pizza": {
-          "precision": 0.9792,
-          "recall": 0.94,
-          "f1": 0.9592,
-          "support": 50
-        },
-        "ramen": {
-          "precision": 0.8704,
-          "recall": 0.94,
-          "f1": 0.9038,
-          "support": 50
-        },
-        "steak": {
-          "precision": 0.9388,
+        "escargots": {
+          "precision": 0.7931,
           "recall": 0.92,
-          "f1": 0.9293,
-          "support": 50
+          "f1": 0.8519,
+          "support": 25
         },
-        "sushi": {
-          "precision": 0.9556,
-          "recall": 0.86,
-          "f1": 0.9053,
-          "support": 50
+        "falafel": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6667,
+          "support": 25
         },
-        "tacos": {
+        "filet_mignon": {
+          "precision": 0.3846,
+          "recall": 0.4,
+          "f1": 0.3922,
+          "support": 25
+        },
+        "fish_and_chips": {
           "precision": 0.8077,
           "recall": 0.84,
           "f1": 0.8235,
-          "support": 50
+          "support": 25
+        },
+        "foie_gras": {
+          "precision": 0.6111,
+          "recall": 0.44,
+          "f1": 0.5116,
+          "support": 25
+        },
+        "french_fries": {
+          "precision": 0.6944,
+          "recall": 1.0,
+          "f1": 0.8197,
+          "support": 25
+        },
+        "french_onion_soup": {
+          "precision": 0.8519,
+          "recall": 0.92,
+          "f1": 0.8846,
+          "support": 25
+        },
+        "french_toast": {
+          "precision": 0.5161,
+          "recall": 0.64,
+          "f1": 0.5714,
+          "support": 25
+        },
+        "fried_calamari": {
+          "precision": 0.8421,
+          "recall": 0.64,
+          "f1": 0.7273,
+          "support": 25
+        },
+        "fried_rice": {
+          "precision": 0.7917,
+          "recall": 0.76,
+          "f1": 0.7755,
+          "support": 25
+        },
+        "frozen_yogurt": {
+          "precision": 0.7917,
+          "recall": 0.76,
+          "f1": 0.7755,
+          "support": 25
+        },
+        "garlic_bread": {
+          "precision": 0.68,
+          "recall": 0.68,
+          "f1": 0.68,
+          "support": 25
+        },
+        "gnocchi": {
+          "precision": 0.5385,
+          "recall": 0.56,
+          "f1": 0.549,
+          "support": 25
+        },
+        "greek_salad": {
+          "precision": 0.6667,
+          "recall": 0.88,
+          "f1": 0.7586,
+          "support": 25
+        },
+        "grilled_cheese_sandwich": {
+          "precision": 0.5,
+          "recall": 0.64,
+          "f1": 0.5614,
+          "support": 25
+        },
+        "grilled_salmon": {
+          "precision": 0.5484,
+          "recall": 0.68,
+          "f1": 0.6071,
+          "support": 25
+        },
+        "guacamole": {
+          "precision": 0.7667,
+          "recall": 0.92,
+          "f1": 0.8364,
+          "support": 25
+        },
+        "gyoza": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8,
+          "support": 25
+        },
+        "hamburger": {
+          "precision": 0.8696,
+          "recall": 0.8,
+          "f1": 0.8333,
+          "support": 25
+        },
+        "hot_and_sour_soup": {
+          "precision": 0.8571,
+          "recall": 0.96,
+          "f1": 0.9057,
+          "support": 25
+        },
+        "hot_dog": {
+          "precision": 0.8947,
+          "recall": 0.68,
+          "f1": 0.7727,
+          "support": 25
+        },
+        "huevos_rancheros": {
+          "precision": 0.625,
+          "recall": 0.6,
+          "f1": 0.6122,
+          "support": 25
+        },
+        "hummus": {
+          "precision": 0.7,
+          "recall": 0.56,
+          "f1": 0.6222,
+          "support": 25
+        },
+        "ice_cream": {
+          "precision": 0.75,
+          "recall": 0.72,
+          "f1": 0.7347,
+          "support": 25
+        },
+        "lasagna": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6667,
+          "support": 25
+        },
+        "lobster_bisque": {
+          "precision": 0.8077,
+          "recall": 0.84,
+          "f1": 0.8235,
+          "support": 25
+        },
+        "lobster_roll_sandwich": {
+          "precision": 0.8571,
+          "recall": 0.96,
+          "f1": 0.9057,
+          "support": 25
+        },
+        "macaroni_and_cheese": {
+          "precision": 0.6786,
+          "recall": 0.76,
+          "f1": 0.717,
+          "support": 25
+        },
+        "macarons": {
+          "precision": 0.8519,
+          "recall": 0.92,
+          "f1": 0.8846,
+          "support": 25
+        },
+        "miso_soup": {
+          "precision": 0.9091,
+          "recall": 0.8,
+          "f1": 0.8511,
+          "support": 25
+        },
+        "mussels": {
+          "precision": 0.8636,
+          "recall": 0.76,
+          "f1": 0.8085,
+          "support": 25
+        },
+        "nachos": {
+          "precision": 0.56,
+          "recall": 0.56,
+          "f1": 0.56,
+          "support": 25
+        },
+        "omelette": {
+          "precision": 0.5517,
+          "recall": 0.64,
+          "f1": 0.5926,
+          "support": 25
+        },
+        "onion_rings": {
+          "precision": 0.8276,
+          "recall": 0.96,
+          "f1": 0.8889,
+          "support": 25
+        },
+        "oysters": {
+          "precision": 0.88,
+          "recall": 0.88,
+          "f1": 0.88,
+          "support": 25
+        },
+        "pad_thai": {
+          "precision": 0.8,
+          "recall": 0.96,
+          "f1": 0.8727,
+          "support": 25
+        },
+        "paella": {
+          "precision": 0.7619,
+          "recall": 0.64,
+          "f1": 0.6957,
+          "support": 25
+        },
+        "pancakes": {
+          "precision": 0.76,
+          "recall": 0.76,
+          "f1": 0.76,
+          "support": 25
+        },
+        "panna_cotta": {
+          "precision": 0.8421,
+          "recall": 0.64,
+          "f1": 0.7273,
+          "support": 25
+        },
+        "peking_duck": {
+          "precision": 0.7083,
+          "recall": 0.68,
+          "f1": 0.6939,
+          "support": 25
+        },
+        "pho": {
+          "precision": 0.913,
+          "recall": 0.84,
+          "f1": 0.875,
+          "support": 25
+        },
+        "pizza": {
+          "precision": 0.6667,
+          "recall": 0.88,
+          "f1": 0.7586,
+          "support": 25
+        },
+        "pork_chop": {
+          "precision": 0.3846,
+          "recall": 0.4,
+          "f1": 0.3922,
+          "support": 25
+        },
+        "poutine": {
+          "precision": 0.75,
+          "recall": 0.84,
+          "f1": 0.7925,
+          "support": 25
+        },
+        "prime_rib": {
+          "precision": 0.8182,
+          "recall": 0.72,
+          "f1": 0.766,
+          "support": 25
+        },
+        "pulled_pork_sandwich": {
+          "precision": 0.6897,
+          "recall": 0.8,
+          "f1": 0.7407,
+          "support": 25
+        },
+        "ramen": {
+          "precision": 0.697,
+          "recall": 0.92,
+          "f1": 0.7931,
+          "support": 25
+        },
+        "ravioli": {
+          "precision": 0.4286,
+          "recall": 0.36,
+          "f1": 0.3913,
+          "support": 25
+        },
+        "red_velvet_cake": {
+          "precision": 0.9545,
+          "recall": 0.84,
+          "f1": 0.8936,
+          "support": 25
+        },
+        "risotto": {
+          "precision": 0.7619,
+          "recall": 0.64,
+          "f1": 0.6957,
+          "support": 25
+        },
+        "samosa": {
+          "precision": 0.8636,
+          "recall": 0.76,
+          "f1": 0.8085,
+          "support": 25
+        },
+        "sashimi": {
+          "precision": 0.7917,
+          "recall": 0.76,
+          "f1": 0.7755,
+          "support": 25
+        },
+        "scallops": {
+          "precision": 0.6316,
+          "recall": 0.48,
+          "f1": 0.5455,
+          "support": 25
+        },
+        "seaweed_salad": {
+          "precision": 0.8889,
+          "recall": 0.96,
+          "f1": 0.9231,
+          "support": 25
+        },
+        "shrimp_and_grits": {
+          "precision": 0.5455,
+          "recall": 0.72,
+          "f1": 0.6207,
+          "support": 25
+        },
+        "spaghetti_bolognese": {
+          "precision": 0.84,
+          "recall": 0.84,
+          "f1": 0.84,
+          "support": 25
+        },
+        "spaghetti_carbonara": {
+          "precision": 0.8519,
+          "recall": 0.92,
+          "f1": 0.8846,
+          "support": 25
+        },
+        "spring_rolls": {
+          "precision": 0.84,
+          "recall": 0.84,
+          "f1": 0.84,
+          "support": 25
+        },
+        "steak": {
+          "precision": 0.375,
+          "recall": 0.48,
+          "f1": 0.4211,
+          "support": 25
+        },
+        "strawberry_shortcake": {
+          "precision": 0.6923,
+          "recall": 0.72,
+          "f1": 0.7059,
+          "support": 25
+        },
+        "sushi": {
+          "precision": 0.875,
+          "recall": 0.56,
+          "f1": 0.6829,
+          "support": 25
+        },
+        "tacos": {
+          "precision": 0.65,
+          "recall": 0.52,
+          "f1": 0.5778,
+          "support": 25
+        },
+        "takoyaki": {
+          "precision": 0.84,
+          "recall": 0.84,
+          "f1": 0.84,
+          "support": 25
+        },
+        "tiramisu": {
+          "precision": 0.6562,
+          "recall": 0.84,
+          "f1": 0.7368,
+          "support": 25
+        },
+        "tuna_tartare": {
+          "precision": 0.3889,
+          "recall": 0.28,
+          "f1": 0.3256,
+          "support": 25
+        },
+        "waffles": {
+          "precision": 0.875,
+          "recall": 0.84,
+          "f1": 0.8571,
+          "support": 25
         }
       },
       "top_confused_pairs": [
         {
-          "true": "pho",
-          "predicted": "ramen",
+          "true": "filet_mignon",
+          "predicted": "steak",
+          "count": 8
+        },
+        {
+          "true": "tuna_tartare",
+          "predicted": "beef_tartare",
+          "count": 8
+        },
+        {
+          "true": "chocolate_cake",
+          "predicted": "chocolate_mousse",
           "count": 6
         },
         {
-          "true": "sushi",
-          "predicted": "tacos",
-          "count": 3
+          "true": "steak",
+          "predicted": "filet_mignon",
+          "count": 6
         },
         {
-          "true": "tacos",
-          "predicted": "caesar_salad",
-          "count": 3
+          "true": "bread_pudding",
+          "predicted": "apple_pie",
+          "count": 5
         },
         {
-          "true": "hamburger",
+          "true": "baby_back_ribs",
           "predicted": "steak",
-          "count": 2
+          "count": 4
         },
         {
-          "true": "hamburger",
-          "predicted": "tacos",
-          "count": 2
+          "true": "beet_salad",
+          "predicted": "tuna_tartare",
+          "count": 4
         },
         {
-          "true": "ice_cream",
+          "true": "gnocchi",
+          "predicted": "shrimp_and_grits",
+          "count": 4
+        },
+        {
+          "true": "steak",
+          "predicted": "pork_chop",
+          "count": 4
+        },
+        {
+          "true": "sushi",
+          "predicted": "sashimi",
+          "count": 4
+        },
+        {
+          "true": "baby_back_ribs",
+          "predicted": "pork_chop",
+          "count": 3
+        },
+        {
+          "true": "chocolate_mousse",
           "predicted": "chocolate_cake",
-          "count": 2
-        },
-        {
-          "true": "ice_cream",
-          "predicted": "tacos",
-          "count": 2
-        },
-        {
-          "true": "pho",
-          "predicted": "caesar_salad",
-          "count": 2
+          "count": 3
         }
       ],
       "hardest_misclassified": [
         {
-          "sample_id": "official_test_steak_0033",
-          "rel_path": "data/food101_subset/official_test/steak/official_test_steak_0033.jpg",
-          "true_label": "steak",
-          "pred_label": "hamburger",
-          "pred_confidence": 0.9035,
-          "true_prob": 0.0462
+          "sample_id": "official_test_scallops_0021",
+          "rel_path": "outputs/error_samples/official_test_scallops_0021.jpg",
+          "true_label": "scallops",
+          "pred_label": "chicken_curry",
+          "pred_confidence": 0.9677,
+          "true_prob": 0.0001
         },
         {
-          "sample_id": "official_test_pizza_0030",
-          "rel_path": "data/food101_subset/official_test/pizza/official_test_pizza_0030.jpg",
-          "true_label": "pizza",
-          "pred_label": "hamburger",
-          "pred_confidence": 0.893,
-          "true_prob": 0.0016
+          "sample_id": "official_test_apple_pie_0007",
+          "rel_path": "outputs/error_samples/official_test_apple_pie_0007.jpg",
+          "true_label": "apple_pie",
+          "pred_label": "grilled_cheese_sandwich",
+          "pred_confidence": 0.9483,
+          "true_prob": 0.0268
         },
         {
-          "sample_id": "official_test_caesar_salad_0048",
-          "rel_path": "data/food101_subset/official_test/caesar_salad/official_test_caesar_salad_0048.jpg",
-          "true_label": "caesar_salad",
-          "pred_label": "fried_rice",
-          "pred_confidence": 0.7851,
-          "true_prob": 0.0213
+          "sample_id": "official_test_tuna_tartare_0009",
+          "rel_path": "outputs/error_samples/official_test_tuna_tartare_0009.jpg",
+          "true_label": "tuna_tartare",
+          "pred_label": "guacamole",
+          "pred_confidence": 0.948,
+          "true_prob": 0.0096
         },
         {
-          "sample_id": "official_test_tacos_0002",
-          "rel_path": "data/food101_subset/official_test/tacos/official_test_tacos_0002.jpg",
-          "true_label": "tacos",
-          "pred_label": "caesar_salad",
-          "pred_confidence": 0.7828,
-          "true_prob": 0.1068
+          "sample_id": "official_test_bread_pudding_0013",
+          "rel_path": "outputs/error_samples/official_test_bread_pudding_0013.jpg",
+          "true_label": "bread_pudding",
+          "pred_label": "chocolate_mousse",
+          "pred_confidence": 0.9426,
+          "true_prob": 0.0012
         },
         {
-          "sample_id": "official_test_sushi_0037",
-          "rel_path": "data/food101_subset/official_test/sushi/official_test_sushi_0037.jpg",
-          "true_label": "sushi",
-          "pred_label": "tacos",
-          "pred_confidence": 0.7811,
-          "true_prob": 0.116
+          "sample_id": "official_test_garlic_bread_0016",
+          "rel_path": "outputs/error_samples/official_test_garlic_bread_0016.jpg",
+          "true_label": "garlic_bread",
+          "pred_label": "bruschetta",
+          "pred_confidence": 0.9425,
+          "true_prob": 0.0008
         },
         {
-          "sample_id": "official_test_pho_0001",
-          "rel_path": "data/food101_subset/official_test/pho/official_test_pho_0001.jpg",
-          "true_label": "pho",
-          "pred_label": "caesar_salad",
-          "pred_confidence": 0.7759,
-          "true_prob": 0.0797
+          "sample_id": "official_test_chocolate_mousse_0023",
+          "rel_path": "outputs/error_samples/official_test_chocolate_mousse_0023.jpg",
+          "true_label": "chocolate_mousse",
+          "pred_label": "chocolate_cake",
+          "pred_confidence": 0.9414,
+          "true_prob": 0.0138
         },
         {
-          "sample_id": "official_test_tacos_0033",
-          "rel_path": "data/food101_subset/official_test/tacos/official_test_tacos_0033.jpg",
-          "true_label": "tacos",
-          "pred_label": "caesar_salad",
-          "pred_confidence": 0.7648,
-          "true_prob": 0.1006
+          "sample_id": "official_test_ravioli_0003",
+          "rel_path": "outputs/error_samples/official_test_ravioli_0003.jpg",
+          "true_label": "ravioli",
+          "pred_label": "poutine",
+          "pred_confidence": 0.9412,
+          "true_prob": 0.0214
         },
         {
-          "sample_id": "official_test_pho_0020",
-          "rel_path": "data/food101_subset/official_test/pho/official_test_pho_0020.jpg",
-          "true_label": "pho",
-          "pred_label": "tacos",
-          "pred_confidence": 0.7298,
-          "true_prob": 0.1246
+          "sample_id": "official_test_prime_rib_0016",
+          "rel_path": "outputs/error_samples/official_test_prime_rib_0016.jpg",
+          "true_label": "prime_rib",
+          "pred_label": "steak",
+          "pred_confidence": 0.9367,
+          "true_prob": 0.0062
         },
         {
-          "sample_id": "official_test_caesar_salad_0033",
-          "rel_path": "data/food101_subset/official_test/caesar_salad/official_test_caesar_salad_0033.jpg",
-          "true_label": "caesar_salad",
-          "pred_label": "tacos",
-          "pred_confidence": 0.7105,
-          "true_prob": 0.0363
+          "sample_id": "official_test_french_toast_0021",
+          "rel_path": "data/food101_subset/official_test/french_toast/official_test_french_toast_0021.jpg",
+          "true_label": "french_toast",
+          "pred_label": "bread_pudding",
+          "pred_confidence": 0.9281,
+          "true_prob": 0.019
         },
         {
-          "sample_id": "official_test_sushi_0012",
-          "rel_path": "data/food101_subset/official_test/sushi/official_test_sushi_0012.jpg",
-          "true_label": "sushi",
-          "pred_label": "caesar_salad",
-          "pred_confidence": 0.7105,
-          "true_prob": 0.1237
+          "sample_id": "official_test_tuna_tartare_0001",
+          "rel_path": "data/food101_subset/official_test/tuna_tartare/official_test_tuna_tartare_0001.jpg",
+          "true_label": "tuna_tartare",
+          "pred_label": "bruschetta",
+          "pred_confidence": 0.9214,
+          "true_prob": 0.0316
         },
         {
-          "sample_id": "official_test_ramen_0026",
-          "rel_path": "data/food101_subset/official_test/ramen/official_test_ramen_0026.jpg",
-          "true_label": "ramen",
-          "pred_label": "pho",
-          "pred_confidence": 0.7049,
-          "true_prob": 0.0527
+          "sample_id": "official_test_tuna_tartare_0014",
+          "rel_path": "data/food101_subset/official_test/tuna_tartare/official_test_tuna_tartare_0014.jpg",
+          "true_label": "tuna_tartare",
+          "pred_label": "beef_tartare",
+          "pred_confidence": 0.9145,
+          "true_prob": 0.0572
         },
         {
-          "sample_id": "official_test_hamburger_0014",
-          "rel_path": "data/food101_subset/official_test/hamburger/official_test_hamburger_0014.jpg",
-          "true_label": "hamburger",
-          "pred_label": "tacos",
-          "pred_confidence": 0.6492,
-          "true_prob": 0.1803
+          "sample_id": "official_test_cup_cakes_0006",
+          "rel_path": "data/food101_subset/official_test/cup_cakes/official_test_cup_cakes_0006.jpg",
+          "true_label": "cup_cakes",
+          "pred_label": "hummus",
+          "pred_confidence": 0.9072,
+          "true_prob": 0.0006
         }
       ],
       "training_config": {
-        "epochs": 8,
-        "batch_size": 32,
-        "lr": 0.0003,
+        "epochs": 10,
+        "batch_size": 64,
+        "lr": 0.0004,
         "weight_decay": 0.0001,
         "seed": 42,
         "optimizer": "AdamW",
@@ -856,409 +1718,795 @@
       "short_name": "ResNet-18 + CBAM",
       "role": "Architecture Improvement (+CBAM & GeM)",
       "pretrained_source": "TorchVision ResNet18_Weights.IMAGENET1K_V1 + CBAM + GeM",
-      "num_test_samples": 600,
-      "test_acc": 0.89,
-      "top3_acc": 0.9717,
-      "macro_f1": 0.8904,
-      "weighted_f1": 0.8904,
-      "params_m": 11.22,
-      "total_params": 11223825,
-      "checkpoint_mb": 42.9,
-      "latency_ms": 3.48,
+      "num_classes": 101,
+      "num_test_samples": 2525,
+      "test_acc": 0.6594,
+      "top3_acc": 0.8182,
+      "top5_acc": 0.8717,
+      "macro_f1": 0.6561,
+      "weighted_f1": 0.6561,
+      "params_m": 11.27,
+      "total_params": 11269482,
+      "checkpoint_mb": 43.07,
+      "latency_ms": 3.02,
       "latency_device": "NVIDIA GeForce RTX 2050",
-      "latency_cpu_ms": 16.6,
-      "best_epoch": 5,
-      "best_val_macro_f1": 0.8233,
-      "train_sec": 193.51,
-      "confusion_matrix": [
-        [
-          46,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          1,
-          1,
-          0
-        ],
-        [
-          0,
-          46,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          3,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          46,
-          1,
-          0,
-          0,
-          0,
-          1,
-          0,
-          2,
-          0,
-          0
-        ],
-        [
-          1,
-          0,
-          0,
-          45,
-          0,
-          0,
-          0,
-          0,
-          0,
-          3,
-          0,
-          1
-        ],
-        [
-          0,
-          2,
-          1,
-          1,
-          44,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          2
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          46,
-          2,
-          0,
-          0,
-          0,
-          0,
-          2
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          2,
-          45,
-          1,
-          1,
-          1,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          1,
-          1,
-          0,
-          0,
-          1,
-          46,
-          0,
-          0,
-          0,
-          1
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          7,
-          0,
-          39,
-          2,
-          2,
-          0
-        ],
-        [
-          0,
-          1,
-          1,
-          1,
-          0,
-          0,
-          0,
-          2,
-          0,
-          45,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          47,
-          1
-        ],
-        [
-          2,
-          0,
-          2,
-          2,
-          0,
-          0,
-          1,
-          2,
-          1,
-          1,
-          0,
-          39
-        ]
-      ],
+      "latency_cpu_ms": 16.66,
+      "best_epoch": 10,
+      "best_val_macro_f1": 0.5872,
+      "train_sec": 352.36,
       "confusion_matrix_png": "outputs/cm_resnet18_cbam.png",
       "per_class": {
-        "caesar_salad": {
-          "precision": 0.9388,
+        "apple_pie": {
+          "precision": 0.5,
+          "recall": 0.48,
+          "f1": 0.4898,
+          "support": 25
+        },
+        "baby_back_ribs": {
+          "precision": 0.5882,
+          "recall": 0.4,
+          "f1": 0.4762,
+          "support": 25
+        },
+        "baklava": {
+          "precision": 0.8095,
+          "recall": 0.68,
+          "f1": 0.7391,
+          "support": 25
+        },
+        "beef_carpaccio": {
+          "precision": 0.7407,
+          "recall": 0.8,
+          "f1": 0.7692,
+          "support": 25
+        },
+        "beef_tartare": {
+          "precision": 0.6522,
+          "recall": 0.6,
+          "f1": 0.625,
+          "support": 25
+        },
+        "beet_salad": {
+          "precision": 0.6071,
+          "recall": 0.68,
+          "f1": 0.6415,
+          "support": 25
+        },
+        "beignets": {
+          "precision": 0.7931,
           "recall": 0.92,
-          "f1": 0.9293,
-          "support": 50
+          "f1": 0.8519,
+          "support": 25
+        },
+        "bibimbap": {
+          "precision": 0.9091,
+          "recall": 0.8,
+          "f1": 0.8511,
+          "support": 25
+        },
+        "bread_pudding": {
+          "precision": 0.2857,
+          "recall": 0.24,
+          "f1": 0.2609,
+          "support": 25
+        },
+        "breakfast_burrito": {
+          "precision": 0.5652,
+          "recall": 0.52,
+          "f1": 0.5417,
+          "support": 25
+        },
+        "bruschetta": {
+          "precision": 0.7368,
+          "recall": 0.56,
+          "f1": 0.6364,
+          "support": 25
+        },
+        "caesar_salad": {
+          "precision": 0.6875,
+          "recall": 0.88,
+          "f1": 0.7719,
+          "support": 25
+        },
+        "cannoli": {
+          "precision": 0.6207,
+          "recall": 0.72,
+          "f1": 0.6667,
+          "support": 25
+        },
+        "caprese_salad": {
+          "precision": 0.5357,
+          "recall": 0.6,
+          "f1": 0.566,
+          "support": 25
+        },
+        "carrot_cake": {
+          "precision": 0.72,
+          "recall": 0.72,
+          "f1": 0.72,
+          "support": 25
+        },
+        "ceviche": {
+          "precision": 0.5455,
+          "recall": 0.48,
+          "f1": 0.5106,
+          "support": 25
+        },
+        "cheese_plate": {
+          "precision": 0.8636,
+          "recall": 0.76,
+          "f1": 0.8085,
+          "support": 25
+        },
+        "cheesecake": {
+          "precision": 0.55,
+          "recall": 0.44,
+          "f1": 0.4889,
+          "support": 25
+        },
+        "chicken_curry": {
+          "precision": 0.5263,
+          "recall": 0.4,
+          "f1": 0.4545,
+          "support": 25
+        },
+        "chicken_quesadilla": {
+          "precision": 0.7037,
+          "recall": 0.76,
+          "f1": 0.7308,
+          "support": 25
+        },
+        "chicken_wings": {
+          "precision": 0.6552,
+          "recall": 0.76,
+          "f1": 0.7037,
+          "support": 25
         },
         "chocolate_cake": {
-          "precision": 0.9388,
+          "precision": 0.5714,
+          "recall": 0.48,
+          "f1": 0.5217,
+          "support": 25
+        },
+        "chocolate_mousse": {
+          "precision": 0.3333,
+          "recall": 0.36,
+          "f1": 0.3462,
+          "support": 25
+        },
+        "churros": {
+          "precision": 0.8182,
+          "recall": 0.72,
+          "f1": 0.766,
+          "support": 25
+        },
+        "clam_chowder": {
+          "precision": 0.9545,
+          "recall": 0.84,
+          "f1": 0.8936,
+          "support": 25
+        },
+        "club_sandwich": {
+          "precision": 0.8182,
+          "recall": 0.72,
+          "f1": 0.766,
+          "support": 25
+        },
+        "crab_cakes": {
+          "precision": 0.4483,
+          "recall": 0.52,
+          "f1": 0.4815,
+          "support": 25
+        },
+        "creme_brulee": {
+          "precision": 0.84,
+          "recall": 0.84,
+          "f1": 0.84,
+          "support": 25
+        },
+        "croque_madame": {
+          "precision": 0.7917,
+          "recall": 0.76,
+          "f1": 0.7755,
+          "support": 25
+        },
+        "cup_cakes": {
+          "precision": 0.7083,
+          "recall": 0.68,
+          "f1": 0.6939,
+          "support": 25
+        },
+        "deviled_eggs": {
+          "precision": 0.7308,
+          "recall": 0.76,
+          "f1": 0.7451,
+          "support": 25
+        },
+        "donuts": {
+          "precision": 0.5667,
+          "recall": 0.68,
+          "f1": 0.6182,
+          "support": 25
+        },
+        "dumplings": {
+          "precision": 0.7586,
+          "recall": 0.88,
+          "f1": 0.8148,
+          "support": 25
+        },
+        "edamame": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "eggs_benedict": {
+          "precision": 0.6897,
+          "recall": 0.8,
+          "f1": 0.7407,
+          "support": 25
+        },
+        "escargots": {
+          "precision": 0.7419,
           "recall": 0.92,
-          "f1": 0.9293,
-          "support": 50
+          "f1": 0.8214,
+          "support": 25
+        },
+        "falafel": {
+          "precision": 0.5758,
+          "recall": 0.76,
+          "f1": 0.6552,
+          "support": 25
+        },
+        "filet_mignon": {
+          "precision": 0.4054,
+          "recall": 0.6,
+          "f1": 0.4839,
+          "support": 25
+        },
+        "fish_and_chips": {
+          "precision": 0.8571,
+          "recall": 0.72,
+          "f1": 0.7826,
+          "support": 25
+        },
+        "foie_gras": {
+          "precision": 0.4444,
+          "recall": 0.16,
+          "f1": 0.2353,
+          "support": 25
+        },
+        "french_fries": {
+          "precision": 0.6471,
+          "recall": 0.88,
+          "f1": 0.7458,
+          "support": 25
+        },
+        "french_onion_soup": {
+          "precision": 0.7692,
+          "recall": 0.8,
+          "f1": 0.7843,
+          "support": 25
+        },
+        "french_toast": {
+          "precision": 0.5238,
+          "recall": 0.44,
+          "f1": 0.4783,
+          "support": 25
+        },
+        "fried_calamari": {
+          "precision": 0.8947,
+          "recall": 0.68,
+          "f1": 0.7727,
+          "support": 25
         },
         "fried_rice": {
-          "precision": 0.8679,
-          "recall": 0.92,
-          "f1": 0.8932,
-          "support": 50
+          "precision": 0.7727,
+          "recall": 0.68,
+          "f1": 0.7234,
+          "support": 25
+        },
+        "frozen_yogurt": {
+          "precision": 0.75,
+          "recall": 0.72,
+          "f1": 0.7347,
+          "support": 25
+        },
+        "garlic_bread": {
+          "precision": 0.5172,
+          "recall": 0.6,
+          "f1": 0.5556,
+          "support": 25
+        },
+        "gnocchi": {
+          "precision": 0.5,
+          "recall": 0.6,
+          "f1": 0.5455,
+          "support": 25
+        },
+        "greek_salad": {
+          "precision": 0.6364,
+          "recall": 0.84,
+          "f1": 0.7241,
+          "support": 25
+        },
+        "grilled_cheese_sandwich": {
+          "precision": 0.4375,
+          "recall": 0.56,
+          "f1": 0.4912,
+          "support": 25
+        },
+        "grilled_salmon": {
+          "precision": 0.4444,
+          "recall": 0.48,
+          "f1": 0.4615,
+          "support": 25
+        },
+        "guacamole": {
+          "precision": 0.6897,
+          "recall": 0.8,
+          "f1": 0.7407,
+          "support": 25
+        },
+        "gyoza": {
+          "precision": 0.7083,
+          "recall": 0.68,
+          "f1": 0.6939,
+          "support": 25
         },
         "hamburger": {
-          "precision": 0.8654,
-          "recall": 0.9,
-          "f1": 0.8824,
-          "support": 50
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1": 0.6,
+          "support": 25
+        },
+        "hot_and_sour_soup": {
+          "precision": 0.8929,
+          "recall": 1.0,
+          "f1": 0.9434,
+          "support": 25
+        },
+        "hot_dog": {
+          "precision": 0.7917,
+          "recall": 0.76,
+          "f1": 0.7755,
+          "support": 25
+        },
+        "huevos_rancheros": {
+          "precision": 0.4444,
+          "recall": 0.48,
+          "f1": 0.4615,
+          "support": 25
+        },
+        "hummus": {
+          "precision": 0.4348,
+          "recall": 0.4,
+          "f1": 0.4167,
+          "support": 25
         },
         "ice_cream": {
-          "precision": 0.9778,
+          "precision": 0.6087,
+          "recall": 0.56,
+          "f1": 0.5833,
+          "support": 25
+        },
+        "lasagna": {
+          "precision": 0.7368,
+          "recall": 0.56,
+          "f1": 0.6364,
+          "support": 25
+        },
+        "lobster_bisque": {
+          "precision": 0.875,
+          "recall": 0.84,
+          "f1": 0.8571,
+          "support": 25
+        },
+        "lobster_roll_sandwich": {
+          "precision": 0.8077,
+          "recall": 0.84,
+          "f1": 0.8235,
+          "support": 25
+        },
+        "macaroni_and_cheese": {
+          "precision": 0.6957,
+          "recall": 0.64,
+          "f1": 0.6667,
+          "support": 25
+        },
+        "macarons": {
+          "precision": 0.8077,
+          "recall": 0.84,
+          "f1": 0.8235,
+          "support": 25
+        },
+        "miso_soup": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8,
+          "support": 25
+        },
+        "mussels": {
+          "precision": 0.9167,
           "recall": 0.88,
-          "f1": 0.9263,
-          "support": 50
+          "f1": 0.898,
+          "support": 25
+        },
+        "nachos": {
+          "precision": 0.6316,
+          "recall": 0.48,
+          "f1": 0.5455,
+          "support": 25
+        },
+        "omelette": {
+          "precision": 0.375,
+          "recall": 0.48,
+          "f1": 0.4211,
+          "support": 25
+        },
+        "onion_rings": {
+          "precision": 0.8571,
+          "recall": 0.96,
+          "f1": 0.9057,
+          "support": 25
+        },
+        "oysters": {
+          "precision": 0.8077,
+          "recall": 0.84,
+          "f1": 0.8235,
+          "support": 25
         },
         "pad_thai": {
-          "precision": 0.9583,
+          "precision": 0.6765,
           "recall": 0.92,
-          "f1": 0.9388,
-          "support": 50
+          "f1": 0.7797,
+          "support": 25
+        },
+        "paella": {
+          "precision": 0.6207,
+          "recall": 0.72,
+          "f1": 0.6667,
+          "support": 25
+        },
+        "pancakes": {
+          "precision": 0.6667,
+          "recall": 0.64,
+          "f1": 0.6531,
+          "support": 25
+        },
+        "panna_cotta": {
+          "precision": 0.4412,
+          "recall": 0.6,
+          "f1": 0.5085,
+          "support": 25
+        },
+        "peking_duck": {
+          "precision": 0.5926,
+          "recall": 0.64,
+          "f1": 0.6154,
+          "support": 25
         },
         "pho": {
-          "precision": 0.8036,
-          "recall": 0.9,
-          "f1": 0.8491,
-          "support": 50
+          "precision": 0.7917,
+          "recall": 0.76,
+          "f1": 0.7755,
+          "support": 25
         },
         "pizza": {
-          "precision": 0.8679,
-          "recall": 0.92,
-          "f1": 0.8932,
-          "support": 50
+          "precision": 0.8077,
+          "recall": 0.84,
+          "f1": 0.8235,
+          "support": 25
+        },
+        "pork_chop": {
+          "precision": 0.3226,
+          "recall": 0.4,
+          "f1": 0.3571,
+          "support": 25
+        },
+        "poutine": {
+          "precision": 0.913,
+          "recall": 0.84,
+          "f1": 0.875,
+          "support": 25
+        },
+        "prime_rib": {
+          "precision": 0.6957,
+          "recall": 0.64,
+          "f1": 0.6667,
+          "support": 25
+        },
+        "pulled_pork_sandwich": {
+          "precision": 0.6957,
+          "recall": 0.64,
+          "f1": 0.6667,
+          "support": 25
         },
         "ramen": {
-          "precision": 0.9512,
-          "recall": 0.78,
-          "f1": 0.8571,
-          "support": 50
+          "precision": 0.6538,
+          "recall": 0.68,
+          "f1": 0.6667,
+          "support": 25
+        },
+        "ravioli": {
+          "precision": 0.3333,
+          "recall": 0.32,
+          "f1": 0.3265,
+          "support": 25
+        },
+        "red_velvet_cake": {
+          "precision": 0.8696,
+          "recall": 0.8,
+          "f1": 0.8333,
+          "support": 25
+        },
+        "risotto": {
+          "precision": 0.5,
+          "recall": 0.52,
+          "f1": 0.5098,
+          "support": 25
+        },
+        "samosa": {
+          "precision": 0.8182,
+          "recall": 0.72,
+          "f1": 0.766,
+          "support": 25
+        },
+        "sashimi": {
+          "precision": 0.8,
+          "recall": 0.64,
+          "f1": 0.7111,
+          "support": 25
+        },
+        "scallops": {
+          "precision": 0.4815,
+          "recall": 0.52,
+          "f1": 0.5,
+          "support": 25
+        },
+        "seaweed_salad": {
+          "precision": 0.8214,
+          "recall": 0.92,
+          "f1": 0.8679,
+          "support": 25
+        },
+        "shrimp_and_grits": {
+          "precision": 0.6667,
+          "recall": 0.56,
+          "f1": 0.6087,
+          "support": 25
+        },
+        "spaghetti_bolognese": {
+          "precision": 0.75,
+          "recall": 0.72,
+          "f1": 0.7347,
+          "support": 25
+        },
+        "spaghetti_carbonara": {
+          "precision": 0.7586,
+          "recall": 0.88,
+          "f1": 0.8148,
+          "support": 25
+        },
+        "spring_rolls": {
+          "precision": 0.76,
+          "recall": 0.76,
+          "f1": 0.76,
+          "support": 25
         },
         "steak": {
-          "precision": 0.7759,
-          "recall": 0.9,
-          "f1": 0.8333,
-          "support": 50
+          "precision": 0.1875,
+          "recall": 0.12,
+          "f1": 0.1463,
+          "support": 25
+        },
+        "strawberry_shortcake": {
+          "precision": 0.5152,
+          "recall": 0.68,
+          "f1": 0.5862,
+          "support": 25
         },
         "sushi": {
-          "precision": 0.94,
-          "recall": 0.94,
-          "f1": 0.94,
-          "support": 50
+          "precision": 0.5625,
+          "recall": 0.36,
+          "f1": 0.439,
+          "support": 25
         },
         "tacos": {
-          "precision": 0.8478,
-          "recall": 0.78,
-          "f1": 0.8125,
-          "support": 50
+          "precision": 0.75,
+          "recall": 0.36,
+          "f1": 0.4865,
+          "support": 25
+        },
+        "takoyaki": {
+          "precision": 0.8636,
+          "recall": 0.76,
+          "f1": 0.8085,
+          "support": 25
+        },
+        "tiramisu": {
+          "precision": 0.6071,
+          "recall": 0.68,
+          "f1": 0.6415,
+          "support": 25
+        },
+        "tuna_tartare": {
+          "precision": 0.3182,
+          "recall": 0.28,
+          "f1": 0.2979,
+          "support": 25
+        },
+        "waffles": {
+          "precision": 0.7778,
+          "recall": 0.56,
+          "f1": 0.6512,
+          "support": 25
         }
       },
       "top_confused_pairs": [
         {
-          "true": "ramen",
-          "predicted": "pho",
-          "count": 7
-        },
-        {
           "true": "chocolate_cake",
-          "predicted": "steak",
-          "count": 3
+          "predicted": "chocolate_mousse",
+          "count": 6
         },
         {
-          "true": "hamburger",
-          "predicted": "steak",
-          "count": 3
+          "true": "steak",
+          "predicted": "filet_mignon",
+          "count": 6
         },
         {
-          "true": "fried_rice",
-          "predicted": "steak",
-          "count": 2
+          "true": "baby_back_ribs",
+          "predicted": "pork_chop",
+          "count": 5
         },
         {
-          "true": "ice_cream",
+          "true": "bread_pudding",
+          "predicted": "apple_pie",
+          "count": 5
+        },
+        {
+          "true": "beef_tartare",
+          "predicted": "tuna_tartare",
+          "count": 4
+        },
+        {
+          "true": "chicken_curry",
+          "predicted": "hummus",
+          "count": 4
+        },
+        {
+          "true": "chocolate_mousse",
           "predicted": "chocolate_cake",
-          "count": 2
+          "count": 4
         },
         {
-          "true": "ice_cream",
-          "predicted": "tacos",
-          "count": 2
+          "true": "filet_mignon",
+          "predicted": "steak",
+          "count": 4
         },
         {
-          "true": "pad_thai",
-          "predicted": "pho",
-          "count": 2
+          "true": "prime_rib",
+          "predicted": "steak",
+          "count": 4
         },
         {
-          "true": "pad_thai",
-          "predicted": "tacos",
-          "count": 2
+          "true": "baby_back_ribs",
+          "predicted": "chicken_wings",
+          "count": 3
+        },
+        {
+          "true": "crab_cakes",
+          "predicted": "grilled_salmon",
+          "count": 3
+        },
+        {
+          "true": "cup_cakes",
+          "predicted": "chocolate_mousse",
+          "count": 3
         }
       ],
       "hardest_misclassified": [
         {
-          "sample_id": "official_test_pizza_0030",
-          "rel_path": "data/food101_subset/official_test/pizza/official_test_pizza_0030.jpg",
-          "true_label": "pizza",
-          "pred_label": "hamburger",
-          "pred_confidence": 0.9935,
-          "true_prob": 0.0003
+          "sample_id": "official_test_steak_0013",
+          "rel_path": "outputs/error_samples/official_test_steak_0013.jpg",
+          "true_label": "steak",
+          "pred_label": "pork_chop",
+          "pred_confidence": 0.9854,
+          "true_prob": 0.0089
         },
         {
-          "sample_id": "official_test_tacos_0046",
-          "rel_path": "data/food101_subset/official_test/tacos/official_test_tacos_0046.jpg",
-          "true_label": "tacos",
-          "pred_label": "fried_rice",
-          "pred_confidence": 0.8714,
-          "true_prob": 0.0498
+          "sample_id": "official_test_beef_tartare_0003",
+          "rel_path": "outputs/error_samples/official_test_beef_tartare_0003.jpg",
+          "true_label": "beef_tartare",
+          "pred_label": "tuna_tartare",
+          "pred_confidence": 0.9786,
+          "true_prob": 0.0025
         },
         {
-          "sample_id": "official_test_pizza_0045",
-          "rel_path": "data/food101_subset/official_test/pizza/official_test_pizza_0045.jpg",
-          "true_label": "pizza",
-          "pred_label": "pho",
-          "pred_confidence": 0.7941,
-          "true_prob": 0.0203
+          "sample_id": "official_test_hummus_0005",
+          "rel_path": "outputs/error_samples/official_test_hummus_0005.jpg",
+          "true_label": "hummus",
+          "pred_label": "nachos",
+          "pred_confidence": 0.9736,
+          "true_prob": 0.0
         },
         {
-          "sample_id": "official_test_caesar_salad_0008",
-          "rel_path": "data/food101_subset/official_test/caesar_salad/official_test_caesar_salad_0008.jpg",
-          "true_label": "caesar_salad",
-          "pred_label": "pizza",
-          "pred_confidence": 0.7806,
-          "true_prob": 0.1591
+          "sample_id": "official_test_french_toast_0003",
+          "rel_path": "outputs/error_samples/official_test_french_toast_0003.jpg",
+          "true_label": "french_toast",
+          "pred_label": "strawberry_shortcake",
+          "pred_confidence": 0.961,
+          "true_prob": 0.0038
         },
         {
-          "sample_id": "official_test_chocolate_cake_0036",
-          "rel_path": "data/food101_subset/official_test/chocolate_cake/official_test_chocolate_cake_0036.jpg",
-          "true_label": "chocolate_cake",
-          "pred_label": "steak",
-          "pred_confidence": 0.7709,
-          "true_prob": 0.1295
+          "sample_id": "official_test_garlic_bread_0016",
+          "rel_path": "outputs/error_samples/official_test_garlic_bread_0016.jpg",
+          "true_label": "garlic_bread",
+          "pred_label": "bruschetta",
+          "pred_confidence": 0.9532,
+          "true_prob": 0.0008
         },
         {
-          "sample_id": "official_test_sushi_0034",
-          "rel_path": "data/food101_subset/official_test/sushi/official_test_sushi_0034.jpg",
-          "true_label": "sushi",
-          "pred_label": "tacos",
-          "pred_confidence": 0.77,
-          "true_prob": 0.1281
+          "sample_id": "official_test_pork_chop_0010",
+          "rel_path": "outputs/error_samples/official_test_pork_chop_0010.jpg",
+          "true_label": "pork_chop",
+          "pred_label": "baby_back_ribs",
+          "pred_confidence": 0.9433,
+          "true_prob": 0.0309
         },
         {
-          "sample_id": "official_test_hamburger_0014",
-          "rel_path": "data/food101_subset/official_test/hamburger/official_test_hamburger_0014.jpg",
-          "true_label": "hamburger",
-          "pred_label": "tacos",
-          "pred_confidence": 0.7466,
-          "true_prob": 0.0661
+          "sample_id": "official_test_cheesecake_0001",
+          "rel_path": "outputs/error_samples/official_test_cheesecake_0001.jpg",
+          "true_label": "cheesecake",
+          "pred_label": "strawberry_shortcake",
+          "pred_confidence": 0.9432,
+          "true_prob": 0.0047
         },
         {
-          "sample_id": "official_test_sushi_0019",
-          "rel_path": "data/food101_subset/official_test/sushi/official_test_sushi_0019.jpg",
-          "true_label": "sushi",
-          "pred_label": "fried_rice",
-          "pred_confidence": 0.7195,
-          "true_prob": 0.0291
+          "sample_id": "official_test_waffles_0002",
+          "rel_path": "outputs/error_samples/official_test_waffles_0002.jpg",
+          "true_label": "waffles",
+          "pred_label": "strawberry_shortcake",
+          "pred_confidence": 0.9432,
+          "true_prob": 0.0308
         },
         {
-          "sample_id": "official_test_pho_0031",
-          "rel_path": "data/food101_subset/official_test/pho/official_test_pho_0031.jpg",
-          "true_label": "pho",
-          "pred_label": "steak",
-          "pred_confidence": 0.7149,
-          "true_prob": 0.0542
+          "sample_id": "official_test_bread_pudding_0008",
+          "rel_path": "data/food101_subset/official_test/bread_pudding/official_test_bread_pudding_0008.jpg",
+          "true_label": "bread_pudding",
+          "pred_label": "apple_pie",
+          "pred_confidence": 0.9392,
+          "true_prob": 0.0349
         },
         {
-          "sample_id": "official_test_tacos_0033",
-          "rel_path": "data/food101_subset/official_test/tacos/official_test_tacos_0033.jpg",
-          "true_label": "tacos",
-          "pred_label": "caesar_salad",
-          "pred_confidence": 0.6831,
-          "true_prob": 0.0862
+          "sample_id": "official_test_chicken_quesadilla_0022",
+          "rel_path": "data/food101_subset/official_test/chicken_quesadilla/official_test_chicken_quesadilla_0022.jpg",
+          "true_label": "chicken_quesadilla",
+          "pred_label": "cannoli",
+          "pred_confidence": 0.937,
+          "true_prob": 0.007
         },
         {
-          "sample_id": "official_test_ice_cream_0038",
-          "rel_path": "data/food101_subset/official_test/ice_cream/official_test_ice_cream_0038.jpg",
-          "true_label": "ice_cream",
-          "pred_label": "tacos",
-          "pred_confidence": 0.6622,
-          "true_prob": 0.1057
+          "sample_id": "official_test_bibimbap_0023",
+          "rel_path": "data/food101_subset/official_test/bibimbap/official_test_bibimbap_0023.jpg",
+          "true_label": "bibimbap",
+          "pred_label": "paella",
+          "pred_confidence": 0.9311,
+          "true_prob": 0.0109
         },
         {
-          "sample_id": "official_test_ice_cream_0049",
-          "rel_path": "data/food101_subset/official_test/ice_cream/official_test_ice_cream_0049.jpg",
-          "true_label": "ice_cream",
-          "pred_label": "chocolate_cake",
-          "pred_confidence": 0.6582,
-          "true_prob": 0.013
+          "sample_id": "official_test_deviled_eggs_0017",
+          "rel_path": "data/food101_subset/official_test/deviled_eggs/official_test_deviled_eggs_0017.jpg",
+          "true_label": "deviled_eggs",
+          "pred_label": "scallops",
+          "pred_confidence": 0.9265,
+          "true_prob": 0.0512
         }
       ],
       "training_config": {
-        "epochs": 8,
-        "batch_size": 32,
-        "lr": 0.0003,
+        "epochs": 10,
+        "batch_size": 64,
+        "lr": 0.0004,
         "weight_decay": 0.0001,
         "seed": 42,
         "optimizer": "AdamW",

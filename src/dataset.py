@@ -8,20 +8,18 @@ Dataset Citation:
     Official Page: https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/
     Hugging Face Mirror (ETH Zurich official): https://huggingface.co/datasets/ethz/food101
 
-Supports 3 dataset sources:
-    1. 'huggingface' (default): Streams official `ethz/food101` directly, saving only
-       the selected classes while strictly preserving the official train / test split.
-    2. 'ethz_tar': Downloads the full Food-101 archive via torchvision.datasets.Food101.
-    3. 'kaggle': Loads an already-downloaded Kaggle Food-101 folder containing
-       `images/` and `meta/train.txt`, `meta/test.txt`.
+Supports all 101 official Food-101 classes (default) or any custom subset, from:
+    1. 'huggingface' (default): Streams official `ethz/food101`, preserving the
+       official train / test split boundary strictly.
+    2. 'ethz_tar': Official `torchvision.datasets.Food101` download.
+    3. 'kaggle': Local Kaggle Food-101 directory (`images/`, `meta/train.txt`, `meta/test.txt`).
 
 Data Leakage Prevention Guarantees:
     - Official test images are NEVER mixed into train or validation.
     - Official train images are split deterministically (stratified, fixed seed) into
       train and validation sets BEFORE any data augmentation.
-    - Cross-split exact (SHA-256) and perceptual (64-bit dHash) duplicate checks are
-      executed; any train/val image colliding with the held-out test set is removed
-      and logged in `data/splits/split_report.json`.
+    - Cross-split exact (SHA-256) and perceptual (64-bit dHash, vectorized Hamming check)
+      duplicate checks are executed; any colliding train/val sample is removed and logged.
 """
 
 from __future__ import annotations
@@ -33,7 +31,7 @@ import json
 import random
 from collections import defaultdict
 from pathlib import Path
-from typing import Dict, List, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 from PIL import Image
@@ -45,21 +43,6 @@ IMAGES_DIR = DATA_DIR / "food101_subset"
 SPLITS_DIR = DATA_DIR / "splits"
 SAMPLES_DIR = DATA_DIR / "samples"
 
-DEFAULT_CLASSES: List[str] = [
-    "caesar_salad",
-    "chocolate_cake",
-    "fried_rice",
-    "hamburger",
-    "ice_cream",
-    "pad_thai",
-    "pho",
-    "pizza",
-    "ramen",
-    "steak",
-    "sushi",
-    "tacos",
-]
-
 
 def compute_sha256(path: Path) -> str:
     h = hashlib.sha256()
@@ -69,58 +52,66 @@ def compute_sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def compute_dhash(img: Image.Image, hash_size: int = 8) -> int:
-    """Compute a 64-bit difference hash (dHash) for near-duplicate detection."""
+def compute_dhash_bits(img: Image.Image, hash_size: int = 8) -> np.ndarray:
+    """Return a 64-element uint8 binary vector (0/1) for fast vectorized Hamming distance."""
     gray = img.convert("L").resize((hash_size + 1, hash_size), Image.Resampling.BILINEAR)
     pixels = np.asarray(gray, dtype=np.int16)
-    diff = pixels[:, 1:] > pixels[:, :-1]
-    bits = diff.flatten()
+    return (pixels[:, 1:] > pixels[:, :-1]).astype(np.uint8).ravel()
+
+
+def bits_to_hex(bits: np.ndarray) -> str:
     val = 0
     for b in bits:
         val = (val << 1) | int(b)
-    return val
+    return f"{val:016x}"
 
 
-def hamming_distance(a: int, b: int) -> int:
-    return (a ^ b).bit_count()
-
-
-def _save_pil_rgb(img: Image.Image, dest: Path) -> None:
+def _save_pil_rgb(img: Image.Image, dest: Path, max_side: int = 320, quality: int = 88) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     if img.mode != "RGB":
         img = img.convert("RGB")
-    img.save(dest, format="JPEG", quality=92)
+    w, h = img.size
+    if max(w, h) > max_side:
+        scale = max_side / float(max(w, h))
+        img = img.resize((max(1, int(round(w * scale))), max(1, int(round(h * scale)))), Image.Resampling.LANCZOS)
+    img.save(dest, format="JPEG", quality=quality, optimize=True)
 
 
 def prepare_from_huggingface(
-    target_classes: Sequence[str],
-    train_pool_per_class: int = 250,
-    test_per_class: int = 60,
-    seed: int = 42,
-) -> Tuple[List[Dict], List[Dict]]:
+    target_classes: Optional[Sequence[str]],
+    train_pool_per_class: int = 120,
+    test_per_class: int = 25,
+    max_side: int = 320,
+) -> Tuple[List[Dict], List[Dict], List[str]]:
     """
-    Download curated subset from Hugging Face `ethz/food101` (official ETH Zurich splits).
-    Note: On HF `ethz/food101`, the two splits are named `train` (750/class, official train.txt)
-    and `validation` (250/class, official test.txt). We preserve this boundary strictly!
+    Stream official `ethz/food101` from Hugging Face Hub.
+    HF split `train` = official train.txt (750/class); `validation` = official test.txt (250/class).
     """
     from datasets import load_dataset
 
-    target_set = set(target_classes)
-    train_records: List[Dict] = []
-    test_records: List[Dict] = []
-
-    def _collect(hf_split: str, out_split_name: str, per_class_limit: int) -> List[Dict]:
-        print(f"[Fodre Dataset] Streaming ethz/food101 split='{hf_split}' for {len(target_classes)} classes...")
+    def _collect(
+        hf_split: str,
+        out_split_name: str,
+        per_class_limit: int,
+        chosen_classes: Optional[Sequence[str]],
+    ) -> Tuple[List[Dict], List[str]]:
         ds = load_dataset("ethz/food101", split=hf_split, streaming=True)
-        label_names: List[str] = ds.features["label"].names
-        target_label_ids = {label_names.index(c): c for c in target_classes if c in label_names}
-        missing = [c for c in target_classes if c not in label_names]
+        label_names: List[str] = list(ds.features["label"].names)
+        classes_list = sorted(label_names if chosen_classes is None else list(chosen_classes))
+        missing = [c for c in classes_list if c not in label_names]
         if missing:
             raise ValueError(f"Classes not found in ethz/food101: {missing}")
 
-        counts = {c: 0 for c in target_classes}
+        target_label_ids = {label_names.index(c): c for c in classes_list}
+        print(
+            f"[Fodre Dataset] Streaming ethz/food101 split='{hf_split}' "
+            f"for {len(classes_list)} classes ({per_class_limit}/class)..."
+        )
+
+        counts = {c: 0 for c in classes_list}
         records: List[Dict] = []
-        total_needed = len(target_classes) * per_class_limit
+        total_needed = len(classes_list) * per_class_limit
+        done_classes = 0
 
         pbar = tqdm(total=total_needed, desc=f"Downloading {out_split_name}", unit="img")
         for idx, item in enumerate(ds):
@@ -135,7 +126,7 @@ def prepare_from_huggingface(
             rel_path = Path("data") / "food101_subset" / out_split_name / cls_name / f"{sample_id}.jpg"
             abs_path = PROJECT_ROOT / rel_path
             if not abs_path.exists():
-                _save_pil_rgb(item["image"], abs_path)
+                _save_pil_rgb(item["image"], abs_path, max_side=max_side)
 
             records.append(
                 {
@@ -149,29 +140,26 @@ def prepare_from_huggingface(
             counts[cls_name] += 1
             pbar.update(1)
 
-            if all(v >= per_class_limit for v in counts.values()):
-                break
+            if counts[cls_name] == per_class_limit:
+                done_classes += 1
+                if done_classes == len(classes_list):
+                    break
         pbar.close()
-        return records
+        return records, classes_list
 
-    train_records = _collect("train", "official_train", train_pool_per_class)
-    test_records = _collect("validation", "official_test", test_per_class)
-    return train_records, test_records
+    train_records, classes_list = _collect("train", "official_train", train_pool_per_class, target_classes)
+    test_records, _ = _collect("validation", "official_test", test_per_class, classes_list)
+    return train_records, test_records, classes_list
 
 
 def prepare_from_local_food101(
     food101_root: Path,
-    target_classes: Sequence[str],
-    train_pool_per_class: int = 250,
-    test_per_class: int = 60,
+    target_classes: Optional[Sequence[str]],
+    train_pool_per_class: int = 120,
+    test_per_class: int = 25,
     seed: int = 42,
-) -> Tuple[List[Dict], List[Dict]]:
-    """
-    Load from official ETH Zurich tarball or Kaggle Food-101 directory structure:
-        <food101_root>/images/<class>/<id>.jpg
-        <food101_root>/meta/train.txt
-        <food101_root>/meta/test.txt
-    """
+    max_side: int = 320,
+) -> Tuple[List[Dict], List[Dict], List[str]]:
     images_root = food101_root / "images"
     meta_root = food101_root / "meta"
     if not images_root.exists() or not meta_root.exists():
@@ -179,8 +167,17 @@ def prepare_from_local_food101(
             f"Expected Food-101 structure under {food101_root} (missing 'images/' or 'meta/')."
         )
 
+    classes_file = meta_root / "classes.txt"
+    if target_classes is None:
+        if classes_file.exists():
+            classes_list = sorted(l.strip() for l in classes_file.read_text(encoding="utf-8").splitlines() if l.strip())
+        else:
+            classes_list = sorted(d.name for d in images_root.iterdir() if d.is_dir())
+    else:
+        classes_list = sorted(list(target_classes))
+
     rng = random.Random(seed)
-    target_set = set(target_classes)
+    target_set = set(classes_list)
 
     def _load_meta_split(meta_file: Path, out_split_name: str, limit: int) -> List[Dict]:
         by_class: Dict[str, List[str]] = defaultdict(list)
@@ -194,11 +191,10 @@ def prepare_from_local_food101(
                     by_class[cls_name].append(img_stem)
 
         records: List[Dict] = []
-        for cls_name in target_classes:
+        for cls_name in classes_list:
             stems = sorted(by_class[cls_name])
             rng.shuffle(stems)
-            selected = stems[:limit]
-            for i, stem in enumerate(selected):
+            for i, stem in enumerate(stems[:limit]):
                 src_path = images_root / cls_name / f"{stem}.jpg"
                 if not src_path.exists():
                     continue
@@ -207,7 +203,7 @@ def prepare_from_local_food101(
                 abs_path = PROJECT_ROOT / rel_path
                 if not abs_path.exists():
                     with Image.open(src_path) as im:
-                        _save_pil_rgb(im, abs_path)
+                        _save_pil_rgb(im, abs_path, max_side=max_side)
                 records.append(
                     {
                         "sample_id": sample_id,
@@ -221,7 +217,7 @@ def prepare_from_local_food101(
 
     train_records = _load_meta_split(meta_root / "train.txt", "official_train", train_pool_per_class)
     test_records = _load_meta_split(meta_root / "test.txt", "official_test", test_per_class)
-    return train_records, test_records
+    return train_records, test_records, classes_list
 
 
 def audit_and_build_splits(
@@ -233,33 +229,33 @@ def audit_and_build_splits(
     dhash_threshold: int = 4,
 ) -> Dict:
     """
-    Perform cross-split exact & perceptual duplicate auditing, split official train
-    deterministically into train/val, save CSV manifests, and export demo sample images.
+    Fast vectorized cross-split exact (SHA-256) & perceptual (64-bit dHash) leakage audit,
+    deterministic stratified train/val split, CSV manifests, and 1 test sample/class export.
     """
     SPLITS_DIR.mkdir(parents=True, exist_ok=True)
     SAMPLES_DIR.mkdir(parents=True, exist_ok=True)
 
     # 1. Hash held-out test set first (protected ground truth)
     test_sha = set()
-    test_dhashes: List[int] = []
+    test_bits_list: List[np.ndarray] = []
     clean_test: List[Dict] = []
-    seen_test_sha = set()
 
     for rec in tqdm(test_records, desc="Auditing test hashes", unit="img"):
         p = PROJECT_ROOT / rec["rel_path"]
         sha = compute_sha256(p)
-        if sha in seen_test_sha:
+        if sha in test_sha:
             continue
-        seen_test_sha.add(sha)
-        with Image.open(p) as im:
-            dh = compute_dhash(im)
-        rec["sha256"] = sha
-        rec["dhash"] = str(dh)
         test_sha.add(sha)
-        test_dhashes.append(dh)
+        with Image.open(p) as im:
+            bits = compute_dhash_bits(im)
+        rec["sha256"] = sha
+        rec["dhash"] = bits_to_hex(bits)
+        test_bits_list.append(bits)
         clean_test.append(rec)
 
-    # 2. Audit train_pool against test set + internal exact duplicates
+    test_bits_mat = np.stack(test_bits_list, axis=0) if test_bits_list else np.zeros((0, 64), dtype=np.uint8)
+
+    # 2. Audit train_pool against held-out test set (exact + vectorized Hamming dHash)
     exact_cross_dups = 0
     near_cross_dups = 0
     internal_train_dups = 0
@@ -276,13 +272,15 @@ def audit_and_build_splits(
             internal_train_dups += 1
             continue
         with Image.open(p) as im:
-            dh = compute_dhash(im)
-        if any(hamming_distance(dh, t_dh) <= dhash_threshold for t_dh in test_dhashes):
-            near_cross_dups += 1
-            continue
+            bits = compute_dhash_bits(im)
+        if test_bits_mat.shape[0] > 0:
+            dists = np.count_nonzero(test_bits_mat != bits, axis=1)
+            if int(dists.min()) <= dhash_threshold:
+                near_cross_dups += 1
+                continue
         seen_train_sha.add(sha)
         rec["sha256"] = sha
-        rec["dhash"] = str(dh)
+        rec["dhash"] = bits_to_hex(bits)
         clean_train_pool.append(rec)
 
     # 3. Deterministic stratified train/val split
@@ -291,13 +289,13 @@ def audit_and_build_splits(
     for rec in clean_train_pool:
         by_cls[rec["label"]].append(rec)
 
-    train_split: List[Dict] = []
-    val_split: List[Dict] = []
-    class_counts: Dict[str, Dict[str, int]] = {}
-
     test_by_cls: Dict[str, List[Dict]] = defaultdict(list)
     for rec in clean_test:
         test_by_cls[rec["label"]].append(rec)
+
+    train_split: List[Dict] = []
+    val_split: List[Dict] = []
+    class_counts: Dict[str, Dict[str, int]] = {}
 
     sorted_classes = sorted(target_classes)
     for cls_name in sorted_classes:
@@ -338,7 +336,7 @@ def audit_and_build_splits(
     with (SPLITS_DIR / "class_names.json").open("w", encoding="utf-8") as f:
         json.dump(sorted_classes, f, indent=2)
 
-    # 5. Export 1 real held-out test image per class into data/samples/ for Streamlit demo
+    # 5. Export 1 real held-out test image per class into data/samples/
     sample_manifest = []
     for cls_name in sorted_classes:
         cls_test_imgs = test_by_cls[cls_name]
@@ -348,7 +346,7 @@ def audit_and_build_splits(
         src = PROJECT_ROOT / chosen["rel_path"]
         dst = SAMPLES_DIR / f"{cls_name}.jpg"
         with Image.open(src) as im:
-            _save_pil_rgb(im, dst)
+            _save_pil_rgb(im, dst, max_side=384, quality=85)
         sample_manifest.append(
             {
                 "label": cls_name,
@@ -389,66 +387,63 @@ def audit_and_build_splits(
         json.dump(report, f, indent=2)
 
     print(
-        f"[Fodre Dataset] Ready! Train={len(train_split)}, Val={len(val_split)}, "
-        f"Test={len(clean_test)} | Cross-split duplicates removed: exact={exact_cross_dups}, near={near_cross_dups}"
+        f"[Fodre Dataset] Ready ({len(sorted_classes)} classes)! "
+        f"Train={len(train_split)}, Val={len(val_split)}, Test={len(clean_test)} | "
+        f"Cross-split duplicates removed: exact={exact_cross_dups}, near={near_cross_dups}"
     )
     return report
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Prepare ETH Zurich Food-101 curated subset for Fodre.")
-    parser.add_argument(
-        "--source",
-        choices=["huggingface", "ethz_tar", "kaggle"],
-        default="huggingface",
-        help="Dataset source: 'huggingface' (fast streaming of ethz/food101), 'ethz_tar' (torchvision), or 'kaggle' (local folder).",
-    )
-    parser.add_argument(
-        "--local-dir",
-        type=str,
-        default="",
-        help="Path to local Food-101 root (required for --source kaggle, optional cache dir for ethz_tar).",
-    )
-    parser.add_argument("--train-pool", type=int, default=250, help="Official train images per class (split 80/20 into train/val).")
-    parser.add_argument("--test-per-class", type=int, default=60, help="Official test images per class.")
-    parser.add_argument("--val-ratio", type=float, default=0.2, help="Fraction of official train pool used for validation.")
-    parser.add_argument("--seed", type=int, default=42, help="Random seed for deterministic splits.")
+    parser = argparse.ArgumentParser(description="Prepare ETH Zurich Food-101 dataset for Fodre.")
+    parser.add_argument("--source", choices=["huggingface", "ethz_tar", "kaggle"], default="huggingface")
+    parser.add_argument("--local-dir", type=str, default="")
+    parser.add_argument("--classes", nargs="*", default=None, help="Optional subset of class names; omit for all 101 classes.")
+    parser.add_argument("--train-pool", type=int, default=120, help="Official train images per class (split into train/val).")
+    parser.add_argument("--test-per-class", type=int, default=25, help="Official test images per class.")
+    parser.add_argument("--val-ratio", type=float, default=0.2)
+    parser.add_argument("--max-side", type=int, default=320)
+    parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
+    target_classes = args.classes if args.classes else None
+
     if args.source == "huggingface":
-        train_pool, test_records = prepare_from_huggingface(
-            DEFAULT_CLASSES,
+        train_pool, test_records, classes_list = prepare_from_huggingface(
+            target_classes=target_classes,
             train_pool_per_class=args.train_pool,
             test_per_class=args.test_per_class,
-            seed=args.seed,
+            max_side=args.max_side,
         )
     elif args.source == "ethz_tar":
         from torchvision.datasets import Food101
 
         dl_root = Path(args.local_dir) if args.local_dir else (DATA_DIR / "raw_food101")
         Food101(root=str(dl_root), split="train", download=True)
-        train_pool, test_records = prepare_from_local_food101(
+        train_pool, test_records, classes_list = prepare_from_local_food101(
             dl_root / "food-101",
-            DEFAULT_CLASSES,
+            target_classes=target_classes,
             train_pool_per_class=args.train_pool,
             test_per_class=args.test_per_class,
             seed=args.seed,
+            max_side=args.max_side,
         )
     else:
         if not args.local_dir:
             raise ValueError("--local-dir is required when --source kaggle is used.")
-        train_pool, test_records = prepare_from_local_food101(
+        train_pool, test_records, classes_list = prepare_from_local_food101(
             Path(args.local_dir),
-            DEFAULT_CLASSES,
+            target_classes=target_classes,
             train_pool_per_class=args.train_pool,
             test_per_class=args.test_per_class,
             seed=args.seed,
+            max_side=args.max_side,
         )
 
     audit_and_build_splits(
         train_pool=train_pool,
         test_records=test_records,
-        target_classes=DEFAULT_CLASSES,
+        target_classes=classes_list,
         val_ratio=args.val_ratio,
         seed=args.seed,
     )

@@ -1,12 +1,13 @@
 """
 Fodre — AI Food Recognition & Culinary Assistant (Streamlit Application)
-INS3155 Computer Vision Final Project | Dataset: Food-101 (ETH Zurich, ECCV 2014)
-Theme: Crimson Red (#D62828) · Warm White (#FFFDF9) · Radiant Gold (#F7B801)
+INS3155 Computer Vision Final Project | Dataset: Food-101 (ETH Zurich, ECCV 2014 — All 101 Classes)
+Theme: Red (#D62828) · White (#FFFFFF / #FFFDF9) · Yellow (#F7B801)
 """
 
 from __future__ import annotations
 
 import json
+import math
 from datetime import date
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -87,20 +88,20 @@ def get_storage() -> FodreStorage:
 DIETARY_FILTERS = [
     ("vegetarian", "Vegetarian"),
     ("vegan", "Vegan"),
-    ("halal_friendly", "Halal-Friendly (Advisory)"),
+    ("halal_friendly", "Halal-Friendly (Reference)"),
     ("gluten_free", "Gluten-Free"),
     ("dairy_free", "Dairy-Free"),
     ("low_carb", "Low-Carb"),
     ("low_sodium", "Low-Sodium"),
-    ("avoid_peanuts", "Avoid Peanuts"),
-    ("avoid_seafood", "Avoid Fish / Seafood"),
+    ("avoid_peanuts", "Peanut-Free"),
+    ("avoid_seafood", "Seafood / Fish-Free"),
 ]
 
 GOAL_PRESETS = {
     "Maintain Weight (2,000 kcal)": {"kcal": 2000, "carb": 250, "protein": 100, "fat": 65, "sodium": 2300},
-    "Weight Loss / Deficit (1,600 kcal)": {"kcal": 1600, "carb": 160, "protein": 110, "fat": 50, "sodium": 2000},
-    "Active / Muscle Gain (2,400 kcal)": {"kcal": 2400, "carb": 280, "protein": 160, "fat": 70, "sodium": 2300},
-    "Low-Carb Diet (1,800 kcal)": {"kcal": 1800, "carb": 90, "protein": 140, "fat": 95, "sodium": 2100},
+    "Weight Loss Deficit (1,600 kcal)": {"kcal": 1600, "carb": 160, "protein": 110, "fat": 50, "sodium": 2000},
+    "Athletic / Muscle Gain (2,400 kcal)": {"kcal": 2400, "carb": 280, "protein": 160, "fat": 70, "sodium": 2300},
+    "Low-Carb Plan (1,800 kcal)": {"kcal": 1800, "carb": 90, "protein": 140, "fat": 95, "sodium": 2100},
 }
 
 
@@ -110,29 +111,35 @@ def check_dietary_conflicts(dish: Dict, active_filters: List[str]) -> List[str]:
     conflicts: List[str] = []
 
     if "vegetarian" in active_filters and not diet.get("vegetarian", False):
-        conflicts.append("Not suitable for <strong>Vegetarian</strong> diets — standard recipes contain meat or seafood.")
+        conflicts.append("Not suitable for <strong>Vegetarian</strong> — standard recipes include meat or fish/seafood.")
     if "vegan" in active_filters and not diet.get("vegan", False):
-        conflicts.append("Not suitable for <strong>Vegan</strong> diets — contains animal-derived ingredients.")
+        conflicts.append("Not suitable for <strong>Vegan</strong> — contains animal-derived ingredients.")
     if "halal_friendly" in active_filters and not diet.get("halal_friendly", False):
-        conflicts.append("<strong>Halal notice</strong> — common recipes may include pork or pork-based broth.")
+        conflicts.append("<strong>Halal Advisory</strong> — classic versions commonly include pork, pork broth, or non-Halal ingredients.")
     if "gluten_free" in active_filters and not diet.get("gluten_free", False):
-        conflicts.append("May contain <strong>Gluten</strong> (wheat flour, noodles, crust, or soy sauce).")
+        conflicts.append("May contain <strong>Gluten</strong> (wheat flour, noodles, bread, pastry, or soy sauce).")
     if "dairy_free" in active_filters and not diet.get("dairy_free", False):
-        conflicts.append("May contain <strong>Dairy</strong> (milk, cheese, cream, or butter).")
+        conflicts.append("May contain <strong>Dairy</strong> (milk, cheese, cream, yogurt, or butter).")
     if "low_carb" in active_filters and not diet.get("low_carb", False):
         conflicts.append(
-            f"High carbohydrates (~{dish['nutrition_per_serving']['carbs_g']} g/serving) — exceeds <strong>Low-Carb</strong> targets."
+            f"High carbohydrate content (~{dish['nutrition_per_serving']['carbs_g']} g/serving) — exceeds <strong>Low-Carb</strong> guideline."
         )
     if "low_sodium" in active_filters and not diet.get("low_sodium", False):
         conflicts.append(
-            f"High sodium (~{dish['nutrition_per_serving']['sodium_mg']} mg/serving) — not suitable for <strong>Low-Sodium</strong> diets."
+            f"High sodium content (~{dish['nutrition_per_serving']['sodium_mg']} mg/serving) — not suitable for <strong>Low-Sodium</strong>."
         )
-    if "avoid_peanuts" in active_filters and ("peanut" in allergens_joined):
-        conflicts.append("Allergen alert: standard recipes contain <strong>Peanuts</strong>!")
+    if "avoid_peanuts" in active_filters and ("peanut" in allergens_joined or "tree nuts" in allergens_joined):
+        conflicts.append("Allergen Warning: classic recipe may contain <strong>Peanuts or Tree Nuts</strong>!")
     if "avoid_seafood" in active_filters and (
-        "fish" in allergens_joined or "shellfish" in allergens_joined or "shrimp" in allergens_joined or "anchovy" in allergens_joined
+        "fish" in allergens_joined
+        or "shellfish" in allergens_joined
+        or "shrimp" in allergens_joined
+        or "anchovy" in allergens_joined
+        or "mollusk" in allergens_joined
+        or "crab" in allergens_joined
+        or "lobster" in allergens_joined
     ):
-        conflicts.append("Allergen alert: standard recipes contain <strong>Fish / Shellfish / Fish Sauce</strong>!")
+        conflicts.append("Allergen Warning: classic recipe contains <strong>Fish / Shellfish / Seafood</strong>!")
 
     return conflicts
 
@@ -148,6 +155,7 @@ def fmt_amount(val: float) -> str:
 # ---------------------------------------------------------------------------
 food_db = load_food_database()
 dishes_map: Dict[str, Dict] = food_db["classes"]
+num_classes = len(dishes_map)
 available_models = list_available_models()
 benchmark_data = load_benchmark_results()
 split_report = load_split_report()
@@ -159,19 +167,19 @@ with st.sidebar:
         <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem;">
           {FODRE_LOGO_SVG}
           <div>
-            <div style="font-size:1.5rem;font-weight:800;color:#D62828;line-height:1.1;letter-spacing:-0.02em;">Fodre</div>
-            <div style="font-size:0.76rem;color:#6C5E53;font-weight:600;">ETH Zurich Food-101 · AI Vision</div>
+            <div style="font-size:1.45rem;font-weight:800;color:#D62828;line-height:1.1;">Fodre</div>
+            <div style="font-size:0.76rem;color:#6B5E53;font-weight:600;">ETH Zurich Food-101 · {num_classes} Dishes</div>
           </div>
         </div>
         """
     )
     st.divider()
 
-    st.markdown("### AI Recognition Settings")
+    st.markdown("### AI Inference Settings")
     if available_models:
         default_idx = available_models.index("efficientnet_b0") if "efficientnet_b0" in available_models else 0
         selected_model = st.selectbox(
-            "Primary Inference Model",
+            "Primary inference model",
             options=available_models,
             index=default_idx,
             format_func=lambda m: MODEL_SPECS[m]["display_name"],
@@ -179,51 +187,52 @@ with st.sidebar:
         compare_all_models = st.toggle(
             "Compare all 3 models side-by-side",
             value=False,
-            help="Run ResNet-18, EfficientNet-B0, and ResNet-18 + CBAM simultaneously on the same input image.",
+            help="Run ResNet-18, EfficientNet-B0, and ResNet-18 + CBAM simultaneously on the same image.",
         )
         enable_gradcam = st.toggle(
             "Show Grad-CAM attention map",
             value=True,
-            help="Visualize which regions of the dish drove the model's prediction.",
+            help="Visualize which regions of the dish drove the model's top prediction.",
         )
+        default_conf_pct = 25 if num_classes > 25 else 55
         conf_threshold = st.slider(
-            "Confidence Warning Threshold (%)",
-            min_value=30,
+            "Confidence warning threshold (%)",
+            min_value=10,
             max_value=85,
-            value=65,
+            value=default_conf_pct,
             step=5,
-            help="If top-1 confidence falls below this threshold, Fodre flags the image as unrecognized / out-of-distribution instead of guessing.",
+            help=f"If top-1 confidence falls below this threshold, Fodre flags the image as uncertain / outside the {num_classes} supported classes.",
         ) / 100.0
     else:
         selected_model = None
         compare_all_models = False
         enable_gradcam = False
-        conf_threshold = 0.55
-        st.error("No trained model checkpoints found in `models/`. Please run `python -m src.train`.")
+        conf_threshold = 0.35
+        st.error("No trained model checkpoints found in `models/`. Run `python src/train.py` first.")
 
     st.divider()
     st.markdown("### Dietary & Allergen Profile")
     selected_diet_labels = st.multiselect(
-        "Select your dietary filters",
+        "Active dietary filters",
         options=[lbl for _, lbl in DIETARY_FILTERS],
         default=[],
-        placeholder="e.g., Vegetarian, Gluten-Free, Avoid Peanuts...",
+        placeholder="e.g., Vegetarian, Gluten-Free, Peanut-Free...",
     )
     label_to_key = {lbl: key for key, lbl in DIETARY_FILTERS}
     active_diet_keys = [label_to_key[lbl] for lbl in selected_diet_labels]
 
     st.markdown("### Daily Nutrition Goal")
-    goal_choice = st.selectbox("Target Mode", options=list(GOAL_PRESETS.keys()), index=0)
+    goal_choice = st.selectbox("Target preset", options=list(GOAL_PRESETS.keys()), index=0)
     daily_goal = GOAL_PRESETS[goal_choice]
 
     today_totals = storage.get_daily_totals()
     kcal_pct = min(today_totals["calories"] / max(daily_goal["kcal"], 1), 1.0)
     render_html(
         f"""
-        <div class="fodre-card-gold" style="padding:0.8rem 0.95rem;margin-top:0.5rem;">
-          <div style="font-size:0.74rem;font-weight:700;color:#7D4E00;letter-spacing:0.04em;">TODAY · {date.today().strftime('%b %d, %Y').upper()}</div>
-          <div style="font-size:1.3rem;font-weight:800;color:#D62828;margin:0.18rem 0;">
-            {today_totals['calories']:.0f} / {daily_goal['kcal']:,} kcal
+        <div class="fodre-card-gold" style="padding:0.75rem 0.9rem;margin-top:0.5rem;">
+          <div style="font-size:0.76rem;font-weight:700;color:#8A5A00;">TODAY ({date.today().strftime('%b %d, %Y')})</div>
+          <div style="font-size:1.25rem;font-weight:800;color:#D62828;margin:0.15rem 0;">
+            {today_totals['calories']:.0f} / {daily_goal['kcal']} kcal
           </div>
           <div style="font-size:0.76rem;color:#5E4E42;">
             {today_totals['meals_count']} meals logged · Protein {today_totals['protein_g']:.0f}g · Carbs {today_totals['carbs_g']:.0f}g
@@ -241,7 +250,7 @@ model_count_badge = f"{len(available_models)}/3 Models Ready"
 best_acc_badge = "ETH Zurich Food-101"
 if benchmark_data and benchmark_data.get("models"):
     top_m = max(benchmark_data["models"].values(), key=lambda x: x["test_acc"])
-    best_acc_badge = f"★ Best Test Acc: {top_m['test_acc']*100:.1f}% ({top_m['short_name']})"
+    best_acc_badge = f"Top-1: {top_m['test_acc']*100:.1f}% · Top-3: {top_m['top3_acc']*100:.1f}% ({top_m['short_name']})"
 
 render_html(
     f"""
@@ -251,14 +260,14 @@ render_html(
         <div>
           <div class="fodre-brand-title">Fodre</div>
           <div class="fodre-brand-sub">
-            AI Food Recognition &amp; Culinary Assistant · Recipes, Nutrition Intelligence &amp; Grad-CAM Explainability
+            AI Food Recognition · Smart Recipe Assistant, Nutrition Tracker &amp; Dietary Filter
           </div>
         </div>
       </div>
       <div class="fodre-hero-badges">
-        <span class="fodre-pill-yellow">{best_acc_badge}</span>
-        <span class="fodre-pill-white">Food-101 · 12 Classes</span>
+        <span class="fodre-pill-yellow">ETH Zurich Food-101 · All {num_classes} Classes</span>
         <span class="fodre-pill-white">{model_count_badge}</span>
+        <span class="fodre-pill-white">{best_acc_badge}</span>
       </div>
     </div>
     """
@@ -270,11 +279,11 @@ render_html(
 # ---------------------------------------------------------------------------
 tab_scan, tab_nutrition, tab_library, tab_benchmark, tab_history = st.tabs(
     [
-        "Scan & Recipes",
+        "AI Food Scanner",
         "Nutrition Log",
-        "Culinary Library",
+        f"Recipe Library ({num_classes})",
         "Model Benchmark",
-        "History & System",
+        "History & About",
     ]
 )
 
@@ -284,11 +293,11 @@ tab_scan, tab_nutrition, tab_library, tab_benchmark, tab_history = st.tabs(
 # ===========================================================================
 with tab_scan:
     render_html(
-        '<div class="fodre-mode-live"><span class="fodre-pulse-dot"></span> LIVE INFERENCE — Real-time prediction from PyTorch checkpoints</div>'
+        f'<div class="fodre-mode-live">● LIVE INFERENCE — Real-time {num_classes}-class recognition from trained PyTorch checkpoints</div>'
     )
 
     if not available_models or selected_model is None:
-        st.warning("No model weights found in `models/`. Please run `python -m src.train` first.")
+        st.warning("No model checkpoints found in `models/`. Run `python src/train.py` to train the models.")
     else:
         col_input, col_result = st.columns([1.0, 1.25], gap="large")
 
@@ -297,19 +306,19 @@ with tab_scan:
 
         with col_input:
             with st.container(border=True):
-                st.markdown("#### 1. Select Input Dish Image")
+                st.markdown("#### 1. Input Food Image")
                 input_mode = st.radio(
                     "Image source",
-                    options=["ETH Zurich Samples (Test Set)", "Upload from Device"],
+                    options=["Upload Image", f"ETH Zurich Test Samples ({num_classes})"],
                     horizontal=True,
                     label_visibility="collapsed",
                 )
 
-                if input_mode == "Upload from Device":
+                if input_mode == "Upload Image":
                     up_file = st.file_uploader(
-                        "Drag & drop or browse a food photo (JPG, PNG, WEBP)",
+                        "Drag & drop or browse any food photo (JPG, PNG, WEBP)",
                         type=["jpg", "jpeg", "png", "webp"],
-                        help="Best results with a clear photo of a single dish from Fodre's 12 supported food classes.",
+                        help=f"Supports all {num_classes} official ETH Zurich Food-101 dishes (e.g., pizza, pho, ramen, sushi, steak, bibimbap, dumplings, tiramisu, waffles, tacos...).",
                     )
                     if up_file is not None:
                         img_ok, err_msg = validate_uploaded_image(up_file)
@@ -318,17 +327,24 @@ with tab_scan:
                         else:
                             uploaded_pil = img_ok
                             source_name = up_file.name
+                    else:
+                        st.info(
+                            f"Upload a photo from your device to classify across all **{num_classes} ETH Zurich Food-101 dishes**, "
+                            "or switch to **ETH Zurich Test Samples** above to try built-in test photos."
+                        )
                 else:
                     sample_files = sorted(SAMPLES_DIR.glob("*.jpg"))
                     if not sample_files:
-                        st.info("No sample images found in `data/samples/`. Please run `python -m src.dataset`.")
+                        st.info("No sample images found in `data/samples/`. Run `python src/dataset.py`.")
                     else:
                         sample_labels = [p.stem for p in sample_files]
                         chosen_sample = st.selectbox(
-                            "Choose a held-out test sample from ETH Zurich Food-101",
+                            f"Search or pick from {len(sample_labels)} held-out ETH Zurich Food-101 samples",
                             options=sample_labels,
                             index=sample_labels.index("pho") if "pho" in sample_labels else 0,
-                            format_func=lambda k: dishes_map[k]["name_en"] if k in dishes_map else k,
+                            format_func=lambda k: f"{dishes_map[k]['name']} — {dishes_map[k]['cuisine']}"
+                            if k in dishes_map
+                            else k,
                         )
                         sample_path = SAMPLES_DIR / f"{chosen_sample}.jpg"
                         img_ok, err_msg = validate_uploaded_image(sample_path)
@@ -342,20 +358,19 @@ with tab_scan:
                     st.image(uploaded_pil, caption=f"Input Image · {source_name}", use_container_width=True)
                     run_btn = st.button("Analyze Dish with AI", type="primary", use_container_width=True)
                 else:
-                    st.info("Select a test sample or upload a food photo to start AI recognition.")
                     run_btn = False
 
-        # Auto-run on sample switch or explicit click
+        # Auto-run on sample switch or new upload
         auto_key = f"{source_name}|{selected_model}|{compare_all_models}|{enable_gradcam}|{conf_threshold}"
         should_infer = uploaded_pil is not None and (
             run_btn or st.session_state.get("last_infer_key") != auto_key
         )
 
         if should_infer and uploaded_pil is not None:
-            with st.spinner("Fodre AI is extracting visual features..."):
+            with st.spinner("Fodre AI is analyzing visual features..."):
                 primary_pred = load_predictor(selected_model).predict(
                     uploaded_pil,
-                    top_k=3,
+                    top_k=5 if num_classes > 25 else 3,
                     confidence_threshold=conf_threshold,
                     with_gradcam=enable_gradcam,
                 )
@@ -375,9 +390,7 @@ with tab_scan:
                 st.session_state["last_infer_key"] = auto_key
                 st.session_state["last_primary_pred"] = primary_pred
                 st.session_state["last_comparison_preds"] = comparison_preds
-                st.session_state["confirmed_dish_label"] = (
-                    "__OOD__" if primary_pred["is_uncertain"] else primary_pred["top1_label"]
-                )
+                st.session_state["confirmed_dish_label"] = primary_pred["top1_label"]
 
                 storage.add_scan(
                     source_name=source_name,
@@ -394,17 +407,17 @@ with tab_scan:
         with col_result:
             if pred is not None and uploaded_pil is not None:
                 with st.container(border=True):
-                    st.markdown(f"#### 2. Prediction Results — {pred['short_name']}")
+                    top_k_shown = len(pred["top_predictions"])
+                    st.markdown(f"#### 2. Top-{top_k_shown} Predictions — {pred['short_name']}")
 
                     if pred["is_uncertain"]:
                         render_html(
                             f"""
                             <div class="fodre-alert-warn">
-                              <strong>Unrecognized Dish (Outside Fodre's 12 Supported Classes):</strong><br/>
-                              Top-1 confidence is only <strong>{pred['top1_confidence']*100:.1f}%</strong>
-                              (threshold: {pred['confidence_threshold']*100:.0f}%, normalized entropy: {pred['normalized_entropy']:.2f}).
-                              To avoid mislabeling an unfamiliar dish (e.g., classifying a pastry as a savory meal), Fodre withholds automatic recipe/nutrition output.
-                              Closest visual matches among the 12 trained classes are shown below for reference only.
+                              <strong>Low Confidence / Possible Out-of-Scope Image:</strong>
+                              Top-1 confidence is <strong>{pred['top1_confidence']*100:.1f}%</strong>
+                              (threshold {pred['confidence_threshold']*100:.0f}%, normalized entropy {pred['normalized_entropy']:.2f}).
+                              This photo may be visually ambiguous or outside the {num_classes} trained Food-101 classes — please confirm the right dish below.
                             </div>
                             """
                         )
@@ -412,19 +425,19 @@ with tab_scan:
                     for item in pred["top_predictions"]:
                         lbl = item["label"]
                         conf = item["confidence"] * 100.0
-                        d_info = dishes_map.get(lbl, {"name_en": lbl})
-                        is_top1 = item["rank"] == 1 and not pred["is_uncertain"]
-                        row_cls = "fodre-pred-row fodre-pred-row-top1" if is_top1 else "fodre-pred-row"
-                        fill_cls = "fodre-bar-fill-top1" if is_top1 else "fodre-bar-fill-other"
-                        if pred["is_uncertain"]:
-                            medal = f"Closest #{item['rank']}"
-                        else:
-                            medal = "★ TOP 1" if item["rank"] == 1 else f"#{item['rank']}"
+                        d_info = dishes_map.get(lbl, {"name": lbl.replace("_", " ").title(), "cuisine": ""})
+                        fill_cls = "fodre-bar-fill-top1" if item["rank"] == 1 else "fodre-bar-fill-other"
+                        medal = "★ Top 1" if item["rank"] == 1 else f"#{item['rank']}"
+                        cuisine_sub = (
+                            f" <span style='color:#6B5E53;font-weight:500;'>({d_info['cuisine']})</span>"
+                            if d_info.get("cuisine")
+                            else ""
+                        )
                         render_html(
                             f"""
-                            <div class="{row_cls}">
+                            <div class="fodre-pred-row">
                               <div class="fodre-pred-head">
-                                <span class="fodre-pred-name">{medal} · {d_info['name_en']}</span>
+                                <span class="fodre-pred-name">{medal} · {d_info['name']}{cuisine_sub}</span>
                                 <span class="fodre-pred-score">{conf:.1f}%</span>
                               </div>
                               <div class="fodre-bar-track">
@@ -436,7 +449,7 @@ with tab_scan:
 
                     render_html(
                         f"""
-                        <div style="margin:0.55rem 0 0.8rem 0;">
+                        <div style="margin:0.5rem 0 0.75rem 0;">
                           <span class="fodre-tag fodre-tag-yellow">Latency: {pred['latency_ms']:.1f} ms</span>
                           <span class="fodre-tag fodre-tag-red">Device: {pred['device']}</span>
                           <span class="fodre-tag fodre-tag-green">Entropy: {pred['normalized_entropy']:.2f}</span>
@@ -444,54 +457,60 @@ with tab_scan:
                         """
                     )
 
-                    top3_labels = [p["label"] for p in pred["top_predictions"]]
-                    radio_options = (["__OOD__"] + top3_labels) if pred["is_uncertain"] else top3_labels
-                    default_choice = "__OOD__" if pred["is_uncertain"] else top3_labels[0]
-                    current_confirmed = st.session_state.get("confirmed_dish_label", default_choice)
-                    if current_confirmed not in radio_options:
-                        current_confirmed = default_choice
+                    top_labels = [p["label"] for p in pred["top_predictions"]]
+                    current_confirmed = st.session_state.get("confirmed_dish_label", top_labels[0])
+                    if current_confirmed not in top_labels:
+                        current_confirmed = top_labels[0]
 
                     confirmed_label = st.radio(
-                        "Confirm dish to view Recipe & Nutrition details:",
-                        options=radio_options,
-                        index=radio_options.index(current_confirmed),
+                        "Confirm dish to unlock Recipe, Nutrition & Dietary Info:",
+                        options=top_labels,
+                        index=top_labels.index(current_confirmed),
                         horizontal=True,
-                        format_func=lambda k: "Unrecognized (Outside 12 Classes)"
-                        if k == "__OOD__"
-                        else (dishes_map[k]["name_en"] if k in dishes_map else k),
+                        format_func=lambda k: dishes_map[k]["name"] if k in dishes_map else k.replace("_", " ").title(),
                     )
                     st.session_state["confirmed_dish_label"] = confirmed_label
 
                     if enable_gradcam and pred.get("gradcam_image") is not None:
-                        with st.expander("Inspect Grad-CAM Attention Map (Where is the AI looking?)", expanded=True):
+                        with st.expander("Grad-CAM Visual Explanation (Where is the AI looking?)", expanded=True):
                             g1, g2 = st.columns(2)
                             with g1:
-                                st.image(uploaded_pil, caption="Original Input", use_container_width=True)
+                                st.image(uploaded_pil, caption="Original Image", use_container_width=True)
                             with g2:
                                 st.image(
                                     pred["gradcam_image"],
-                                    caption=f"Grad-CAM ({pred['short_name']}) — Red/yellow highlights highest activation",
+                                    caption=f"Grad-CAM ({pred['short_name']}) — Red/Yellow = highest attention",
                                     use_container_width=True,
                                 )
+            elif uploaded_pil is None:
+                with st.container(border=True):
+                    st.markdown("#### 2. Ready to Classify 101 Global Dishes")
+                    st.markdown(
+                        """
+                        Upload any dish photo from your computer on the left, and **Fodre** will instantly provide:
+                        - **Top-5 AI Recognition** with confidence bars & out-of-distribution alerts
+                        - **Grad-CAM Attention Heatmap** explaining which visual regions drove the prediction
+                        - **Scalable Step-by-Step Recipe** with ingredient quantities and chef tips
+                        - **Reference Nutrition Breakdown** & one-click daily meal diary logging
+                        - **Dietary & Allergen Alerts** tailored to your sidebar profile
+                        """
+                    )
 
         # Live Side-by-Side 3-Model Comparison Card
-        if compare_all_models and len(comp_preds) > 1:
+        if compare_all_models and len(comp_preds) > 1 and uploaded_pil is not None:
             with st.container(border=True):
-                st.markdown("#### Live Side-by-Side 3-Model Comparison on Current Image")
+                st.markdown("#### Live Side-by-Side Comparison Across All 3 Models")
                 mc_cols = st.columns(len(comp_preds))
                 for col, (m_name, m_res) in zip(mc_cols, comp_preds.items()):
                     top1 = m_res["top_predictions"][0]
-                    d_name = dishes_map[top1["label"]]["name_en"] if top1["label"] in dishes_map else top1["label"]
-                    pred_txt = (
-                        f"Unrecognized (Closest: {d_name})" if m_res["is_uncertain"] else f"Predicted: {d_name}"
-                    )
+                    d_name = dishes_map[top1["label"]]["name"] if top1["label"] in dishes_map else top1["label"]
                     with col:
                         render_html(
                             f"""
                             <div class="fodre-card-gold" style="margin-bottom:0;">
-                              <div style="font-size:0.76rem;font-weight:700;color:#7D4E00;text-transform:uppercase;letter-spacing:0.03em;">{MODEL_SPECS[m_name]['role']}</div>
-                              <div style="font-size:1.05rem;font-weight:800;color:#D62828;margin:0.18rem 0;">{MODEL_SPECS[m_name]['short_name']}</div>
-                              <div style="font-size:0.95rem;font-weight:700;color:#1E1916;">{pred_txt}</div>
+                              <div style="font-size:0.78rem;font-weight:700;color:#8A5A00;">{MODEL_SPECS[m_name]['role']}</div>
+                              <div style="font-size:1.02rem;font-weight:800;color:#D62828;margin:0.15rem 0;">{MODEL_SPECS[m_name]['short_name']}</div>
+                              <div style="font-size:0.95rem;font-weight:700;color:#1F1A17;">Prediction: {d_name}</div>
                               <div style="font-size:0.84rem;color:#5E4E42;margin-top:0.25rem;">
                                 Confidence: <strong>{top1['confidence']*100:.1f}%</strong><br/>
                                 Latency: <strong>{m_res['latency_ms']:.1f} ms</strong>
@@ -504,21 +523,13 @@ with tab_scan:
         # POST-RECOGNITION ACTION HUB
         # -------------------------------------------------------------------
         active_label = st.session_state.get("confirmed_dish_label")
-        if active_label == "__OOD__" and uploaded_pil is not None:
-            st.markdown("---")
-            supported_names = ", ".join(d["name_en"] for d in dishes_map.values())
-            st.info(
-                f"**Recipe & Nutrition output withheld (Out-of-Distribution input).** "
-                f"Fodre is trained on 12 specific Food-101 classes: *{supported_names}*. "
-                f"If your dish is one of the closest matches above, select it manually using the radio buttons to view its recipe and nutrition."
-            )
-        elif active_label and active_label in dishes_map and uploaded_pil is not None:
+        if active_label and active_label in dishes_map and uploaded_pil is not None:
             dish = dishes_map[active_label]
             nut = dish["nutrition_per_serving"]
             diet = dish["dietary"]
 
             st.markdown("---")
-            st.markdown(f"### Culinary Assistant & Action Hub: **{dish['name_en']}**")
+            st.markdown(f"### Culinary Intelligence & Action Hub: **{dish['name']}**")
 
             conflicts = check_dietary_conflicts(dish, active_diet_keys)
             if active_diet_keys:
@@ -527,7 +538,7 @@ with tab_scan:
                     render_html(
                         f"""
                         <div class="fodre-alert-warn">
-                          <strong>Dietary &amp; Allergen Conflict Alert (Based on Your Profile):</strong>
+                          <strong>Dietary &amp; Allergen Conflict Warning (Based on Your Profile):</strong>
                           <ul style="margin:0.35rem 0 0 1.2rem;">{bullets}</ul>
                         </div>
                         """
@@ -536,21 +547,23 @@ with tab_scan:
                     render_html(
                         """
                         <div class="fodre-alert-ok">
-                          <strong>Advisory Match:</strong> No obvious conflicts detected with your active dietary filters.
-                          Always confirm exact ingredients with the kitchen or restaurant.
+                          <strong>Reference Match:</strong> No obvious conflicts found against your selected dietary profile.
+                          Please still verify exact ingredients and preparation with the kitchen or restaurant.
                         </div>
                         """
                     )
 
             allergen_html = "".join(
-                f'<span class="fodre-tag fodre-tag-red">Allergen: {a}</span>'
+                f'<span class="fodre-tag fodre-tag-red">Allergen / Note: {a}</span>'
                 for a in diet.get("allergens", [])
             )
             positive_tags = []
-            if diet.get("vegetarian"):
+            if diet.get("vegan"):
+                positive_tags.append("Vegan")
+            elif diet.get("vegetarian"):
                 positive_tags.append("Vegetarian")
             if diet.get("gluten_free"):
-                positive_tags.append("Gluten-Free (Advisory)")
+                positive_tags.append("Gluten-Free (Ref)")
             if diet.get("dairy_free"):
                 positive_tags.append("Dairy-Free")
             if diet.get("low_carb"):
@@ -561,8 +574,8 @@ with tab_scan:
 
             render_html(
                 f"""
-                <div class="fodre-card" style="padding:0.95rem 1.2rem;">
-                  <div style="font-size:0.95rem;color:#3E332B;margin-bottom:0.5rem;">
+                <div class="fodre-card" style="padding:0.9rem 1.15rem;">
+                  <div style="font-size:0.94rem;color:#3E332B;margin-bottom:0.45rem;">
                     <strong>{dish['cuisine']}</strong> · {dish['category']} — {dish['short_desc']}
                   </div>
                   <div>{pos_html}{allergen_html}</div>
@@ -572,9 +585,9 @@ with tab_scan:
 
             sub_recipe, sub_nut, sub_cafe = st.tabs(
                 [
-                    "Recipe & Cooking Guide",
-                    "Nutrition Estimate & Meal Log",
-                    "Smart Cafeteria Checkout",
+                    "Recipe & Step-by-Step Guide",
+                    "Nutrition Estimate & Daily Log",
+                    "Smart Cafeteria Checkout Demo",
                 ]
             )
 
@@ -583,7 +596,7 @@ with tab_scan:
                 with r_left:
                     with st.container(border=True):
                         servings_recipe = st.slider(
-                            "Adjust Servings (auto-scales all ingredients)",
+                            "Scale servings (auto-adjusts ingredient quantities)",
                             min_value=1,
                             max_value=6,
                             value=2,
@@ -608,20 +621,20 @@ with tab_scan:
                             </div>
                             """
                         )
-                        st.markdown(f"##### Ingredients for **{servings_recipe} {'serving' if servings_recipe == 1 else 'servings'}**")
+                        st.markdown(f"##### Ingredients for **{servings_recipe} servings**")
                         for ing in dish["ingredients"]:
                             scaled = fmt_amount(ing["amount"] * servings_recipe)
                             st.markdown(f"- **{ing['name']}**: `{scaled} {ing['unit']}`")
 
                 with r_right:
                     with st.container(border=True):
-                        st.markdown("##### Step-by-Step Instructions")
+                        st.markdown("##### Cooking Instructions")
                         for idx_step, step_text in enumerate(dish["steps"], start=1):
                             render_html(
                                 f"""
                                 <div class="fodre-step">
                                   <div class="fodre-step-num">{idx_step}</div>
-                                  <div style="font-size:0.93rem;line-height:1.55;">{step_text}</div>
+                                  <div style="font-size:0.93rem;line-height:1.5;">{step_text}</div>
                                 </div>
                                 """
                             )
@@ -638,7 +651,7 @@ with tab_scan:
                 with n_left:
                     with st.container(border=True):
                         portion_mult = st.slider(
-                            f"Estimated Portion Size (1.0x = {dish['default_serving_label']})",
+                            f"Portion multiplier (1.0 = {dish['default_serving_label']})",
                             min_value=0.5,
                             max_value=2.5,
                             value=1.0,
@@ -659,7 +672,7 @@ with tab_scan:
                               <div class="fodre-kpi-box"><div class="fodre-kpi-val">{est_kcal:.0f}</div><div class="fodre-kpi-lbl">Calories (kcal)</div></div>
                               <div class="fodre-kpi-box"><div class="fodre-kpi-val">{est_carb:.1f}g</div><div class="fodre-kpi-lbl">Carbs</div></div>
                               <div class="fodre-kpi-box"><div class="fodre-kpi-val">{est_pro:.1f}g</div><div class="fodre-kpi-lbl">Protein</div></div>
-                              <div class="fodre-kpi-box"><div class="fodre-kpi-val">{est_fat:.1f}g</div><div class="fodre-kpi-lbl">Fat</div></div>
+                              <div class="fodre-kpi-box"><div class="fodre-kpi-val">{est_fat:.1f}g</div><div class="fodre-kpi-lbl">Total Fat</div></div>
                               <div class="fodre-kpi-box"><div class="fodre-kpi-val">{est_sug:.1f}g</div><div class="fodre-kpi-lbl">Sugar</div></div>
                               <div class="fodre-kpi-box"><div class="fodre-kpi-val">{est_sod:.0f}mg</div><div class="fodre-kpi-lbl">Sodium</div></div>
                             </div>
@@ -669,14 +682,14 @@ with tab_scan:
                         m_col1, m_col2 = st.columns([1.0, 1.2])
                         with m_col1:
                             meal_slot = st.selectbox(
-                                "Meal Slot",
+                                "Meal slot",
                                 ["Breakfast", "Lunch", "Dinner", "Snack"],
                                 key=f"meal_slot_{active_label}",
                             )
                         with m_col2:
                             render_html("<div style='height:1.75rem;'></div>")
                             if st.button(
-                                "Save to Today's Nutrition Log",
+                                "Log to Today's Nutrition Diary",
                                 type="primary",
                                 use_container_width=True,
                                 key=f"log_meal_{active_label}",
@@ -684,26 +697,20 @@ with tab_scan:
                                 storage.add_meal_log(
                                     meal_type=meal_slot,
                                     food_label=active_label,
-                                    food_name_vi=dish["name_en"],
+                                    food_name_vi=dish["name"],
                                     servings=portion_mult,
                                     nutrition_per_serving=nut,
                                 )
                                 st.success(
-                                    f"Added {portion_mult}x {dish['name_en']} (~{est_kcal:.0f} kcal) to {meal_slot}!"
+                                    f"Logged {portion_mult}x {dish['name']} (~{est_kcal:.0f} kcal) to {meal_slot}!"
                                 )
                                 st.rerun()
 
-                        nut_disc = food_db["metadata"].get(
-                            "nutrition_disclaimer_en", food_db["metadata"].get("nutrition_disclaimer_vi", "")
-                        )
-                        diet_disc = food_db["metadata"].get(
-                            "dietary_disclaimer_en", food_db["metadata"].get("dietary_disclaimer_vi", "")
-                        )
                         render_html(
                             f"""
                             <div class="fodre-disclaimer">
-                              <strong>Safety &amp; Technical Limitations:</strong>
-                              {nut_disc} {diet_disc}
+                              <strong>Safety &amp; Technical Disclaimer:</strong>
+                              {food_db['metadata']['nutrition_disclaimer']} {food_db['metadata']['dietary_disclaimer']}
                             </div>
                             """
                         )
@@ -713,13 +720,13 @@ with tab_scan:
                         st.markdown("##### Macronutrient Breakdown")
                         macro_df = pd.DataFrame(
                             {
-                                "Nutrient": ["Carbs", "Protein", "Fat", "Fiber"],
+                                "Macronutrient": ["Carbs", "Protein", "Fat", "Fiber"],
                                 "Grams": [est_carb, est_pro, est_fat, est_fib],
                             }
                         )
                         fig_macro = px.pie(
                             macro_df,
-                            names="Nutrient",
+                            names="Macronutrient",
                             values="Grams",
                             hole=0.52,
                             color_discrete_sequence=["#F7B801", "#D62828", "#8C2F1B", "#2E8540"],
@@ -732,46 +739,46 @@ with tab_scan:
                             height=290,
                         )
                         st.plotly_chart(fig_macro, use_container_width=True)
-                        st.caption(f"Dietary Note: {diet['diet_notes']}")
+                        st.caption(f"Dietary note: {diet['diet_notes']}")
 
             with sub_cafe:
                 with st.container(border=True):
-                    st.markdown("##### Smart Cafeteria Checkout Preview (Single-Dish Demo)")
+                    st.markdown("##### Smart Cafeteria Automated Checkout (Single-Dish Demo)")
                     c1, c2 = st.columns([1.2, 1.0])
                     with c1:
-                        qty = st.number_input("Portions on Tray", min_value=1, max_value=10, value=1, step=1)
-                        unit_price = dish["cafeteria_price_vnd"]
-                        total_vnd = unit_price * qty
+                        qty = st.number_input("Portions on tray", min_value=1, max_value=10, value=1, step=1)
+                        unit_price = dish["cafeteria_price_usd"]
+                        total_usd = unit_price * qty
                         render_html(
                             f"""
                             <table style="width:100%;border-collapse:collapse;font-size:0.93rem;">
                               <tr style="border-bottom:1.5px solid #F1DFC4;">
-                                <th style="text-align:left;padding:0.5rem 0;">Recognized Dish</th>
+                                <th style="text-align:left;padding:0.5rem 0;">Detected Item</th>
                                 <th style="text-align:right;padding:0.5rem 0;">Unit Price</th>
                                 <th style="text-align:right;padding:0.5rem 0;">Qty</th>
                                 <th style="text-align:right;padding:0.5rem 0;">Subtotal</th>
                               </tr>
                               <tr>
-                                <td style="padding:0.65rem 0;"><strong>{dish['name_en']}</strong></td>
-                                <td style="text-align:right;">{unit_price:,} VND</td>
+                                <td style="padding:0.65rem 0;"><strong>{dish['name']}</strong></td>
+                                <td style="text-align:right;">${unit_price:.2f}</td>
                                 <td style="text-align:right;">{qty}</td>
-                                <td style="text-align:right;color:#D62828;font-weight:800;">{total_vnd:,} VND</td>
+                                <td style="text-align:right;color:#D62828;font-weight:800;">${total_usd:.2f}</td>
                               </tr>
                             </table>
                             """
                         )
                         st.caption(
-                            "Scope note: This single-dish classification demo uses Food-101; multi-dish cafeteria trays require Object Detection or Segmentation."
+                            "Scope note: This demo classifies one dish per photo based on Food-101; multi-item cafeteria trays require object detection or segmentation."
                         )
                     with c2:
                         render_html(
                             f"""
                             <div class="fodre-card-gold" style="text-align:center;">
-                              <div style="font-size:0.78rem;font-weight:700;color:#7D4E00;letter-spacing:0.04em;">CAFETERIA CHECKOUT TOTAL</div>
-                              <div style="font-size:1.8rem;font-weight:800;color:#D62828;margin:0.25rem 0;">{total_vnd:,} VND</div>
+                              <div style="font-size:0.8rem;font-weight:700;color:#8A5A00;">CAFETERIA CHECKOUT TOTAL</div>
+                              <div style="font-size:1.85rem;font-weight:800;color:#D62828;margin:0.25rem 0;">${total_usd:.2f}</div>
                               <div style="font-size:0.8rem;color:#5E4E42;">
-                                Reference Code: <code>FODRE-{active_label.upper()[:5]}-{qty:02d}</code><br/>
-                                Recognition Speed: <strong>{pred['latency_ms']:.1f} ms</strong>
+                                Order Ref: <code>FODRE-{active_label.upper()[:5]}-{qty:02d}</code><br/>
+                                Inference Speed: <strong>{pred['latency_ms']:.1f} ms</strong>
                               </div>
                             </div>
                             """
@@ -782,8 +789,8 @@ with tab_scan:
 # TAB 2: DAILY NUTRITION & MEAL TRACKER
 # ===========================================================================
 with tab_nutrition:
-    st.markdown("#### Daily Nutrition Log & Intake Tracker")
-    chosen_date = st.date_input("Select Date", value=date.today())
+    st.markdown("#### Daily Nutrition Diary & Portion Tracker")
+    chosen_date = st.date_input("Select date", value=date.today())
     date_str = chosen_date.isoformat()
     logs = storage.get_meal_logs(date_str)
     totals = storage.get_daily_totals(date_str)
@@ -817,16 +824,16 @@ with tab_nutrition:
 
     if totals["calories"] > daily_goal["kcal"]:
         st.warning(
-            f"Estimated calorie intake ({totals['calories']:.0f} kcal) exceeds your daily goal ({daily_goal['kcal']} kcal)."
+            f"Estimated total calories ({totals['calories']:.0f} kcal) exceeded your daily target ({daily_goal['kcal']} kcal)."
         )
     if totals["sodium_mg"] > daily_goal["sodium"]:
         st.warning(
-            f"Estimated sodium intake ({totals['sodium_mg']:.0f} mg) exceeds the reference threshold ({daily_goal['sodium']} mg/day)."
+            f"Estimated sodium intake ({totals['sodium_mg']:.0f} mg) exceeded the daily reference limit ({daily_goal['sodium']} mg)."
         )
 
     if not logs:
         st.info(
-            "No meals logged for this date yet. Scan a dish in **Scan & Recipes** and click **Save to Today's Nutrition Log**!"
+            "No meals logged for this date yet. Scan a dish in the **AI Food Scanner** tab and click **Log to Today's Nutrition Diary**."
         )
     else:
         n1, n2 = st.columns([1.3, 1.0], gap="large")
@@ -842,17 +849,17 @@ with tab_nutrition:
                             f"(C: {row['carbs_g']}g | P: {row['protein_g']}g | F: {row['fat_g']}g)"
                         )
                     with rc2:
-                        if st.button("Delete", key=f"del_meal_{row['id']}", use_container_width=True):
+                        if st.button("Remove", key=f"del_meal_{row['id']}", use_container_width=True):
                             storage.delete_meal_log(row["id"])
                             st.rerun()
 
         with n2:
             with st.container(border=True):
-                st.markdown("##### Daily Goal Progress (%)")
+                st.markdown("##### Progress vs. Daily Goal (%)")
                 prog_df = pd.DataFrame(
                     {
                         "Metric": ["Calories", "Carbs", "Protein", "Fat", "Sodium"],
-                        "Progress (%)": [
+                        "Completion (%)": [
                             round(totals["calories"] / max(daily_goal["kcal"], 1) * 100, 1),
                             round(totals["carbs_g"] / max(daily_goal["carb"], 1) * 100, 1),
                             round(totals["protein_g"] / max(daily_goal["protein"], 1) * 100, 1),
@@ -864,9 +871,9 @@ with tab_nutrition:
                 fig_prog = px.bar(
                     prog_df,
                     x="Metric",
-                    y="Progress (%)",
-                    text="Progress (%)",
-                    color="Progress (%)",
+                    y="Completion (%)",
+                    text="Completion (%)",
+                    color="Completion (%)",
                     color_continuous_scale=["#F7B801", "#E67E22", "#D62828"],
                 )
                 fig_prog.add_hline(y=100, line_dash="dash", line_color="#9E1B1B")
@@ -881,25 +888,30 @@ with tab_nutrition:
 
 
 # ===========================================================================
-# TAB 3: CULINARY & RECIPE LIBRARY
+# TAB 3: CULINARY & RECIPE LIBRARY (PAGINATED FOR ALL 101 DISHES)
 # ===========================================================================
 with tab_library:
-    st.markdown("#### 12-Class ETH Zurich Food-101 Culinary Library & Dietary Explorer")
-    f_col1, f_col2 = st.columns([1.4, 1.6])
+    st.markdown(f"#### Complete {num_classes}-Dish ETH Zurich Food-101 Culinary Library")
+    f_col1, f_col2, f_col3 = st.columns([1.2, 1.0, 1.3])
     with f_col1:
-        search_q = st.text_input("Search dishes or ingredients", placeholder="e.g., pho, pizza, shrimp, beef...")
+        search_q = st.text_input("Search dishes, cuisines, or ingredients", placeholder="e.g., dumplings, tiramisu, salmon, pho...")
     with f_col2:
+        cat_groups = ["All Categories", "Main Course", "Dessert", "Appetizer", "Breakfast", "Salad", "Soup", "Seafood"]
+        chosen_cat = st.selectbox("Category", options=cat_groups, index=0)
+    with f_col3:
         lib_diet_filter = st.multiselect(
-            "Quick dietary filters",
-            options=["Vegetarian", "Gluten-Free", "Dairy-Free", "Low-Carb", "Halal-Friendly"],
+            "Quick dietary filter",
+            options=["Vegetarian", "Vegan", "Gluten-Free", "Dairy-Free", "Low-Carb", "Halal-Friendly (Ref)"],
         )
 
     filtered_keys = []
     for k, d in dishes_map.items():
         hay = (
-            d["name_en"]
+            d["name"]
             + " "
             + d["cuisine"]
+            + " "
+            + d["category"]
             + " "
             + d["short_desc"]
             + " "
@@ -907,7 +919,11 @@ with tab_library:
         ).lower()
         if search_q.strip() and search_q.strip().lower() not in hay:
             continue
+        if chosen_cat != "All Categories" and chosen_cat.lower() not in d["category"].lower():
+            continue
         if "Vegetarian" in lib_diet_filter and not d["dietary"]["vegetarian"]:
+            continue
+        if "Vegan" in lib_diet_filter and not d["dietary"]["vegan"]:
             continue
         if "Gluten-Free" in lib_diet_filter and not d["dietary"]["gluten_free"]:
             continue
@@ -915,30 +931,40 @@ with tab_library:
             continue
         if "Low-Carb" in lib_diet_filter and not d["dietary"]["low_carb"]:
             continue
-        if "Halal-Friendly" in lib_diet_filter and not d["dietary"]["halal_friendly"]:
+        if "Halal-Friendly (Ref)" in lib_diet_filter and not d["dietary"]["halal_friendly"]:
             continue
         filtered_keys.append(k)
 
-    st.caption(f"Showing **{len(filtered_keys)} / {len(dishes_map)}** dishes.")
+    page_size = 12
+    total_pages = max(1, math.ceil(len(filtered_keys) / page_size))
+    p_col1, p_col2 = st.columns([3.0, 1.0])
+    with p_col1:
+        st.caption(f"Showing **{len(filtered_keys)} / {num_classes}** matching dishes (page size: {page_size}).")
+    with p_col2:
+        page_num = st.number_input("Page", min_value=1, max_value=total_pages, value=1, step=1) if total_pages > 1 else 1
+
+    start_i = (int(page_num) - 1) * page_size
+    page_keys = filtered_keys[start_i : start_i + page_size]
+
     cols = st.columns(3, gap="medium")
-    for idx, k in enumerate(filtered_keys):
+    for idx, k in enumerate(page_keys):
         d = dishes_map[k]
         with cols[idx % 3]:
             with st.container(border=True):
                 thumb = SAMPLES_DIR / f"{k}.jpg"
                 if thumb.exists():
                     st.image(str(thumb), use_container_width=True)
-                st.markdown(f"**{d['name_en']}** · *{d['cuisine']}*")
+                st.markdown(f"**{d['name']}** · *{d['cuisine']}*")
                 st.caption(
                     f"{d['category']} · {d['nutrition_per_serving']['calories_kcal']} kcal · "
-                    f"{d['prep_time_min'] + d['cook_time_min']} min"
+                    f"{d['prep_time_min'] + d['cook_time_min']} min total"
                 )
                 with st.expander("View recipe & nutrition"):
                     st.write(d["short_desc"])
                     st.markdown("**Key Ingredients (1 serving):**")
                     for ing in d["ingredients"]:
                         st.markdown(f"- {ing['name']}: `{ing['amount']} {ing['unit']}`")
-                    st.markdown(f"**Allergens:** {', '.join(d['dietary']['allergens'])}")
+                    st.markdown(f"**Allergens / Notes:** {', '.join(d['dietary']['allergens'])}")
 
 
 # ===========================================================================
@@ -946,13 +972,13 @@ with tab_library:
 # ===========================================================================
 with tab_benchmark:
     render_html(
-        '<div class="fodre-mode-saved">★ SAVED BENCHMARK — Measured results on the independent Held-Out Test Set</div>'
+        '<div class="fodre-mode-saved">★ SAVED BENCHMARK — Measured Results on the Held-Out Test Set (Distinct from Live Inference)</div>'
     )
 
     if not benchmark_data or not benchmark_data.get("models"):
         st.warning(
-            "No evaluation results found in `outputs/benchmark_results.json`. "
-            "Please run `python -m src.train` and `python -m src.evaluate` to generate benchmark metrics."
+            "No saved benchmark found in `outputs/benchmark_results.json`. "
+            "Run `python src/train.py` and `python src/evaluate.py` to generate experimental metrics."
         )
     else:
         models_res = benchmark_data["models"]
@@ -962,25 +988,30 @@ with tab_benchmark:
 
         rows = []
         for m_name, r in models_res.items():
-            rows.append(
+            row_item = {
+                "Model": r["display_name"],
+                "Short": r["short_name"],
+                "Role": r["role"],
+                "Top-1 Acc (%)": round(r["test_acc"] * 100, 2),
+                "Macro-F1 (%)": round(r["macro_f1"] * 100, 2),
+                "Top-3 Acc (%)": round(r["top3_acc"] * 100, 2),
+            }
+            if "top5_acc" in r:
+                row_item["Top-5 Acc (%)"] = round(r["top5_acc"] * 100, 2)
+            row_item.update(
                 {
-                    "Model": r["display_name"],
-                    "Short Name": r["short_name"],
-                    "Role": r["role"],
-                    "Test Acc (%)": round(r["test_acc"] * 100, 2),
-                    "Macro-F1 (%)": round(r["macro_f1"] * 100, 2),
-                    "Top-3 Acc (%)": round(r["top3_acc"] * 100, 2),
                     "Params (M)": r["params_m"],
                     "Size (MB)": r["checkpoint_mb"],
-                    f"Latency ({r['latency_device']}, ms)": r["latency_ms"],
-                    "Latency (CPU, ms)": r["latency_cpu_ms"],
+                    f"GPU Latency ({r['latency_device']}, ms)": r["latency_ms"],
+                    "CPU Latency (ms)": r["latency_cpu_ms"],
                 }
             )
+            rows.append(row_item)
         comp_df = pd.DataFrame(rows)
-        display_cols = [c for c in comp_df.columns if c != "Short Name"]
+        display_cols = [c for c in comp_df.columns if c != "Short"]
 
         with st.container(border=True):
-            st.markdown("#### 1. Quantitative Comparison on Held-Out Test Set")
+            st.markdown("#### 1. Quantitative Comparison on the Held-Out Test Set")
             st.dataframe(comp_df[display_cols], use_container_width=True, hide_index=True)
 
             if "resnet18" in models_res and "resnet18_cbam" in models_res:
@@ -991,111 +1022,111 @@ with tab_benchmark:
                 d_params = imp["params_m"] - base["params_m"]
                 d_lat = imp["latency_ms"] - base["latency_ms"]
                 ablation_note = (
-                    "Injecting CBAM (Channel + Spatial Attention after Stage 3 & Stage 4) with learnable GeM Pooling improves held-out test accuracy under identical controlled training settings (seed=42, AdamW, 224×224)."
+                    f"Adding CBAM (Channel + Spatial Attention after Stage 3 & 4) with learnable GeM Pooling improved held-out {num_classes}-class test accuracy under identical controlled training conditions (seed=42, AdamW, 224×224)."
                     if d_acc > 0
-                    else "Under identical fine-tuning settings (seed=42, AdamW, 224×224), adding randomly initialized CBAM + GeM adds only +0.04M parameters and performs on par with the Baseline — indicating that additional training epochs or attention warm-up is needed to unlock further gains (transparent accuracy/efficiency trade-off)."
+                    else f"Under identical controlled fine-tuning across {num_classes} classes (seed=42, AdamW, 224×224), attaching randomly initialized CBAM + GeM modules adds only +{d_params:.2f}M params while reporting an honest accuracy/latency trade-off against the ResNet-18 baseline."
                 )
                 render_html(
                     f"""
                     <div class="fodre-card-gold" style="margin-top:0.65rem;margin-bottom:0;">
-                      <strong>Architecture Improvement Analysis (Model C: ResNet-18 + CBAM + GeM vs. Model A: ResNet-18 Baseline):</strong><br/>
+                      <strong>Controlled Architecture Ablation (Model C: ResNet-18 + CBAM + GeM vs. Model A: ResNet-18 Baseline):</strong><br/>
                       Test Accuracy Delta: <strong>{d_acc:+.2f}%</strong> ·
                       Macro-F1 Delta: <strong>{d_f1:+.2f}%</strong> ·
-                      Extra Parameters: <strong>+{d_params:.2f}M</strong> ·
+                      Parameter Overhead: <strong>+{d_params:.2f}M</strong> ·
                       GPU Latency Delta: <strong>{d_lat:+.2f} ms/image</strong>.
                       <br/><span style="font-size:0.84rem;color:#5E4E42;">{ablation_note}</span>
                     </div>
                     """
                 )
 
-        ch1, ch2 = st.columns(2, gap="large")
-        with ch1:
-            with st.container(border=True):
-                st.markdown("##### Accuracy & Macro-F1 Comparison (%)")
-                melt_df = comp_df.melt(
-                    id_vars=["Short Name"],
-                    value_vars=["Test Acc (%)", "Macro-F1 (%)", "Top-3 Acc (%)"],
-                    var_name="Metric",
-                    value_name="Score (%)",
-                )
-                fig_bar = px.bar(
-                    melt_df,
-                    x="Short Name",
-                    y="Score (%)",
-                    color="Metric",
-                    barmode="group",
-                    text="Score (%)",
-                    color_discrete_sequence=["#D62828", "#F7B801", "#3D312A"],
-                )
-                fig_bar.update_traces(texttemplate="%{text:.1f}", textposition="outside", textfont_size=10)
-                fig_bar.update_layout(
-                    xaxis_title="",
-                    yaxis_title="Percentage (%)",
-                    yaxis_range=[0, 114],
-                    height=370,
-                    margin=dict(t=55, b=35, l=45, r=15),
-                    paper_bgcolor="rgba(0,0,0,0)",
-                    plot_bgcolor="rgba(0,0,0,0)",
-                    legend=dict(
-                        orientation="h",
-                        title="",
-                        yanchor="bottom",
-                        y=1.03,
-                        xanchor="center",
-                        x=0.5,
-                    ),
-                )
-                st.plotly_chart(fig_bar, use_container_width=True)
+        with st.container(border=True):
+            st.markdown("##### Test Accuracy & Macro-F1 Comparison (%)")
+            metric_cols = [c for c in ["Top-1 Acc (%)", "Macro-F1 (%)", "Top-3 Acc (%)", "Top-5 Acc (%)"] if c in comp_df.columns]
+            melt_df = comp_df.melt(
+                id_vars=["Short"],
+                value_vars=metric_cols,
+                var_name="Metric",
+                value_name="Score (%)",
+            )
+            fig_bar = px.bar(
+                melt_df,
+                x="Short",
+                y="Score (%)",
+                color="Metric",
+                barmode="group",
+                text="Score (%)",
+                color_discrete_sequence=["#D62828", "#F7B801", "#8C2F1B", "#3D312A"],
+            )
+            fig_bar.update_traces(texttemplate="%{text:.1f}%", textposition="outside", textfont_size=11)
+            fig_bar.update_layout(
+                xaxis_title="",
+                yaxis_title="Score (%)",
+                yaxis_range=[0, 114],
+                height=350,
+                bargap=0.28,
+                bargroupgap=0.1,
+                margin=dict(t=50, b=30, l=50, r=20),
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                legend=dict(
+                    orientation="h",
+                    title="",
+                    yanchor="bottom",
+                    y=1.03,
+                    xanchor="center",
+                    x=0.5,
+                ),
+            )
+            st.plotly_chart(fig_bar, use_container_width=True)
 
-        with ch2:
-            with st.container(border=True):
-                st.markdown("##### Accuracy vs. Parameters & CPU Latency Trade-Off")
-                fig_eff = go.Figure()
-                palette = {"resnet18": "#495057", "efficientnet_b0": "#F7B801", "resnet18_cbam": "#D62828"}
-                pos_map = {
-                    "efficientnet_b0": "middle right",
-                    "resnet18": "top center",
-                    "resnet18_cbam": "bottom left",
-                }
-                cpu_lats = [r["latency_cpu_ms"] for r in models_res.values()]
-                accs = [r["test_acc"] * 100 for r in models_res.values()]
-                for m_name, r in models_res.items():
-                    fig_eff.add_trace(
-                        go.Scatter(
-                            x=[r["latency_cpu_ms"]],
-                            y=[r["test_acc"] * 100],
-                            mode="markers+text",
-                            name=r["short_name"],
-                            text=[f" {r['short_name']} ({r['params_m']}M) "],
-                            textposition=pos_map.get(m_name, "top center"),
-                            textfont=dict(size=11, color="#1E1916"),
-                            cliponaxis=False,
-                            marker=dict(
-                                size=max(18, r["params_m"] * 2.4),
-                                color=palette.get(m_name, "#D62828"),
-                                line=dict(width=2, color="#FFFFFF"),
-                            ),
-                        )
+        with st.container(border=True):
+            st.markdown("##### Accuracy vs. Parameter Count & CPU Latency")
+            fig_eff = go.Figure()
+            palette = {"resnet18": "#495057", "efficientnet_b0": "#F7B801", "resnet18_cbam": "#D62828"}
+            pos_map = {
+                "efficientnet_b0": "top center",
+                "resnet18": "top center",
+                "resnet18_cbam": "bottom center",
+            }
+            cpu_lats = [r["latency_cpu_ms"] for r in models_res.values()]
+            accs = [r["test_acc"] * 100 for r in models_res.values()]
+            for m_name, r in models_res.items():
+                fig_eff.add_trace(
+                    go.Scatter(
+                        x=[r["latency_cpu_ms"]],
+                        y=[r["test_acc"] * 100],
+                        mode="markers+text",
+                        name=f"{r['short_name']} ({r['params_m']}M)",
+                        text=[f"{r['short_name']} ({r['params_m']}M)"],
+                        textposition=pos_map.get(m_name, "top center"),
+                        textfont=dict(size=12, color="#1F1A17"),
+                        cliponaxis=False,
+                        marker=dict(
+                            size=max(20, r["params_m"] * 2.6),
+                            color=palette.get(m_name, "#D62828"),
+                            line=dict(width=2, color="#FFFFFF"),
+                        ),
                     )
-                x_pad = max((max(cpu_lats) - min(cpu_lats)) * 0.75, 1.0)
-                y_pad = max((max(accs) - min(accs)) * 0.5, 1.3)
-                fig_eff.update_layout(
-                    xaxis_title="CPU Latency (ms/image)",
-                    yaxis_title="Test Accuracy (%)",
-                    xaxis_range=[min(cpu_lats) - x_pad * 0.65, max(cpu_lats) + x_pad * 0.65],
-                    yaxis_range=[min(accs) - y_pad, min(100.0, max(accs) + y_pad)],
-                    height=370,
-                    margin=dict(t=30, b=50, l=55, r=30),
-                    paper_bgcolor="rgba(0,0,0,0)",
-                    plot_bgcolor="rgba(0,0,0,0)",
-                    showlegend=False,
                 )
-                st.plotly_chart(fig_eff, use_container_width=True)
+            x_pad = max((max(cpu_lats) - min(cpu_lats)) * 0.55, 0.8)
+            y_pad = max((max(accs) - min(accs)) * 0.5, 1.5)
+            fig_eff.update_layout(
+                xaxis_title="CPU Latency (ms / image — lower is faster)",
+                yaxis_title="Top-1 Test Accuracy (%)",
+                xaxis_range=[min(cpu_lats) - x_pad, max(cpu_lats) + x_pad],
+                yaxis_range=[min(accs) - y_pad, min(100.0, max(accs) + y_pad)],
+                height=340,
+                margin=dict(t=40, b=50, l=55, r=35),
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="center", x=0.5),
+            )
+            st.plotly_chart(fig_eff, use_container_width=True)
 
         tc_path = OUTPUTS_DIR / "training_curves.png"
         if tc_path.exists():
             with st.container(border=True):
-                st.markdown("#### 2. Training Curves (Validation Accuracy & Loss)")
+                st.markdown("#### 2. Training Convergence Curves (Validation Accuracy & Loss)")
                 st.image(str(tc_path), use_container_width=True)
 
         with st.container(border=True):
@@ -1108,80 +1139,82 @@ with tab_benchmark:
             )
             sel_res = models_res[inspect_m]
 
-            cm_col, pc_col = st.columns([1.15, 1.0], gap="large")
-            with cm_col:
-                cm_img = PROJECT_ROOT / sel_res["confusion_matrix_png"]
-                if cm_img.exists():
-                    st.image(str(cm_img), use_container_width=True)
-            with pc_col:
-                st.markdown("##### Per-Class Precision / Recall / F1")
+            cm_img = PROJECT_ROOT / sel_res["confusion_matrix_png"]
+            if cm_img.exists():
+                st.image(str(cm_img), use_container_width=True)
+
+            pc_col1, pc_col2 = st.columns([1.3, 1.0], gap="large")
+            with pc_col1:
+                st.markdown(f"##### Per-Class Precision, Recall & F1 (All {len(sel_res['per_class'])} Classes)")
                 pc_rows = [
                     {
-                        "Food Class": dishes_map[c]["name_en"] if c in dishes_map else c,
-                        "Precision": round(m["precision"] * 100, 1),
-                        "Recall": round(m["recall"] * 100, 1),
+                        "Dish Class": dishes_map[c]["name"] if c in dishes_map else c,
+                        "Precision (%)": round(m["precision"] * 100, 1),
+                        "Recall (%)": round(m["recall"] * 100, 1),
                         "F1 (%)": round(m["f1"] * 100, 1),
                         "Support": m["support"],
                     }
                     for c, m in sel_res["per_class"].items()
                 ]
-                st.dataframe(pd.DataFrame(pc_rows), use_container_width=True, hide_index=True, height=340)
-
+                pc_df = pd.DataFrame(pc_rows).sort_values("F1 (%)", ascending=False)
+                st.dataframe(pc_df, use_container_width=True, hide_index=True, height=340)
+            with pc_col2:
                 if sel_res.get("top_confused_pairs"):
-                    st.markdown("##### Top Confused Class Pairs")
+                    st.markdown("##### Most Confused Class Pairs")
                     pair_rows = [
                         {
-                            "True Label": dishes_map[p["true"]]["name_en"] if p["true"] in dishes_map else p["true"],
-                            "Predicted As": dishes_map[p["predicted"]]["name_en"]
+                            "True Label": dishes_map[p["true"]]["name"] if p["true"] in dishes_map else p["true"],
+                            "Predicted As": dishes_map[p["predicted"]]["name"]
                             if p["predicted"] in dishes_map
                             else p["predicted"],
-                            "Count": p["count"],
+                            "Errors": p["count"],
                         }
-                        for p in sel_res["top_confused_pairs"][:5]
+                        for p in sel_res["top_confused_pairs"][:10]
                     ]
-                    st.dataframe(pd.DataFrame(pair_rows), use_container_width=True, hide_index=True)
+                    st.dataframe(pd.DataFrame(pair_rows), use_container_width=True, hide_index=True, height=340)
 
         hard_errs = sel_res.get("hardest_misclassified", [])
         if hard_errs:
             with st.container(border=True):
-                st.markdown(f"#### 4. Qualitative Error Analysis — Hardest Misclassifications ({sel_res['short_name']})")
-                st.caption("Held-out test samples misclassified with the highest confidence:")
+                st.markdown(f"#### 4. Qualitative Failure Analysis ({sel_res['short_name']})")
+                st.caption("Held-out test images misclassified with the highest confidence:")
                 err_cols = st.columns(4)
                 for idx_e, err in enumerate(hard_errs[:8]):
                     e_path = PROJECT_ROOT / err["rel_path"]
                     with err_cols[idx_e % 4]:
                         if e_path.exists():
                             st.image(str(e_path), use_container_width=True)
-                        t_en = dishes_map[err["true_label"]]["name_en"] if err["true_label"] in dishes_map else err["true_label"]
-                        p_en = dishes_map[err["pred_label"]]["name_en"] if err["pred_label"] in dishes_map else err["pred_label"]
+                        t_name = dishes_map[err["true_label"]]["name"] if err["true_label"] in dishes_map else err["true_label"]
+                        p_name = dishes_map[err["pred_label"]]["name"] if err["pred_label"] in dishes_map else err["pred_label"]
                         render_html(
                             f"""
                             <div style="font-size:0.8rem;margin-bottom:0.8rem;">
-                              <strong>True:</strong> {t_en}<br/>
-                              <span style="color:#D62828;"><strong>Pred:</strong> {p_en} ({err['pred_confidence']*100:.1f}%)</span>
+                              <strong>True:</strong> {t_name}<br/>
+                              <span style="color:#D62828;"><strong>Pred:</strong> {p_name} ({err['pred_confidence']*100:.1f}%)</span>
                             </div>
                             """
                         )
 
         if split_report:
             with st.container(border=True):
-                st.markdown("#### 5. Dataset Integrity & Data Leakage Audit")
+                st.markdown("#### 5. Dataset Provenance & Data Leakage Audit")
                 la = split_report["leakage_audit"]
                 totals_sp = split_report["totals"]
                 render_html(
                     f"""
                     <div class="fodre-kpi-grid">
-                      <div class="fodre-kpi-box"><div class="fodre-kpi-val">{totals_sp['train']}</div><div class="fodre-kpi-lbl">Train Samples</div></div>
-                      <div class="fodre-kpi-box"><div class="fodre-kpi-val">{totals_sp['val']}</div><div class="fodre-kpi-lbl">Validation Samples</div></div>
-                      <div class="fodre-kpi-box"><div class="fodre-kpi-val">{totals_sp['test']}</div><div class="fodre-kpi-lbl">Held-Out Test</div></div>
+                      <div class="fodre-kpi-box"><div class="fodre-kpi-val">{split_report['num_classes']}</div><div class="fodre-kpi-lbl">Food-101 Classes</div></div>
+                      <div class="fodre-kpi-box"><div class="fodre-kpi-val">{totals_sp['train']:,}</div><div class="fodre-kpi-lbl">Train Samples</div></div>
+                      <div class="fodre-kpi-box"><div class="fodre-kpi-val">{totals_sp['val']:,}</div><div class="fodre-kpi-lbl">Validation Samples</div></div>
+                      <div class="fodre-kpi-box"><div class="fodre-kpi-val">{totals_sp['test']:,}</div><div class="fodre-kpi-lbl">Held-Out Test</div></div>
                       <div class="fodre-kpi-box"><div class="fodre-kpi-val">{la['exact_cross_split_duplicates_removed']} / {la['near_cross_split_duplicates_removed']}</div><div class="fodre-kpi-lbl">Exact / dHash Filtered</div></div>
-                      <div class="fodre-kpi-box"><div class="fodre-kpi-val">{la['cross_split_sha256_overlap_after_cleaning']}</div><div class="fodre-kpi-lbl">Post-Audit Overlap</div></div>
+                      <div class="fodre-kpi-box"><div class="fodre-kpi-val">{la['cross_split_sha256_overlap_after_cleaning']}</div><div class="fodre-kpi-lbl">Cross-Split Overlap</div></div>
                     </div>
                     """
                 )
                 st.caption(
                     f"Source: {split_report['dataset']} ({split_report['citation']}) · "
-                    f"Fixed random seed: `{split_report['seed']}` · Official test set was strictly isolated before Train/Val splitting, and data augmentation was applied exclusively to Train."
+                    f"Fixed random seed: `{split_report['seed']}` · Official test split strictly isolated before stratified Train/Val splitting; data augmentation applied to Train only."
                 )
 
 
@@ -1194,7 +1227,7 @@ with tab_history:
         with st.container(border=True):
             hh1, hh2 = st.columns([3, 1])
             with hh1:
-                st.markdown("#### Recent Scan History")
+                st.markdown("#### Recent Recognition History")
             with hh2:
                 if st.button("Clear History", use_container_width=True):
                     storage.clear_scans()
@@ -1202,7 +1235,7 @@ with tab_history:
 
             scans = storage.get_scans(limit=40)
             if not scans:
-                st.info("No scan history recorded yet.")
+                st.info("No scan records yet.")
             else:
                 scan_df = pd.DataFrame(
                     [
@@ -1210,10 +1243,10 @@ with tab_history:
                             "Timestamp": s["scanned_at"],
                             "Image Source": s["source_name"],
                             "Model": MODEL_SPECS.get(s["model_name"], {}).get("short_name", s["model_name"]),
-                            "Predicted Dish": dishes_map.get(s["predicted_label"], {}).get("name_en", s["predicted_label"]),
+                            "Predicted Dish": dishes_map.get(s["predicted_label"], {}).get("name", s["predicted_label"]),
                             "Confidence (%)": round(s["confidence"] * 100, 1),
                             "Latency (ms)": s["latency_ms"],
-                            "Status": "OOD Alert" if s["is_uncertain"] else "Confident",
+                            "Status": "OOD Warning" if s["is_uncertain"] else "Confident",
                         }
                         for s in scans
                     ]
@@ -1222,25 +1255,25 @@ with tab_history:
 
     with h_col2:
         with st.container(border=True):
-            st.markdown("#### Fodre System Overview")
+            st.markdown("#### About Fodre System")
             st.markdown(
-                """
-                - **Application:** **Fodre** (AI Food Recognition & Culinary Assistant)
+                f"""
+                - **Application:** **Fodre** — AI Food Recognition & Culinary Assistant
                 - **Course:** INS3155 – Computer Vision (VNU Hanoi / International School)
-                - **Official Dataset:** **Food-101** — ETH Zurich Computer Vision Laboratory (*Bossard, Guillaumin, & Van Gool, ECCV 2014*)
-                - **Data Links:** [ETH Zurich Food-101](https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/) · [Hugging Face `ethz/food101`](https://huggingface.co/datasets/ethz/food101)
-                - **3 Compared Architectures:**
+                - **Official Dataset:** **Food-101 (All {num_classes} Classes)** — ETH Zurich Computer Vision Laboratory (*Bossard, Guillaumin, & Van Gool, ECCV 2014*)
+                - **Dataset Links:** [ETH Zurich Food-101](https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/) · [Hugging Face `ethz/food101`](https://huggingface.co/datasets/ethz/food101)
+                - **Compared Models:**
                   1. `ResNet-18` (Baseline CNN, ImageNet-1K pretrained)
                   2. `EfficientNet-B0` (Lightweight Comparison)
-                  3. `ResNet-18 + CBAM + GeM` (Architecture Improvement with Channel/Spatial Attention & GeM Pooling)
-                - **Brand Palette:** Crimson Red (`#D62828`) · Warm White (`#FFFDF9`) · Radiant Gold (`#F7B801`)
+                  3. `ResNet-18 + CBAM + GeM` (Architecture improvement with Channel/Spatial Attention & GeM Pooling)
+                - **Brand Palette:** Red (`#D62828`) · White (`#FFFFFF`) · Yellow (`#F7B801`)
                 """
             )
             render_html(
                 """
                 <div class="fodre-disclaimer">
-                  <strong>Medical &amp; Nutrition Disclaimer:</strong>
-                  Fodre is an academic computer vision assistant for culinary exploration and does not replace professional medical advice or clinical allergen testing.
+                  <strong>Medical &amp; Dietary Responsibility Notice:</strong>
+                  Fodre is an academic computer vision assistant for culinary reference only and does not replace professional medical advice or allergy testing.
                 </div>
                 """
             )

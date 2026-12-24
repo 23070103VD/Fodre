@@ -18,14 +18,12 @@
   - Official ETH Zurich archive via `torchvision.datasets.Food101` (`--source ethz_tar`)
   - Kaggle Food-101 local folder (`--source kaggle --local-dir <path>`)
 
-### Curated 12-Class Subset & Leakage Protocol
-To enable fast, reproducible controlled benchmarking on a single GPU while covering diverse culinary categories and dietary/allergen profiles (including visually confusable pairs such as `pho` vs. `ramen` and `chocolate_cake` vs. `ice_cream`), Fodre uses a documented 12-class subset:
-
-`caesar_salad`, `chocolate_cake`, `fried_rice`, `hamburger`, `ice_cream`, `pad_thai`, `pho`, `pizza`, `ramen`, `steak`, `sushi`, `tacos`.
+### Full 101-Class Coverage & Leakage Protocol
+Fodre recognizes **all 101 official ETH Zurich Food-101 dish classes** (spanning Asian, European, American, Mediterranean, Latin American, Breakfast, Seafood, Soup, Salad, and Dessert cuisines), each paired with curated recipes, USDA-aligned nutrition estimates, dietary/allergen profiles, and real held-out test demo images (`data/samples/`).
 
 **Leakage Prevention Guarantees (`src/dataset.py`):**
 1. **Official split boundary preserved:** ETH Zurich's official `test` images are isolated strictly as the held-out test set and never enter training or validation.
-2. **Deterministic stratified Train/Val split:** Official `train` images are split 80/20 into `train` and `val` with fixed `seed=42` *before* any augmentation.
+2. **Deterministic stratified Train/Val split:** Official `train` images (120/class → 96 train + 24 val per class) are split 80/20 with fixed `seed=42` *before* any augmentation.
 3. **Cross-split duplicate audit:** Both exact cryptographic hashes (SHA-256) and perceptual difference hashes (64-bit dHash, Hamming distance ≤ 4) are checked across splits; any colliding training/validation samples are removed and logged in `data/splits/split_report.json`.
 4. **Training-only augmentation:** RandomResizedCrop, RandomHorizontalFlip, RandomRotation, and ColorJitter are applied strictly to `train.csv`; `val.csv` and `test.csv` use deterministic Resize + CenterCrop.
 

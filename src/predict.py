@@ -107,7 +107,8 @@ class FodrePredictor:
         entropy = -float(np.sum(probs_np * np.log(np.clip(probs_np, 1e-12, 1.0))))
         norm_entropy = entropy / max(math.log(len(self.class_names)), 1e-8)
 
-        is_uncertain = (top1_conf < confidence_threshold) or (norm_entropy > 0.65)
+        entropy_limit = 0.72 if len(self.class_names) > 25 else 0.65
+        is_uncertain = (top1_conf < confidence_threshold) or (norm_entropy > entropy_limit)
 
         gradcam_img = None
         if with_gradcam:
