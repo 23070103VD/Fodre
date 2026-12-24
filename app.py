@@ -45,16 +45,29 @@ render_html(FODRE_CUSTOM_CSS)
 
 
 # ---------------------------------------------------------------------------
-# Cached Loaders
+# Cached Loaders (keyed by file mtime + size so git pull auto-invalidates cache)
 # ---------------------------------------------------------------------------
+def _file_sig(path: Path) -> tuple[int, int]:
+    if not path.exists():
+        return (0, 0)
+    st_res = path.stat()
+    return (int(st_res.st_mtime_ns), int(st_res.st_size))
+
+
 @st.cache_data
-def load_food_database() -> Dict:
+def _load_food_database_cached(sig: tuple[int, int]) -> Dict:
+    _ = sig
     with (DATA_DIR / "food_database.json").open("r", encoding="utf-8") as f:
         return json.load(f)
 
 
+def load_food_database() -> Dict:
+    return _load_food_database_cached(_file_sig(DATA_DIR / "food_database.json"))
+
+
 @st.cache_data
-def load_benchmark_results() -> Optional[Dict]:
+def _load_benchmark_results_cached(sig: tuple[int, int]) -> Optional[Dict]:
+    _ = sig
     p = OUTPUTS_DIR / "benchmark_results.json"
     if not p.exists():
         return None
@@ -62,8 +75,13 @@ def load_benchmark_results() -> Optional[Dict]:
         return json.load(f)
 
 
+def load_benchmark_results() -> Optional[Dict]:
+    return _load_benchmark_results_cached(_file_sig(OUTPUTS_DIR / "benchmark_results.json"))
+
+
 @st.cache_data
-def load_split_report() -> Optional[Dict]:
+def _load_split_report_cached(sig: tuple[int, int]) -> Optional[Dict]:
+    _ = sig
     p = SPLITS_DIR / "split_report.json"
     if not p.exists():
         return None
@@ -71,9 +89,18 @@ def load_split_report() -> Optional[Dict]:
         return json.load(f)
 
 
+def load_split_report() -> Optional[Dict]:
+    return _load_split_report_cached(_file_sig(SPLITS_DIR / "split_report.json"))
+
+
 @st.cache_resource
-def load_predictor(model_name: str) -> FodrePredictor:
+def _load_predictor_cached(model_name: str, sig: tuple[int, int]) -> FodrePredictor:
+    _ = sig
     return FodrePredictor(model_name=model_name)
+
+
+def load_predictor(model_name: str) -> FodrePredictor:
+    return _load_predictor_cached(model_name, _file_sig(PROJECT_ROOT / "models" / f"{model_name}_best.pt"))
 
 
 def get_storage() -> FodreStorage:
