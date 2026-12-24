@@ -190,9 +190,9 @@ with st.sidebar:
             "Confidence Warning Threshold (%)",
             min_value=30,
             max_value=85,
-            value=55,
+            value=65,
             step=5,
-            help="If top-1 confidence falls below this threshold, Fodre flags the image as potentially out-of-distribution.",
+            help="If top-1 confidence falls below this threshold, Fodre flags the image as unrecognized / out-of-distribution instead of guessing.",
         ) / 100.0
     else:
         selected_model = None
@@ -375,7 +375,9 @@ with tab_scan:
                 st.session_state["last_infer_key"] = auto_key
                 st.session_state["last_primary_pred"] = primary_pred
                 st.session_state["last_comparison_preds"] = comparison_preds
-                st.session_state["confirmed_dish_label"] = primary_pred["top1_label"]
+                st.session_state["confirmed_dish_label"] = (
+                    "__OOD__" if primary_pred["is_uncertain"] else primary_pred["top1_label"]
+                )
 
                 storage.add_scan(
                     source_name=source_name,
@@ -398,10 +400,11 @@ with tab_scan:
                         render_html(
                             f"""
                             <div class="fodre-alert-warn">
-                              <strong>Low Confidence / Out-of-Distribution Alert:</strong>
-                              Top-1 confidence is <strong>{pred['top1_confidence']*100:.1f}%</strong>
+                              <strong>Unrecognized Dish (Outside Fodre's 12 Supported Classes):</strong><br/>
+                              Top-1 confidence is only <strong>{pred['top1_confidence']*100:.1f}%</strong>
                               (threshold: {pred['confidence_threshold']*100:.0f}%, normalized entropy: {pred['normalized_entropy']:.2f}).
-                              This image may fall outside the 12 trained food classes or be heavily occluded — please verify or select from Top-3 below.
+                              To avoid mislabeling an unfamiliar dish (e.g., classifying a pastry as a savory meal), Fodre withholds automatic recipe/nutrition output.
+                              Closest visual matches among the 12 trained classes are shown below for reference only.
                             </div>
                             """
                         )
@@ -410,10 +413,13 @@ with tab_scan:
                         lbl = item["label"]
                         conf = item["confidence"] * 100.0
                         d_info = dishes_map.get(lbl, {"name_en": lbl})
-                        is_top1 = item["rank"] == 1
+                        is_top1 = item["rank"] == 1 and not pred["is_uncertain"]
                         row_cls = "fodre-pred-row fodre-pred-row-top1" if is_top1 else "fodre-pred-row"
                         fill_cls = "fodre-bar-fill-top1" if is_top1 else "fodre-bar-fill-other"
-                        medal = "★ TOP 1" if is_top1 else f"#{item['rank']}"
+                        if pred["is_uncertain"]:
+                            medal = f"Closest #{item['rank']}"
+                        else:
+                            medal = "★ TOP 1" if item["rank"] == 1 else f"#{item['rank']}"
                         render_html(
                             f"""
                             <div class="{row_cls}">
@@ -439,16 +445,20 @@ with tab_scan:
                     )
 
                     top3_labels = [p["label"] for p in pred["top_predictions"]]
-                    current_confirmed = st.session_state.get("confirmed_dish_label", top3_labels[0])
-                    if current_confirmed not in top3_labels:
-                        current_confirmed = top3_labels[0]
+                    radio_options = (["__OOD__"] + top3_labels) if pred["is_uncertain"] else top3_labels
+                    default_choice = "__OOD__" if pred["is_uncertain"] else top3_labels[0]
+                    current_confirmed = st.session_state.get("confirmed_dish_label", default_choice)
+                    if current_confirmed not in radio_options:
+                        current_confirmed = default_choice
 
                     confirmed_label = st.radio(
                         "Confirm dish to view Recipe & Nutrition details:",
-                        options=top3_labels,
-                        index=top3_labels.index(current_confirmed),
+                        options=radio_options,
+                        index=radio_options.index(current_confirmed),
                         horizontal=True,
-                        format_func=lambda k: dishes_map[k]["name_en"] if k in dishes_map else k,
+                        format_func=lambda k: "Unrecognized (Outside 12 Classes)"
+                        if k == "__OOD__"
+                        else (dishes_map[k]["name_en"] if k in dishes_map else k),
                     )
                     st.session_state["confirmed_dish_label"] = confirmed_label
 
@@ -472,13 +482,16 @@ with tab_scan:
                 for col, (m_name, m_res) in zip(mc_cols, comp_preds.items()):
                     top1 = m_res["top_predictions"][0]
                     d_name = dishes_map[top1["label"]]["name_en"] if top1["label"] in dishes_map else top1["label"]
+                    pred_txt = (
+                        f"Unrecognized (Closest: {d_name})" if m_res["is_uncertain"] else f"Predicted: {d_name}"
+                    )
                     with col:
                         render_html(
                             f"""
                             <div class="fodre-card-gold" style="margin-bottom:0;">
                               <div style="font-size:0.76rem;font-weight:700;color:#7D4E00;text-transform:uppercase;letter-spacing:0.03em;">{MODEL_SPECS[m_name]['role']}</div>
                               <div style="font-size:1.05rem;font-weight:800;color:#D62828;margin:0.18rem 0;">{MODEL_SPECS[m_name]['short_name']}</div>
-                              <div style="font-size:0.95rem;font-weight:700;color:#1E1916;">Predicted: {d_name}</div>
+                              <div style="font-size:0.95rem;font-weight:700;color:#1E1916;">{pred_txt}</div>
                               <div style="font-size:0.84rem;color:#5E4E42;margin-top:0.25rem;">
                                 Confidence: <strong>{top1['confidence']*100:.1f}%</strong><br/>
                                 Latency: <strong>{m_res['latency_ms']:.1f} ms</strong>
@@ -491,7 +504,15 @@ with tab_scan:
         # POST-RECOGNITION ACTION HUB
         # -------------------------------------------------------------------
         active_label = st.session_state.get("confirmed_dish_label")
-        if active_label and active_label in dishes_map and uploaded_pil is not None:
+        if active_label == "__OOD__" and uploaded_pil is not None:
+            st.markdown("---")
+            supported_names = ", ".join(d["name_en"] for d in dishes_map.values())
+            st.info(
+                f"**Recipe & Nutrition output withheld (Out-of-Distribution input).** "
+                f"Fodre is trained on 12 specific Food-101 classes: *{supported_names}*. "
+                f"If your dish is one of the closest matches above, select it manually using the radio buttons to view its recipe and nutrition."
+            )
+        elif active_label and active_label in dishes_map and uploaded_pil is not None:
             dish = dishes_map[active_label]
             nut = dish["nutrition_per_serving"]
             diet = dish["dietary"]
