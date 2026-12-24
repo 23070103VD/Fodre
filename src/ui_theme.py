@@ -476,5 +476,99 @@ div[data-testid="stVerticalBlockBorderWrapper"]:hover {
   border: 2px solid #FFD166;
   box-shadow: 0 3px 8px rgba(214, 40, 40, 0.22);
 }
+
+/* Live Camera Viewfinder Styling (Laptop & Mobile) */
+div[data-testid="stCameraInput"] {
+  background: linear-gradient(180deg, #FFFDF8 0%, #FFF4D9 100%);
+  border: 2px solid #D62828;
+  border-radius: 16px;
+  padding: 0.55rem;
+  box-shadow: 0 8px 22px rgba(214, 40, 40, 0.14);
+}
+div[data-testid="stCameraInput"] video,
+div[data-testid="stCameraInput"] img {
+  border-radius: 12px !important;
+}
+div[data-testid="stCameraInput"] button {
+  background: linear-gradient(135deg, #D62828 0%, #E85D04 100%) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #FFD166 !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+}
+
+/* Instant Scan HUD Card (shows key dish info immediately after camera snap) */
+.fodre-scan-hud {
+  background: linear-gradient(135deg, #B81D24 0%, #D62828 58%, #E86F0C 100%);
+  color: #FFFFFF;
+  border: 2px solid #FFD166;
+  border-radius: 16px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 0.9rem;
+  box-shadow: 0 10px 24px rgba(214, 40, 40, 0.22);
+}
+.fodre-scan-hud-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.fodre-scan-hud-title {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.15;
+}
+.fodre-scan-hud-meta {
+  font-size: 0.83rem;
+  color: #FFF4D6;
+  margin-top: 0.2rem;
+}
+.fodre-scan-hud-macros {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+  margin-top: 0.72rem;
+}
+.fodre-hud-stat {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  border-radius: 10px;
+  padding: 0.4rem 0.3rem;
+  text-align: center;
+}
+.fodre-hud-stat-val {
+  font-size: 1.0rem;
+  font-weight: 800;
+  color: #FFD166;
+}
+.fodre-hud-stat-lbl {
+  font-size: 0.7rem;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* Mobile Responsive Polish (Smartphones <= 768px) */
+@media (max-width: 768px) {
+  .fodre-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.05rem 1.15rem;
+    gap: 0.75rem;
+  }
+  .fodre-brand-title {
+    font-size: 1.55rem;
+  }
+  .fodre-hero-badges {
+    justify-content: flex-start;
+  }
+  .fodre-scan-hud-macros {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fodre-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 </style>
 """

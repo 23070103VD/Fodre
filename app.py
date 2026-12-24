@@ -6,6 +6,8 @@ Theme: Red (#D62828) · White (#FFFFFF / #FFFDF9) · Yellow (#F7B801)
 
 from __future__ import annotations
 
+import hashlib
+import io
 import json
 import math
 from datetime import date
@@ -333,31 +335,57 @@ with tab_scan:
 
         with col_input:
             with st.container(border=True):
-                st.markdown("#### 1. Input Food Image")
+                st.markdown("#### 1. Scan or Upload Food Image")
                 input_mode = st.radio(
                     "Image source",
-                    options=["Upload Image", f"ETH Zurich Test Samples ({num_classes})"],
+                    options=["Live Camera Scan", "Upload Image", f"ETH Zurich Test Samples ({num_classes})"],
                     horizontal=True,
                     label_visibility="collapsed",
                 )
 
-                if input_mode == "Upload Image":
+                if input_mode == "Live Camera Scan":
+                    st.caption(
+                        "Works on both **Laptop Webcam** and **Smartphone Camera** (on mobile, tap the flip icon for the rear camera). "
+                        "Hold a dish in front of the camera and tap **Take Photo** to instantly see its dish info, calories, allergens, and recipe."
+                    )
+                    cam_file = st.camera_input(
+                        "Point camera at food and tap Take Photo",
+                        key="fodre_live_camera",
+                        help="Uses HTTPS browser camera access on desktop and mobile. Captured photos are processed in-memory only.",
+                    )
+                    if cam_file is not None:
+                        cam_bytes = cam_file.getvalue()
+                        cam_hash = hashlib.md5(cam_bytes).hexdigest()[:8]
+                        img_ok, err_msg = validate_uploaded_image(io.BytesIO(cam_bytes))
+                        if err_msg:
+                            st.error(err_msg)
+                        else:
+                            uploaded_pil = img_ok
+                            source_name = f"Live Camera ({cam_hash})"
+                    else:
+                        st.info(
+                            "Allow camera access above, point at any dish (or food photo), and tap **Take Photo** — "
+                            f"**Fodre** will instantly recognize it across all **{num_classes} Food-101 dishes**!"
+                        )
+                elif input_mode == "Upload Image":
                     up_file = st.file_uploader(
                         "Drag & drop or browse any food photo (JPG, PNG, WEBP)",
                         type=["jpg", "jpeg", "png", "webp"],
                         help=f"Supports all {num_classes} official ETH Zurich Food-101 dishes (e.g., pizza, pho, ramen, sushi, steak, bibimbap, dumplings, tiramisu, waffles, tacos...).",
                     )
                     if up_file is not None:
-                        img_ok, err_msg = validate_uploaded_image(up_file)
+                        up_bytes = up_file.getvalue()
+                        up_hash = hashlib.md5(up_bytes).hexdigest()[:8]
+                        img_ok, err_msg = validate_uploaded_image(io.BytesIO(up_bytes))
                         if err_msg:
                             st.error(err_msg)
                         else:
                             uploaded_pil = img_ok
-                            source_name = up_file.name
+                            source_name = f"{up_file.name} ({up_hash})"
                     else:
                         st.info(
                             f"Upload a photo from your device to classify across all **{num_classes} ETH Zurich Food-101 dishes**, "
-                            "or switch to **ETH Zurich Test Samples** above to try built-in test photos."
+                            "or switch to **Live Camera Scan** / **ETH Zurich Test Samples** above."
                         )
                 else:
                     sample_files = sorted(SAMPLES_DIR.glob("*.jpg"))
@@ -382,8 +410,9 @@ with tab_scan:
                             source_name = f"ETHZ Test Sample: {chosen_sample}"
 
                 if uploaded_pil is not None:
-                    st.image(uploaded_pil, caption=f"Input Image · {source_name}", use_container_width=True)
-                    run_btn = st.button("Analyze Dish with AI", type="primary", use_container_width=True)
+                    if input_mode != "Live Camera Scan":
+                        st.image(uploaded_pil, caption=f"Input Image · {source_name}", use_container_width=True)
+                    run_btn = st.button("Re-Analyze Dish with AI", type="primary", use_container_width=True)
                 else:
                     run_btn = False
 
@@ -435,7 +464,42 @@ with tab_scan:
             if pred is not None and uploaded_pil is not None:
                 with st.container(border=True):
                     top_k_shown = len(pred["top_predictions"])
-                    st.markdown(f"#### 2. Top-{top_k_shown} Predictions — {pred['short_name']}")
+                    st.markdown(f"#### 2. Instant Scan Results — {pred['short_name']}")
+
+                    # Instant Red-Gold Food Info HUD Card (immediately visible after camera snap on laptop & mobile)
+                    top1_lbl = pred["top1_label"]
+                    if top1_lbl in dishes_map:
+                        hud_dish = dishes_map[top1_lbl]
+                        hud_nut = hud_dish["nutrition_per_serving"]
+                        hud_allergens = ", ".join(hud_dish["dietary"].get("allergens", [])) or "None listed"
+                        hud_conflicts = check_dietary_conflicts(hud_dish, active_diet_keys)
+                        diet_badge = (
+                            f'<span class="fodre-pill-yellow">⚠ {len(hud_conflicts)} Dietary Alert(s)</span>'
+                            if hud_conflicts
+                            else '<span class="fodre-pill-yellow">★ Top-1 Match</span>'
+                        )
+                        render_html(
+                            f"""
+                            <div class="fodre-scan-hud">
+                              <div class="fodre-scan-hud-top">
+                                <div>
+                                  <div class="fodre-scan-hud-title">{hud_dish['name']}</div>
+                                  <div class="fodre-scan-hud-meta">{hud_dish['cuisine']} · {hud_dish['category']} · {hud_dish['default_serving_label']}</div>
+                                </div>
+                                {diet_badge}
+                              </div>
+                              <div class="fodre-scan-hud-macros">
+                                <div class="fodre-hud-stat"><div class="fodre-hud-stat-val">{hud_nut['calories_kcal']}</div><div class="fodre-hud-stat-lbl">kcal</div></div>
+                                <div class="fodre-hud-stat"><div class="fodre-hud-stat-val">{hud_nut['carbs_g']}g</div><div class="fodre-hud-stat-lbl">Carbs</div></div>
+                                <div class="fodre-hud-stat"><div class="fodre-hud-stat-val">{hud_nut['protein_g']}g</div><div class="fodre-hud-stat-lbl">Protein</div></div>
+                                <div class="fodre-hud-stat"><div class="fodre-hud-stat-val">{hud_nut['fat_g']}g</div><div class="fodre-hud-stat-lbl">Fat</div></div>
+                              </div>
+                              <div class="fodre-scan-hud-meta" style="margin-top:0.55rem;">
+                                <strong>Allergens / Notes:</strong> {hud_allergens}
+                              </div>
+                            </div>
+                            """
+                        )
 
                     if pred["is_uncertain"]:
                         render_html(
@@ -511,15 +575,15 @@ with tab_scan:
                                 )
             elif uploaded_pil is None:
                 with st.container(border=True):
-                    st.markdown("#### 2. Ready to Classify 101 Global Dishes")
+                    st.markdown("#### 2. Ready to Scan 101 Global Dishes")
                     st.markdown(
                         """
-                        Upload any dish photo from your computer on the left, and **Fodre** will instantly provide:
+                        Use **Live Camera Scan** (laptop webcam or smartphone camera) or **Upload Image** on the left, and **Fodre** will instantly show:
+                        - **Instant Dish Info Card** (name, cuisine, calories, macros & allergen alerts)
                         - **Top-5 AI Recognition** with confidence bars & out-of-distribution alerts
                         - **Grad-CAM Attention Heatmap** explaining which visual regions drove the prediction
                         - **Scalable Step-by-Step Recipe** with ingredient quantities and chef tips
                         - **Reference Nutrition Breakdown** & one-click daily meal diary logging
-                        - **Dietary & Allergen Alerts** tailored to your sidebar profile
                         """
                     )
 
